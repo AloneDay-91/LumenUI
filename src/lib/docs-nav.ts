@@ -23,7 +23,6 @@ export const componentGroups: DocsNavSection[] = [
       component("Button", "button"),
       component("Button Group", "button-group"),
       component("Copy Button", "copy-button"),
-      component("Selection Bar", "selection-bar"),
       component("Split Button", "split-button"),
       component("Toggle", "toggle"),
       component("Toggle Group", "toggle-group"),
@@ -34,39 +33,25 @@ export const componentGroups: DocsNavSection[] = [
     title: "Forms",
     href: "/docs/components#forms",
     items: [
-      component("Attachment", "attachment"),
       component("Autocomplete", "autocomplete"),
       component("Calendar", "calendar"),
       component("Checkbox", "checkbox"),
       component("Checkbox Group", "checkbox-group"),
-      component("Color Picker", "color-picker"),
       component("Combobox", "combobox"),
-      component("Currency Input", "currency-input"),
-      component("Date Picker", "date-picker"),
-      component("Emoji Picker", "emoji-picker"),
       component("Field", "field"),
       component("Fieldset", "fieldset"),
-      component("File Upload", "file-upload"),
       component("Form", "form"),
-      component("Image Cropper", "image-cropper"),
-      component("Inline Edit", "inline-edit"),
       component("Input", "input"),
       component("Input Group", "input-group"),
       component("Label", "label"),
-      component("Mention Input", "mention-input"),
       component("Number Field", "number-field"),
       component("OTP Field", "otp-field"),
-      component("Password Input", "password-input"),
-      component("Phone Input", "phone-input"),
       component("Radio Group", "radio-group"),
       component("Search Input", "search-input"),
       component("Select", "select"),
-      component("Signature Pad", "signature-pad"),
       component("Slider", "slider"),
       component("Switch", "switch"),
-      component("Tag Input", "tag-input"),
       component("Textarea", "textarea"),
-      component("Time Picker", "time-picker"),
     ],
   },
   {
@@ -80,12 +65,10 @@ export const componentGroups: DocsNavSection[] = [
       component("Drawer", "drawer"),
       component("Menu", "menu"),
       component("Menubar", "menubar"),
-      component("Notification Center", "notification-center"),
       component("Popover", "popover"),
       component("Preview Card", "preview-card"),
       component("Toast", "toast"),
       component("Tooltip", "tooltip"),
-      component("Tour", "tour"),
     ],
   },
   {
@@ -111,9 +94,7 @@ export const componentGroups: DocsNavSection[] = [
       component("Banner", "banner"),
       component("Callout", "callout"),
       component("Empty", "empty"),
-      component("Gauge", "gauge"),
       component("Meter", "meter"),
-      component("Onboarding Checklist", "onboarding-checklist"),
       component("Progress", "progress"),
       component("Rating", "rating"),
       component("Skeleton", "skeleton"),
@@ -125,37 +106,124 @@ export const componentGroups: DocsNavSection[] = [
     href: "/docs/components#data",
     items: [
       component("Aspect Ratio", "aspect-ratio"),
-      component("Audio Player", "audio-player"),
       component("Avatar", "avatar"),
       component("Avatar Group", "avatar-group"),
       component("Card", "card"),
-      component("Carousel", "carousel"),
-      component("Chart", "chart"),
       component("Code Block", "code-block"),
-      component("Comparison Slider", "comparison-slider"),
       component("Data List", "data-list"),
+      component("Item", "item"),
+      component("Kbd", "kbd"),
+      component("Scroll Area", "scroll-area"),
+      component("Separator", "separator"),
+      component("Stat", "stat"),
+      component("Table", "table"),
+      component("Theme Toggle", "theme-toggle"),
+      component("Typography", "typography"),
+    ],
+  },
+  {
+    title: "Layout",
+    href: "/docs/components#layout",
+    items: [
+      component("Container", "container"),
+      component("Resizable", "resizable"),
+      component("Stack", "stack"),
+      component("Visually Hidden", "visually-hidden"),
+    ],
+  },
+];
+
+/** Higher-level composed / non-primitive components shown in the Extended sidebar tab. */
+export const extendedComponentGroups: DocsNavSection[] = [
+  {
+    title: "Forms & Inputs",
+    href: "/docs/extended#forms-inputs",
+    items: [
+      component("Attachment", "attachment"),
+      component("Color Picker", "color-picker"),
+      component("Credit Card Input", "credit-card-input"),
+      component("Cron Picker", "cron-picker"),
+      component("Currency Input", "currency-input"),
+      component("Date Picker", "date-picker"),
+      component("Date Range Picker", "date-range-picker"),
+      component("Emoji Picker", "emoji-picker"),
+      component("File Upload", "file-upload"),
+      component("Image Cropper", "image-cropper"),
+      component("Inline Edit", "inline-edit"),
+      component("Key Value Editor", "key-value-editor"),
+      component("Mention Input", "mention-input"),
+      component("Multi Select", "multi-select"),
+      component("Password Input", "password-input"),
+      component("Phone Input", "phone-input"),
+      component("Signature Pad", "signature-pad"),
+      component("Tag Input", "tag-input"),
+      component("Time Picker", "time-picker"),
+      component("Tree Select", "tree-select"),
+      component("Voice Input", "voice-input"),
+    ],
+  },
+  {
+    title: "Data & Visualization",
+    href: "/docs/extended#data-visualization",
+    items: [
+      component("Bar List", "bar-list"),
+      component("Chart", "chart"),
       component("Data Table", "data-table"),
       component("Diff Viewer", "diff-viewer"),
       component("Event Calendar", "event-calendar"),
       component("Filter Bar", "filter-bar"),
+      component("Gantt", "gantt"),
+      component("Gauge", "gauge"),
       component("Heatmap", "heatmap"),
-      component("Image Gallery", "image-gallery"),
-      component("Item", "item"),
-      component("Kanban", "kanban"),
-      component("Kbd", "kbd"),
-      component("Markdown", "markdown"),
       component("Number Ticker", "number-ticker"),
       component("Relative Time", "relative-time"),
-      component("Scroll Area", "scroll-area"),
-      component("Separator", "separator"),
-      component("Sortable List", "sortable-list"),
-      component("Stat", "stat"),
-      component("Table", "table"),
-      component("Theme Toggle", "theme-toggle"),
+      component("Sparkline", "sparkline"),
       component("Timeline", "timeline"),
+      component("Tree Table", "tree-table"),
       component("Tree View", "tree-view"),
-      component("Typography", "typography"),
+      component("Uptime Bar", "uptime-bar"),
+      component("Virtual List", "virtual-list"),
+    ],
+  },
+  {
+    title: "Media & Content",
+    href: "/docs/extended#media-content",
+    items: [
+      component("Audio Player", "audio-player"),
+      component("Carousel", "carousel"),
+      component("Comparison Slider", "comparison-slider"),
+      component("Image Gallery", "image-gallery"),
+      component("Lightbox", "lightbox"),
+      component("Markdown", "markdown"),
       component("Video", "video"),
+    ],
+  },
+  {
+    title: "Workflow & SaaS",
+    href: "/docs/extended#workflow-saas",
+    items: [
+      component("Activity Feed", "activity-feed"),
+      component("API Key Field", "api-key-field"),
+      component("Comment Thread", "comment-thread"),
+      component("Kanban", "kanban"),
+      component("Keyboard Shortcuts Dialog", "keyboard-shortcuts-dialog"),
+      component("Notification Center", "notification-center"),
+      component("Onboarding Checklist", "onboarding-checklist"),
+      component("Selection Bar", "selection-bar"),
+      component("Sortable List", "sortable-list"),
+      component("Tour", "tour"),
+      component("Transfer List", "transfer-list"),
+      component("Usage Meter", "usage-meter"),
+    ],
+  },
+  {
+    title: "Navigation & Utilities",
+    href: "/docs/extended#navigation-utilities",
+    items: [
+      component("Dock", "dock"),
+      component("Marquee", "marquee"),
+      component("Masonry", "masonry"),
+      component("QR Code", "qr-code"),
     ],
   },
   {
@@ -165,6 +233,7 @@ export const componentGroups: DocsNavSection[] = [
       // The thread first, then the steps an agent takes, then what it hands back.
       component("Chat", "chat"),
       component("Message", "message"),
+      component("Message Scroller", "message-scroller"),
       component("Prompt Input", "prompt-input"),
       component("Trace", "trace"),
       component("Reasoning", "reasoning"),
@@ -187,21 +256,34 @@ export const componentGroups: DocsNavSection[] = [
       component("Model Selector", "model-selector"),
     ],
   },
-  {
-    title: "Layout",
-    href: "/docs/components#layout",
-    items: [
-      component("Container", "container"),
-      component("Marquee", "marquee"),
-      component("Message Scroller", "message-scroller"),
-      component("Resizable", "resizable"),
-      component("Stack", "stack"),
-      component("Visually Hidden", "visually-hidden"),
-    ],
-  },
 ];
 
-export const componentItems = componentGroups.flatMap((group) => group.items);
+export const extendedDocsSections: DocsNavSection[] = [
+  {
+    title: "Extended",
+    items: [
+      {
+        name: "Overview",
+        href: "/docs/extended",
+        keywords: "extended composed non-primitive advanced saas",
+      },
+    ],
+  },
+  ...extendedComponentGroups,
+];
+
+const extendedHrefs = new Set(
+  extendedDocsSections.flatMap((section) => section.items.map((item) => item.href)),
+);
+
+export function isExtendedDocsPath(pathname: string) {
+  return extendedHrefs.has(pathname);
+}
+
+export const componentItems = [
+  ...componentGroups,
+  ...extendedComponentGroups,
+].flatMap((group) => group.items);
 
 export const docsSections: DocsNavSection[] = [
   {
@@ -211,6 +293,11 @@ export const docsSections: DocsNavSection[] = [
       { name: "Introduction", href: "/docs" },
       { name: "Installation", href: "/docs/installation" },
       { name: "Components", href: "/docs/components" },
+      {
+        name: "Extended components",
+        href: "/docs/extended",
+        keywords: "extended composed non-primitive advanced saas gantt cron qr",
+      },
       {
         name: "Choose a component",
         href: "/docs/choose",
@@ -299,14 +386,19 @@ export const docsSections: DocsNavSection[] = [
   ...componentGroups,
 ];
 
-export const docsNav = docsSections.flatMap((section) => section.items);
+export const allDocsSections: DocsNavSection[] = [
+  ...docsSections,
+  ...extendedComponentGroups,
+];
+
+export const docsNav = allDocsSections.flatMap((section) => section.items);
 
 export function isNavActive(pathname: string, href: string) {
   return pathname === href;
 }
 
 export function getDocsLocation(pathname: string) {
-  for (const section of docsSections) {
+  for (const section of allDocsSections) {
     if (section.href === pathname) {
       return {
         section,

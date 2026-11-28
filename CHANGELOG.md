@@ -1,5 +1,27 @@
 # Changelog
 
+## [1.4.2](https://github.com/AloneDay-91/LumenUI/compare/v1.4.1...v1.4.2) (2026-11-28)
+
+
+### Added
+
+* **ui:** add 23 extended React components (Date Range Picker, Multi Select, Tree Select, Key Value Editor, Credit Card Input, Voice Input, Cron Picker, Sparkline, Bar List, Uptime Bar, Gantt, Tree Table, Virtual List, Comment Thread, API Key Field, Usage Meter, Keyboard Shortcuts Dialog, Activity Feed, Transfer List, Dock, Masonry, Lightbox, QR Code)
+* **docs:** split sidebar navigation into pinned `Primitives` and `Extended` tabs (`variant="line"`) and add `/docs/extended` overview page
+* **video:** add Extended, Forms & SaaS, WebGL Shaders, and React & Vue 3 CLI showcase scenes with optical blur transitions and a beat-locked 171.43 BPM Liquid DnB soundtrack with synced typing, click, and Nothing-inspired micro-SFX
+
+
+### Changed
+
+* **attachment:** redesign `Attachment` and `AttachmentList` with `card`, `compact`, and `grid` variants, color-coded file-type badges, upload progress and error/retry states, built-in image preview dialog, and `maxVisible` overflow clamping
+* **customize:** rebuild the `/customize` workspace layout using LumenUI design system components
+* **docs:** redesign the What's New card as a dismissible floating card powered by the `Dreamy Fabrica` WebGL shader
+
+
+### Fixed
+
+* **docs:** prevent automatic scroll jump to `#usage` when navigating between component pages with Vue selected
+* **ui:** fix `MultiSelect` and `TreeSelect` popover scroll sizing and chip pointer propagation
+
 ## [1.4.1](https://github.com/AloneDay-91/LumenUI/compare/v1.3.1...v1.4.1) (2026-11-28)
 
 

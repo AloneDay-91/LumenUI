@@ -2892,16 +2892,27 @@ export const componentApis: Record<string, ComponentApi> = {
     slug: "attachment",
     source: "src/components/ui/Attachment.tsx",
     parts: [
-      part("AttachmentList", "Row of attachments that wraps.", [
+      part("AttachmentList", "Wrapping list of attachments with shared variant and optional overflow clamping.", [
         className,
+        { name: "variant", type: `"card" | "compact" | "grid"`, default: `"card"`, description: "Shared layout variant for child attachments." },
+        { name: "maxVisible", type: "number", description: "Collapses items beyond this count behind a +N more button." },
         children,
       ]),
-      part("Attachment", "One file.", [
+      part("Attachment", "One file attachment with type icon/thumbnail, status, preview dialog, and actions.", [
         className,
-        { name: "name", type: "string", description: "File name." },
-        { name: "type", type: "string", description: "MIME type. Picks the icon." },
-        { name: "size", type: "number", description: "Bytes." },
-        { name: "previewUrl", type: "string", description: "Thumbnail for images." },
+        { name: "name", type: "string", description: "File name (also used as extension fallback for icons)." },
+        { name: "type", type: "string", description: "MIME type. Picks the color-coded icon." },
+        { name: "size", type: "number", description: "File size in bytes." },
+        { name: "previewUrl", type: "string", description: "Thumbnail and preview dialog source for images." },
+        { name: "variant", type: `"card" | "compact" | "grid"`, description: "Overrides the variant inherited from AttachmentList." },
+        { name: "status", type: `"idle" | "uploading" | "complete" | "error"`, default: `"idle"`, description: "Transfer state." },
+        { name: "progress", type: "number", description: "Upload percentage (0–100) shown while uploading." },
+        { name: "error", type: "string", description: "Error message; switches the attachment to error styling." },
+        { name: "previewable", type: "boolean", default: "true", description: "Enables the built-in image preview dialog." },
+        { name: "downloadUrl", type: "string", description: "Direct download link; renders a download button." },
+        { name: "onDownload", type: "() => void", description: "Custom download handler." },
+        { name: "onPreview", type: "() => void", description: "Overrides the built-in preview dialog." },
+        { name: "onRetry", type: "() => void", description: "Shows a retry button in error state." },
         { name: "onRemove", type: "() => void", description: "Shows a remove button." },
       ]),
     ],
@@ -3354,6 +3365,337 @@ export const componentApis: Record<string, ComponentApi> = {
         { name: "focusable", type: "boolean", default: "false", description: "Shows while focused, for skip links." },
         render,
         children,
+      ]),
+    ],
+  },
+  "date-range-picker": {
+    slug: "date-range-picker",
+    source: "src/components/ui/DateRangePicker.tsx",
+    parts: [
+      part("DateRangePicker", "Dual-month range calendar with presets in a Popover.", [
+        className,
+        { name: "value", type: "DateRange", description: "Controlled start/end date range." },
+        { name: "defaultValue", type: "DateRange", description: "Uncontrolled initial range." },
+        { name: "onValueChange", type: "(range: DateRange) => void", description: "Called when the range changes." },
+        { name: "presets", type: "DateRangePreset[]", description: "Quick range presets shown beside the calendar." },
+        { name: "numberOfMonths", type: "1 | 2", default: "2", description: "Visible calendar months." },
+        { name: "clearable", type: "boolean", default: "true", description: "Allow clearing the selected range." },
+        { name: "disabled", type: "boolean", description: "Disable the trigger." },
+      ]),
+    ],
+  },
+  "multi-select": {
+    slug: "multi-select",
+    source: "src/components/ui/MultiSelect.tsx",
+    parts: [
+      part("MultiSelect", "Searchable multi-value selector with badge chips.", [
+        className,
+        { name: "options", type: "MultiSelectOption[]", description: "Available options." },
+        { name: "value", type: "string[]", description: "Controlled selected option values." },
+        { name: "defaultValue", type: "string[]", description: "Initial selected values." },
+        { name: "onValueChange", type: "(value: string[]) => void", description: "Called when selection changes." },
+        { name: "maxVisible", type: "number", default: "3", description: "Visible chips before +N overflow." },
+        { name: "searchable", type: "boolean", default: "true", description: "Filter options by query." },
+        { name: "disabled", type: "boolean", description: "Disable the trigger." },
+      ]),
+    ],
+  },
+  "tree-select": {
+    slug: "tree-select",
+    source: "src/components/ui/TreeSelect.tsx",
+    parts: [
+      part("TreeSelect", "Hierarchical dropdown tree selector.", [
+        className,
+        { name: "nodes", type: "TreeSelectNode[]", description: "Hierarchical tree nodes." },
+        { name: "multiple", type: "boolean", default: "false", description: "Allow selecting multiple nodes." },
+        { name: "value", type: "string | string[] | null", description: "Controlled selected node ID(s)." },
+        { name: "defaultValue", type: "string | string[] | null", description: "Initial selection." },
+        { name: "onValueChange", type: "(value: string | string[] | null) => void", description: "Called when selection changes." },
+        { name: "searchable", type: "boolean", default: "true", description: "Search nodes while keeping matching ancestors." },
+      ]),
+    ],
+  },
+  "key-value-editor": {
+    slug: "key-value-editor",
+    source: "src/components/ui/KeyValueEditor.tsx",
+    parts: [
+      part("KeyValueEditor", "Editable key/value rows with secret masking and .env paste.", [
+        className,
+        { name: "value", type: "KeyValuePair[]", description: "Controlled rows." },
+        { name: "defaultValue", type: "KeyValuePair[]", description: "Initial rows." },
+        { name: "onValueChange", type: "(pairs: KeyValuePair[]) => void", description: "Called when rows change." },
+        { name: "allowSecret", type: "boolean", default: "true", description: "Show a mask/reveal toggle per row." },
+        { name: "allowBulkPaste", type: "boolean", default: "true", description: "Parse pasted KEY=VALUE lines into rows." },
+      ]),
+    ],
+  },
+  "credit-card-input": {
+    slug: "credit-card-input",
+    source: "src/components/ui/CreditCardInput.tsx",
+    parts: [
+      part("CreditCardInput", "Formatted card number, brand detection, expiry, and CVC.", [
+        className,
+        { name: "value", type: "Partial<CreditCardValue>", description: "Controlled card fields." },
+        { name: "defaultValue", type: "Partial<CreditCardValue>", description: "Initial card fields." },
+        { name: "onValueChange", type: "(value: CreditCardValue) => void", description: "Called with formatted fields, brand, and Luhn validity." },
+        { name: "disabled", type: "boolean", description: "Disable all inputs." },
+      ]),
+    ],
+  },
+  "voice-input": {
+    slug: "voice-input",
+    source: "src/components/ui/VoiceInput.tsx",
+    parts: [
+      part("VoiceInput", "Microphone recorder with live waveform bars and timer.", [
+        className,
+        { name: "demo", type: "boolean", default: "false", description: "Simulate audio levels without requesting microphone access." },
+        { name: "bars", type: "number", default: "24", description: "Number of waveform bars." },
+        { name: "maxDuration", type: "number", description: "Auto-stop duration in seconds." },
+        { name: "onStateChange", type: "(state: VoiceInputState) => void", description: "Called when recorder state changes." },
+        { name: "onRecordingComplete", type: "(result: VoiceInputResult) => void", description: "Called with duration and optional audio blob." },
+      ]),
+    ],
+  },
+  "cron-picker": {
+    slug: "cron-picker",
+    source: "src/components/ui/CronPicker.tsx",
+    parts: [
+      part("CronPicker", "Visual recurring schedule builder synced with a 5-field cron expression.", [
+        className,
+        { name: "value", type: "string", description: "Controlled 5-field cron expression." },
+        { name: "defaultValue", type: "string", default: '"0 9 * * 1-5"', description: "Initial cron expression." },
+        { name: "onValueChange", type: "(expression: string) => void", description: "Called when the cron expression changes." },
+        { name: "disabled", type: "boolean", description: "Disable controls." },
+      ]),
+    ],
+  },
+  sparkline: {
+    slug: "sparkline",
+    source: "src/components/ui/Sparkline.tsx",
+    parts: [
+      part("Sparkline", "Lightweight inline SVG sparkline with line, area, and bar modes.", [
+        className,
+        { name: "data", type: "number[]", description: "Ordered numeric series." },
+        { name: "variant", type: '"line" | "area" | "bar"', default: '"line"', description: "Visual style." },
+        { name: "color", type: '"primary" | "jade" | "orange" | "crimson" | "indigo" | "cyan"', default: '"primary"', description: "Semantic tone." },
+        { name: "height", type: "number", default: "40", description: "SVG height in pixels." },
+        { name: "interactive", type: "boolean", default: "true", description: "Show hover point readout." },
+      ]),
+    ],
+  },
+  "bar-list": {
+    slug: "bar-list",
+    source: "src/components/ui/BarList.tsx",
+    parts: [
+      part("BarList", "Proportional horizontal bar ranking list.", [
+        className,
+        { name: "data", type: "BarListItem[]", description: "Ranked items with name and numeric value." },
+        { name: "color", type: '"primary" | "jade" | "orange" | "crimson" | "indigo" | "cyan"', default: '"primary"', description: "Default bar tone." },
+        { name: "sortOrder", type: '"descending" | "ascending" | "none"', default: '"descending"', description: "Sort order for rows." },
+        { name: "valueFormatter", type: "(value: number) => React.ReactNode", description: "Formats the right-aligned value." },
+      ]),
+    ],
+  },
+  "uptime-bar": {
+    slug: "uptime-bar",
+    source: "src/components/ui/UptimeBar.tsx",
+    parts: [
+      part("UptimeBar", "Multi-day availability history bar with status tooltips.", [
+        className,
+        { name: "days", type: "UptimeDay[]", description: "Daily status entries." },
+        { name: "title", type: "React.ReactNode", description: "Service or check name." },
+        { name: "showLegend", type: "boolean", default: "false", description: "Show status color legend." },
+        { name: "height", type: "number", default: "32", description: "Segment bar height in pixels." },
+      ]),
+    ],
+  },
+  gantt: {
+    slug: "gantt",
+    source: "src/components/ui/Gantt.tsx",
+    parts: [
+      part("Gantt", "Interactive horizontal timeline scheduler with groups and progress bars.", [
+        className,
+        { name: "tasks", type: "GanttTask[]", description: "Scheduled tasks with start/end dates." },
+        { name: "groups", type: "GanttGroup[]", description: "Optional collapsible row groups." },
+        { name: "zoom", type: '"day" | "week" | "month"', default: '"week"', description: "Timeline zoom scale." },
+        { name: "showTodayLine", type: "boolean", default: "true", description: "Render vertical marker for today." },
+        { name: "onSelectTask", type: "(task: GanttTask) => void", description: "Called when a task bar is clicked." },
+      ]),
+    ],
+  },
+  "tree-table": {
+    slug: "tree-table",
+    source: "src/components/ui/TreeTable.tsx",
+    parts: [
+      part("TreeTable", "Expandable hierarchical data table with selection and custom cells.", [
+        className,
+        { name: "rows", type: "TreeTableRow<T>[]", description: "Nested table rows." },
+        { name: "columns", type: "TreeTableColumn<T>[]", description: "Column definitions." },
+        { name: "selectable", type: "boolean", default: "false", description: "Enable row selection checkboxes." },
+        { name: "showToolbar", type: "boolean", default: "true", description: "Show Expand all / Collapse all controls." },
+      ]),
+    ],
+  },
+  "virtual-list": {
+    slug: "virtual-list",
+    source: "src/components/ui/VirtualList.tsx",
+    parts: [
+      part("VirtualList", "Virtualized scroll list for rendering thousands of items smoothly.", [
+        className,
+        { name: "items", type: "readonly T[]", description: "Full item array." },
+        { name: "itemHeight", type: "number", description: "Fixed row height in pixels." },
+        { name: "height", type: "number", description: "Viewport height in pixels." },
+        { name: "overscan", type: "number", default: "5", description: "Extra rows rendered above and below viewport." },
+        { name: "renderItem", type: "(item: T, index: number) => React.ReactNode", description: "Row renderer." },
+      ]),
+    ],
+  },
+  "comment-thread": {
+    slug: "comment-thread",
+    source: "src/components/ui/CommentThread.tsx",
+    parts: [
+      part("CommentThread", "Nested comment thread with reactions, replies, and resolve state.", [
+        className,
+        { name: "comments", type: "CommentItem[]", description: "Root comments with optional nested replies." },
+        { name: "resolved", type: "boolean", description: "Controlled resolved state." },
+        { name: "onResolvedChange", type: "(resolved: boolean) => void", description: "Called when resolved state toggles." },
+        { name: "onToggleReaction", type: "(commentId: string, emoji: string) => void", description: "Called when a reaction pill is clicked." },
+        { name: "onReply", type: "(content: string, parentId?: string) => void", description: "Called when a reply is submitted." },
+      ]),
+    ],
+  },
+  "api-key-field": {
+    slug: "api-key-field",
+    source: "src/components/ui/ApiKeyField.tsx",
+    parts: [
+      part("ApiKeyField", "Masked API key display with reveal, copy, status, and rotation.", [
+        className,
+        { name: "value", type: "string", description: "Full secret or API key value." },
+        { name: "label", type: "string", description: "Key label." },
+        { name: "status", type: '"active" | "expiring" | "revoked"', default: '"active"', description: "Lifecycle status badge." },
+        { name: "onRotate", type: "() => void | Promise<void>", description: "Enables inline-confirmed key rotation." },
+        { name: "lastUsed", type: "string", description: "Last used timestamp text." },
+        { name: "expiresAt", type: "string", description: "Expiration text." },
+      ]),
+    ],
+  },
+  "usage-meter": {
+    slug: "usage-meter",
+    source: "src/components/ui/UsageMeter.tsx",
+    parts: [
+      part("UsageMeter", "Multi-segment resource quota meter with warning and critical thresholds.", [
+        className,
+        { name: "title", type: "React.ReactNode", description: "Meter heading." },
+        { name: "segments", type: "UsageSegment[]", description: "Resource usage segments." },
+        { name: "limit", type: "number", description: "Quota limit." },
+        { name: "unit", type: "string", description: "Optional unit suffix." },
+        { name: "warningThreshold", type: "number", default: "0.8", description: "Threshold for warning styling." },
+        { name: "criticalThreshold", type: "number", default: "0.95", description: "Threshold for critical styling." },
+      ]),
+    ],
+  },
+  "keyboard-shortcuts-dialog": {
+    slug: "keyboard-shortcuts-dialog",
+    source: "src/components/ui/KeyboardShortcutsDialog.tsx",
+    parts: [
+      part("KeyboardShortcutsDialog", "Searchable keyboard shortcuts modal grouped by category.", [
+        className,
+        { name: "groups", type: "ShortcutGroup[]", description: "Categorized shortcut entries." },
+        open,
+        defaultOpen,
+        onOpenChange,
+        { name: "enableHotkey", type: "boolean", default: "true", description: "Toggle with the ? key outside inputs." },
+        { name: "trigger", type: "React.ReactElement", description: "Optional trigger element." },
+      ]),
+    ],
+  },
+  "activity-feed": {
+    slug: "activity-feed",
+    source: "src/components/ui/ActivityFeed.tsx",
+    parts: [
+      part("ActivityFeed", "Chronological activity stream grouped by date with category filters.", [
+        className,
+        { name: "events", type: "ActivityEvent[]", description: "Activity events grouped by dateGroup." },
+        { name: "filterable", type: "boolean", default: "true", description: "Show category filter pills." },
+        { name: "activeCategory", type: "string", description: "Controlled active category filter." },
+        { name: "onCategoryChange", type: "(category: string) => void", description: "Called when category filter changes." },
+      ]),
+    ],
+  },
+  "transfer-list": {
+    slug: "transfer-list",
+    source: "src/components/ui/TransferList.tsx",
+    parts: [
+      part("TransferList", "Dual listbox for moving items between available and selected panels.", [
+        className,
+        { name: "items", type: "TransferItem[]", description: "All transferable items." },
+        { name: "value", type: "string[]", description: "Controlled selected item IDs." },
+        { name: "defaultValue", type: "string[]", description: "Initial selected item IDs." },
+        { name: "onValueChange", type: "(value: string[]) => void", description: "Called when selected IDs change." },
+        { name: "titles", type: "[string, string]", default: '["Available", "Selected"]', description: "Panel headings." },
+        { name: "searchable", type: "boolean", default: "true", description: "Show search input in both panels." },
+      ]),
+    ],
+  },
+  dock: {
+    slug: "dock",
+    source: "src/components/ui/Dock.tsx",
+    parts: [
+      part("Dock", "Floating action dock with pointer-proximity magnification.", [
+        className,
+        { name: "orientation", type: '"horizontal" | "vertical"', default: '"horizontal"', description: "Layout orientation." },
+        { name: "magnification", type: "number", default: "1.45", description: "Peak hover scale factor." },
+        { name: "distance", type: "number", default: "120", description: "Proximity radius in pixels." },
+        children,
+      ]),
+      part("DockItem", "Interactive dock button with tooltip label and active dot.", [
+        className,
+        { name: "label", type: "string", description: "Tooltip and accessible label." },
+        { name: "active", type: "boolean", default: "false", description: "Show active dot indicator." },
+        children,
+      ]),
+      part("DockSeparator", "Auto-oriented divider between dock groups.", [className]),
+    ],
+  },
+  masonry: {
+    slug: "masonry",
+    source: "src/components/ui/Masonry.tsx",
+    parts: [
+      part("Masonry", "Responsive multi-column masonry grid for variable-height content.", [
+        className,
+        { name: "columns", type: "number | { base?, sm?, md?, lg?, xl? }", default: "{ base: 1, sm: 2, md: 3 }", description: "Column count or responsive breakpoints." },
+        { name: "gap", type: "number", default: "16", description: "Horizontal and vertical gap in pixels." },
+        children,
+      ]),
+      part("MasonryItem", "Wrapper for a single masonry card or media tile.", [className, children]),
+    ],
+  },
+  lightbox: {
+    slug: "lightbox",
+    source: "src/components/ui/Lightbox.tsx",
+    parts: [
+      part("Lightbox", "Fullscreen media viewer with keyboard navigation, zoom, and thumbnails.", [
+        className,
+        { name: "items", type: "LightboxMedia[]", description: "Media items with src, alt, and optional caption." },
+        open,
+        onOpenChange,
+        { name: "index", type: "number", description: "Controlled active item index." },
+        { name: "defaultIndex", type: "number", default: "0", description: "Initial active index." },
+        { name: "showThumbnails", type: "boolean", default: "true", description: "Render bottom thumbnail strip." },
+      ]),
+    ],
+  },
+  "qr-code": {
+    slug: "qr-code",
+    source: "src/components/ui/QrCode.tsx",
+    parts: [
+      part("QrCode", "Zero-dependency themeable SVG QR code generator with optional logo and download.", [
+        className,
+        { name: "value", type: "string", description: "Text or URL encoded into the QR code." },
+        { name: "size", type: "number", default: "192", description: "SVG width and height in pixels." },
+        { name: "quietZone", type: "number", default: "2", description: "Margin in modules around the QR matrix." },
+        { name: "logo", type: "React.ReactNode", description: "Optional centered logo overlay." },
+        { name: "downloadable", type: "boolean", default: "false", description: "Show an SVG download button." },
       ]),
     ],
   },

@@ -59,7 +59,7 @@ export function SkyLockup({
   before = "Copy it,",
   after = "own it.",
   brand = "Lumen UI",
-  tagline = "Copy-paste components, built on Base UI.",
+  tagline = "157 React & 121 Vue components. Built to own.",
 }: SkyLockupProps) {
   const f = useCurrentFrame()
   const brandW = useWidth(brand, LOCKUP_SIZE)

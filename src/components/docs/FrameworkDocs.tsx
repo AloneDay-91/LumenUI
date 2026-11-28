@@ -2,11 +2,11 @@
 
 import { InfoIcon } from "lucide-react"
 import Link from "next/link"
-import { useEffect, useRef, type ReactNode } from "react"
+import { useEffect, type ReactNode } from "react"
 
 import { CodeBlock } from "@/components/docs/CodeBlock"
 import { Callout, CalloutIcon, CalloutText } from "@/components/ui/Callout"
-import { useFramework } from "@/lib/use-framework"
+import { DOCS_FRAMEWORK_EVENT, useFramework } from "@/lib/use-framework"
 import { vueInstallCommand } from "@/lib/vue-components"
 
 type VueExample = { item: string; usage: string }
@@ -44,15 +44,14 @@ export function FrameworkUsage({
   vue?: VueExample
 }) {
   const [picked] = useFramework()
-  const skipScroll = useRef(true)
 
   useEffect(() => {
-    if (skipScroll.current) {
-      skipScroll.current = false
-      return
+    const onFrameworkChange = () => {
+      requestAnimationFrame(revealUsage)
     }
-    revealUsage()
-  }, [picked])
+    window.addEventListener(DOCS_FRAMEWORK_EVENT, onFrameworkChange)
+    return () => window.removeEventListener(DOCS_FRAMEWORK_EVENT, onFrameworkChange)
+  }, [])
 
   const sample =
     picked !== "vue" ? (

@@ -13,6 +13,19 @@
       "utils"
     ]
   },
+  "activity-feed": {
+    "title": "Activity Feed",
+    "internal": false,
+    "files": [
+      "ActivityFeed.tsx"
+    ],
+    "dependencies": [],
+    "registryDependencies": [
+      "avatar",
+      "badge",
+      "utils"
+    ]
+  },
   "alert": {
     "title": "Alert",
     "internal": false,
@@ -40,6 +53,22 @@
       "utils"
     ]
   },
+  "api-key-field": {
+    "title": "Api Key Field",
+    "internal": false,
+    "files": [
+      "ApiKeyField.tsx"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "badge",
+      "button",
+      "copy-button",
+      "utils"
+    ]
+  },
   "aspect-ratio": {
     "title": "Aspect Ratio",
     "internal": false,
@@ -61,7 +90,10 @@
       "lucide-react"
     ],
     "registryDependencies": [
+      "button",
+      "dialog",
       "file-upload",
+      "spinner",
       "utils"
     ]
   },
@@ -145,6 +177,19 @@
     ],
     "registryDependencies": [
       "button-variants",
+      "utils"
+    ]
+  },
+  "bar-list": {
+    "title": "Bar List",
+    "internal": false,
+    "files": [
+      "BarList.tsx"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "registryDependencies": [
       "utils"
     ]
   },
@@ -403,6 +448,23 @@
       "utils"
     ]
   },
+  "comment-thread": {
+    "title": "Comment Thread",
+    "internal": false,
+    "files": [
+      "CommentThread.tsx"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "avatar",
+      "badge",
+      "button",
+      "textarea",
+      "utils"
+    ]
+  },
   "comparison-slider": {
     "title": "Comparison Slider",
     "internal": false,
@@ -488,6 +550,43 @@
       "utils"
     ]
   },
+  "credit-card-input": {
+    "title": "Credit Card Input",
+    "internal": false,
+    "files": [
+      "CreditCardInput.tsx"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "input",
+      "input-group",
+      "label",
+      "utils"
+    ]
+  },
+  "cron-picker": {
+    "title": "Cron Picker",
+    "internal": false,
+    "files": [
+      "CronPicker.tsx"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "badge",
+      "input",
+      "label",
+      "select",
+      "separator",
+      "tabs",
+      "toggle",
+      "toggle-group",
+      "utils"
+    ]
+  },
   "currency-input": {
     "title": "Currency Input",
     "internal": false,
@@ -547,6 +646,23 @@
       "utils"
     ]
   },
+  "date-range-picker": {
+    "title": "Date Range Picker",
+    "internal": false,
+    "files": [
+      "DateRangePicker.tsx"
+    ],
+    "dependencies": [
+      "date-fns",
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "button",
+      "popover",
+      "separator",
+      "utils"
+    ]
+  },
   "dialog": {
     "title": "Dialog",
     "internal": false,
@@ -574,6 +690,19 @@
     ],
     "registryDependencies": [
       "copy-button",
+      "utils"
+    ]
+  },
+  "dock": {
+    "title": "Dock",
+    "internal": false,
+    "files": [
+      "Dock.tsx"
+    ],
+    "dependencies": [],
+    "registryDependencies": [
+      "separator",
+      "tooltip",
       "utils"
     ]
   },
@@ -731,6 +860,20 @@
       "utils"
     ]
   },
+  "gantt": {
+    "title": "Gantt",
+    "internal": false,
+    "files": [
+      "Gantt.tsx"
+    ],
+    "dependencies": [
+      "date-fns",
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
   "gauge": {
     "title": "Gauge",
     "internal": false,
@@ -873,6 +1016,40 @@
       "utils"
     ]
   },
+  "key-value-editor": {
+    "title": "Key Value Editor",
+    "internal": false,
+    "files": [
+      "KeyValueEditor.tsx"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "badge",
+      "button",
+      "input",
+      "utils"
+    ]
+  },
+  "keyboard-shortcuts-dialog": {
+    "title": "Keyboard Shortcuts Dialog",
+    "internal": false,
+    "files": [
+      "KeyboardShortcutsDialog.tsx"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "button",
+      "dialog",
+      "input",
+      "kbd",
+      "separator",
+      "utils"
+    ]
+  },
   "label": {
     "title": "Label",
     "internal": false,
@@ -881,6 +1058,20 @@
     ],
     "dependencies": [],
     "registryDependencies": [
+      "utils"
+    ]
+  },
+  "lightbox": {
+    "title": "Lightbox",
+    "internal": false,
+    "files": [
+      "Lightbox.tsx"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "button",
       "utils"
     ]
   },
@@ -907,6 +1098,17 @@
     "dependencies": [
       "lucide-react"
     ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  "masonry": {
+    "title": "Masonry",
+    "internal": false,
+    "files": [
+      "Masonry.tsx"
+    ],
+    "dependencies": [],
     "registryDependencies": [
       "utils"
     ]
@@ -995,6 +1197,24 @@
     ],
     "registryDependencies": [
       "select",
+      "utils"
+    ]
+  },
+  "multi-select": {
+    "title": "Multi Select",
+    "internal": false,
+    "files": [
+      "MultiSelect.tsx"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "badge",
+      "button",
+      "input-group",
+      "popover",
+      "separator",
       "utils"
     ]
   },
@@ -1187,6 +1407,20 @@
     "internal": false,
     "files": [
       "PromptInput.tsx"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "button",
+      "utils"
+    ]
+  },
+  "qr-code": {
+    "title": "Qr Code",
+    "internal": false,
+    "files": [
+      "QrCode.tsx"
     ],
     "dependencies": [
       "lucide-react"
@@ -1432,6 +1666,17 @@
     ],
     "registryDependencies": [
       "trace"
+    ]
+  },
+  "sparkline": {
+    "title": "Sparkline",
+    "internal": false,
+    "files": [
+      "Sparkline.tsx"
+    ],
+    "dependencies": [],
+    "registryDependencies": [
+      "utils"
     ]
   },
   "spinner": {
@@ -1802,6 +2047,57 @@
       "utils"
     ]
   },
+  "transfer-list": {
+    "title": "Transfer List",
+    "internal": false,
+    "files": [
+      "TransferList.tsx"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "badge",
+      "button",
+      "checkbox",
+      "input",
+      "scroll-area",
+      "utils"
+    ]
+  },
+  "tree-select": {
+    "title": "Tree Select",
+    "internal": false,
+    "files": [
+      "TreeSelect.tsx"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "badge",
+      "button",
+      "input-group",
+      "popover",
+      "separator",
+      "utils"
+    ]
+  },
+  "tree-table": {
+    "title": "Tree Table",
+    "internal": false,
+    "files": [
+      "TreeTable.tsx"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "button",
+      "checkbox",
+      "utils"
+    ]
+  },
   "tree-view": {
     "title": "Tree View",
     "internal": false,
@@ -1829,6 +2125,34 @@
       "utils"
     ]
   },
+  "uptime-bar": {
+    "title": "Uptime Bar",
+    "internal": false,
+    "files": [
+      "UptimeBar.tsx"
+    ],
+    "dependencies": [
+      "date-fns"
+    ],
+    "registryDependencies": [
+      "tooltip",
+      "utils"
+    ]
+  },
+  "usage-meter": {
+    "title": "Usage Meter",
+    "internal": false,
+    "files": [
+      "UsageMeter.tsx"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "badge",
+      "utils"
+    ]
+  },
   "video": {
     "title": "Video",
     "internal": false,
@@ -1845,6 +2169,17 @@
       "utils"
     ]
   },
+  "virtual-list": {
+    "title": "Virtual List",
+    "internal": false,
+    "files": [
+      "VirtualList.tsx"
+    ],
+    "dependencies": [],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
   "visually-hidden": {
     "title": "Visually Hidden",
     "internal": false,
@@ -1855,6 +2190,21 @@
       "@base-ui/react"
     ],
     "registryDependencies": [
+      "utils"
+    ]
+  },
+  "voice-input": {
+    "title": "Voice Input",
+    "internal": false,
+    "files": [
+      "VoiceInput.tsx"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "badge",
+      "button",
       "utils"
     ]
   },

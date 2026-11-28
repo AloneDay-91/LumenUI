@@ -14,12 +14,19 @@ export type ChangelogItem = {
   links?: ChangelogLink[];
 };
 
+export type ChangelogHighlight = {
+  icon: "sparkles" | "layers" | "palette" | "zap" | "globe" | "shield";
+  title: string;
+  description: string;
+};
+
 export type ChangelogRelease = {
   version: string;
   /** A short name for the release, two to five words. Shown next to the version. */
   title: string;
   date: string;
   summary: string;
+  highlights?: ChangelogHighlight[];
   items: ChangelogItem[];
 };
 
@@ -185,13 +192,96 @@ const fieldComponents: ChangelogLink[] = [
   { name: "Currency Input", href: "/docs/components/currency-input", new: true },
 ];
 
+const expandedReactComponents: ChangelogLink[] = [
+  { name: "Date Range Picker", href: "/docs/components/date-range-picker", new: true },
+  { name: "Multi Select", href: "/docs/components/multi-select", new: true },
+  { name: "Tree Select", href: "/docs/components/tree-select", new: true },
+  { name: "Key Value Editor", href: "/docs/components/key-value-editor", new: true },
+  { name: "Credit Card Input", href: "/docs/components/credit-card-input", new: true },
+  { name: "Voice Input", href: "/docs/components/voice-input", new: true },
+  { name: "Cron Picker", href: "/docs/components/cron-picker", new: true },
+  { name: "Sparkline", href: "/docs/components/sparkline", new: true },
+  { name: "Bar List", href: "/docs/components/bar-list", new: true },
+  { name: "Uptime Bar", href: "/docs/components/uptime-bar", new: true },
+  { name: "Gantt", href: "/docs/components/gantt", new: true },
+  { name: "Tree Table", href: "/docs/components/tree-table", new: true },
+  { name: "Virtual List", href: "/docs/components/virtual-list", new: true },
+  { name: "Comment Thread", href: "/docs/components/comment-thread", new: true },
+  { name: "API Key Field", href: "/docs/components/api-key-field", new: true },
+  { name: "Usage Meter", href: "/docs/components/usage-meter", new: true },
+  { name: "Keyboard Shortcuts Dialog", href: "/docs/components/keyboard-shortcuts-dialog", new: true },
+  { name: "Activity Feed", href: "/docs/components/activity-feed", new: true },
+  { name: "Transfer List", href: "/docs/components/transfer-list", new: true },
+  { name: "Dock", href: "/docs/components/dock", new: true },
+  { name: "Masonry", href: "/docs/components/masonry", new: true },
+  { name: "Lightbox", href: "/docs/components/lightbox", new: true },
+  { name: "QR Code", href: "/docs/components/qr-code", new: true },
+];
+
 export const changelog: ChangelogRelease[] = [
+  {
+    version: "1.4.2",
+    title: "23 Extended components & Attachment v2",
+    date: "2026-11-28",
+    summary:
+      "Twenty-three new extended React components, a Primitives/Extended docs sidebar, a redesigned Attachment component with variants and preview dialog, a LumenUI-built Customize workspace, and an upgraded beat-locked showcase film.",
+    highlights: [
+      {
+        icon: "sparkles",
+        title: "23 Extended Components",
+        description: "Forms, data visualizations, SaaS flows, and layout components built on primitives.",
+      },
+      {
+        icon: "layers",
+        title: "Attachment v2",
+        description: "Card, compact, and grid variants with upload progress, retry, and image preview dialog.",
+      },
+      {
+        icon: "zap",
+        title: "Primitives & Extended",
+        description: "Pinned docs sidebar tabs, /docs/extended overview, and floating What's New card.",
+      },
+    ],
+    items: [
+      {
+        kind: "added",
+        text: "Twenty-three new extended React components: Date Range Picker, Multi Select, Tree Select, Key Value Editor, Credit Card Input, Voice Input, Cron Picker, Sparkline, Bar List, Uptime Bar, Gantt, Tree Table, Virtual List, Comment Thread, API Key Field, Usage Meter, Keyboard Shortcuts Dialog, Activity Feed, Transfer List, Dock, Masonry, Lightbox, and QR Code.",
+        links: expandedReactComponents,
+      },
+      {
+        kind: "added",
+        text: "Primitives and Extended sidebar tabs pinned at the top of the docs navigation, plus the /docs/extended overview grid.",
+        href: "/docs/extended",
+        new: true,
+      },
+      {
+        kind: "changed",
+        text: "Redesigned Attachment and AttachmentList with card, compact, and grid variants, color-coded file-type icons, upload progress and error/retry states, built-in image preview dialog, and maxVisible overflow.",
+        href: "/docs/components/attachment",
+        new: true,
+      },
+      {
+        kind: "changed",
+        text: "Rebuilt the /customize workspace exclusively with LumenUI components and redesigned What's New as a floating release card using the Dreamy Fabrica WebGL shader.",
+        href: "/customize",
+      },
+      {
+        kind: "changed",
+        text: "Upgraded the Lumen showcase video with Extended, Forms & SaaS, WebGL Shaders, and React & Vue 3 CLI scenes, optical blur transitions, and a beat-locked 171.43 BPM Liquid DnB soundtrack.",
+        href: "/video",
+      },
+      {
+        kind: "fixed",
+        text: "Stopped component navigation from auto-scrolling to #usage when Vue is selected in localStorage, and fixed Multi Select and Tree Select popover scrolling.",
+      },
+    ],
+  },
   {
     version: "1.4.1",
     title: "Vue 3, Medusa UI, floating nav",
     date: "2026-11-28",
     summary:
-      "Vue 3 component library on Reka UI with CLI support, per-stack framework guides, a floating-panel Navigation Menu with Base UI transitions, full Medusa UI preset alignment, and removal of the legacy Blocks section.",
+      "Vue 3 component library on Reka UI with CLI support, per-stack framework guides, a floating-panel Navigation Menu, and full Medusa UI preset alignment.",
     items: [
       {
         kind: "added",

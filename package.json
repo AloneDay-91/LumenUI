@@ -1,6 +1,6 @@
 {
   "name": "design-system-lumenui",
-  "version": "1.4.1",
+  "version": "1.4.2",
   "private": true,
   "license": "MIT",
   "homepage": "https://github.com/AloneDay-91/LumenUI",
@@ -19,7 +19,7 @@
     "build": "next build --turbopack",
     "start": "next start",
     "studio": "remotion studio",
-    "music": "node scripts/generate-showcase-music.mjs 41",
+    "music": "node scripts/generate-showcase-music.mjs 49",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "test": "node --experimental-strip-types --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test \"cli/test/*.test.js\" src/lib/theme-preset.test.ts",

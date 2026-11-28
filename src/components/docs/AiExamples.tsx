@@ -115,21 +115,146 @@ export function MessageScrollerDemo() {
   )
 }
 
+const SAMPLE_SVG_PREVIEW =
+  "data:image/svg+xml;utf8," +
+  encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="480" height="320" viewBox="0 0 480 320"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#141b2d"/><stop offset="50%" stop-color="#2c698d"/><stop offset="100%" stop-color="#bae8e8"/></linearGradient></defs><rect width="480" height="320" fill="url(#g)"/><circle cx="340" cy="110" r="76" fill="#fff5eb" opacity="0.22"/><rect x="44" y="180" width="220" height="84" rx="14" fill="#ffffff" opacity="0.16"/></svg>`
+  )
+
+const INITIAL_ATTACHMENTS = [
+  {
+    name: "hero-banner.png",
+    type: "image/png",
+    size: 428_000,
+    previewUrl: SAMPLE_SVG_PREVIEW,
+  },
+  { name: "brief.pdf", type: "application/pdf", size: 182_000 },
+  { name: "tokens.json", type: "application/json", size: 4_200 },
+  { name: "metrics.csv", type: "text/csv", size: 28_400 },
+]
+
 export function AttachmentDemo() {
-  const [files, setFiles] = React.useState([
-    { name: "brief.pdf", type: "application/pdf", size: 182_000 },
-    { name: "tokens.json", type: "application/json", size: 4_200 },
-    { name: "notes.md", type: "text/markdown", size: 1_100 },
-  ])
+  const [files, setFiles] = React.useState(INITIAL_ATTACHMENTS)
+
+  if (files.length === 0) {
+    return (
+      <Button variant="outline" size="sm" onClick={() => setFiles(INITIAL_ATTACHMENTS)}>
+        Reset attachments
+      </Button>
+    )
+  }
+
   return (
     <AttachmentList>
       {files.map((file) => (
         <Attachment
           key={file.name}
           {...file}
+          onDownload={() => {}}
           onRemove={() => setFiles((all) => all.filter((f) => f.name !== file.name))}
         />
       ))}
+    </AttachmentList>
+  )
+}
+
+export function AttachmentVariantsDemo() {
+  return (
+    <div className="flex w-full flex-col gap-5">
+      <div className="space-y-2">
+        <p className="text-xs font-medium text-muted-foreground">Compact</p>
+        <AttachmentList variant="compact">
+          <Attachment
+            name="hero-banner.png"
+            type="image/png"
+            size={428_000}
+            previewUrl={SAMPLE_SVG_PREVIEW}
+            onRemove={() => {}}
+          />
+          <Attachment name="brief.pdf" type="application/pdf" size={182_000} onRemove={() => {}} />
+          <Attachment name="tokens.json" type="application/json" size={4_200} onRemove={() => {}} />
+        </AttachmentList>
+      </div>
+
+      <div className="space-y-2">
+        <p className="text-xs font-medium text-muted-foreground">Grid</p>
+        <AttachmentList variant="grid">
+          <Attachment
+            name="hero-banner.png"
+            type="image/png"
+            size={428_000}
+            previewUrl={SAMPLE_SVG_PREVIEW}
+            onRemove={() => {}}
+          />
+          <Attachment name="release-v1.4.zip" type="application/zip" size={2_480_000} onRemove={() => {}} />
+          <Attachment name="demo-reel.mp4" type="video/mp4" size={8_900_000} onRemove={() => {}} />
+          <Attachment name="voice-note.mp3" type="audio/mpeg" size={1_240_000} onRemove={() => {}} />
+        </AttachmentList>
+      </div>
+    </div>
+  )
+}
+
+export function AttachmentStatesDemo() {
+  const [failedState, setFailedState] = React.useState<"error" | "uploading" | "complete">("error")
+  const [progress, setProgress] = React.useState(0)
+
+  React.useEffect(() => {
+    if (failedState !== "uploading") return
+    const id = window.setInterval(() => {
+      setProgress((prev) => {
+        if (prev >= 100) {
+          window.clearInterval(id)
+          setFailedState("complete")
+          return 100
+        }
+        return prev + 20
+      })
+    }, 220)
+    return () => window.clearInterval(id)
+  }, [failedState])
+
+  return (
+    <AttachmentList>
+      <Attachment
+        name="recording.mp4"
+        type="video/mp4"
+        size={14_200_000}
+        status="uploading"
+        progress={64}
+      />
+      <Attachment
+        name="schema.sql"
+        type="text/plain"
+        size={12_800}
+        status="complete"
+        onDownload={() => {}}
+      />
+      <Attachment
+        name="archive-large.zip"
+        type="application/zip"
+        size={52_000_000}
+        status={failedState}
+        progress={failedState === "uploading" ? progress : undefined}
+        error={failedState === "error" ? "Exceeds 25 MB limit" : undefined}
+        onRetry={() => {
+          setProgress(20)
+          setFailedState("uploading")
+        }}
+        onRemove={() => setFailedState("error")}
+      />
+    </AttachmentList>
+  )
+}
+
+export function AttachmentOverflowDemo() {
+  return (
+    <AttachmentList maxVisible={3}>
+      <Attachment name="brief.pdf" type="application/pdf" size={182_000} />
+      <Attachment name="tokens.json" type="application/json" size={4_200} />
+      <Attachment name="metrics.csv" type="text/csv" size={28_400} />
+      <Attachment name="notes.md" type="text/markdown" size={1_100} />
+      <Attachment name="bundle.zip" type="application/zip" size={1_850_000} />
     </AttachmentList>
   )
 }
