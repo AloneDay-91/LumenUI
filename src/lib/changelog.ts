@@ -220,34 +220,69 @@ const expandedReactComponents: ChangelogLink[] = [
 
 export const changelog: ChangelogRelease[] = [
   {
-    version: "1.4.1",
-    title: "Vue 3, Medusa UI, floating nav",
+    version: "1.4.2",
+    title: "23 Extended components & Attachment v2",
     date: "2026-11-28",
     summary:
-      "Vue 3 component library on Reka UI with CLI support, 23 new React components across forms, data, SaaS, and layout, per-stack framework guides, a floating-panel Navigation Menu, and full Medusa UI preset alignment.",
+      "Twenty-three new extended React components, a Primitives/Extended docs sidebar, a redesigned Attachment component with variants and preview dialog, a LumenUI-built Customize workspace, and an upgraded beat-locked showcase film.",
     highlights: [
       {
         icon: "sparkles",
         title: "23 Extended Components",
-        description: "New forms, data, SaaS, and layout components built on primitives.",
+        description: "Forms, data visualizations, SaaS flows, and layout components built on primitives.",
       },
       {
         icon: "layers",
-        title: "Vue 3 on Reka UI",
-        description: "121 ported components with CLI support and framework switcher.",
+        title: "Attachment v2",
+        description: "Card, compact, and grid variants with upload progress, retry, and image preview dialog.",
       },
       {
-        icon: "palette",
-        title: "Medusa UI Preset",
-        description: "Aligned surfaces, subtle elevations, and flush borders.",
+        icon: "zap",
+        title: "Primitives & Extended",
+        description: "Pinned docs sidebar tabs, /docs/extended overview, and floating What's New card.",
       },
     ],
     items: [
       {
         kind: "added",
-        text: "Twenty-three new React components: Date Range Picker, Multi Select, Tree Select, Key Value Editor, Credit Card Input, Voice Input, Cron Picker, Sparkline, Bar List, Uptime Bar, Gantt, Tree Table, Virtual List, Comment Thread, API Key Field, Usage Meter, Keyboard Shortcuts Dialog, Activity Feed, Transfer List, Dock, Masonry, Lightbox, and QR Code.",
+        text: "Twenty-three new extended React components: Date Range Picker, Multi Select, Tree Select, Key Value Editor, Credit Card Input, Voice Input, Cron Picker, Sparkline, Bar List, Uptime Bar, Gantt, Tree Table, Virtual List, Comment Thread, API Key Field, Usage Meter, Keyboard Shortcuts Dialog, Activity Feed, Transfer List, Dock, Masonry, Lightbox, and QR Code.",
         links: expandedReactComponents,
       },
+      {
+        kind: "added",
+        text: "Primitives and Extended sidebar tabs pinned at the top of the docs navigation, plus the /docs/extended overview grid.",
+        href: "/docs/extended",
+        new: true,
+      },
+      {
+        kind: "changed",
+        text: "Redesigned Attachment and AttachmentList with card, compact, and grid variants, color-coded file-type icons, upload progress and error/retry states, built-in image preview dialog, and maxVisible overflow.",
+        href: "/docs/components/attachment",
+        new: true,
+      },
+      {
+        kind: "changed",
+        text: "Rebuilt the /customize workspace exclusively with LumenUI components and redesigned What's New as a floating release card using the Dreamy Fabrica WebGL shader.",
+        href: "/customize",
+      },
+      {
+        kind: "changed",
+        text: "Upgraded the Lumen showcase video with Extended, Forms & SaaS, WebGL Shaders, and React & Vue 3 CLI scenes, optical blur transitions, and a beat-locked 171.43 BPM Liquid DnB soundtrack.",
+        href: "/video",
+      },
+      {
+        kind: "fixed",
+        text: "Stopped component navigation from auto-scrolling to #usage when Vue is selected in localStorage, and fixed Multi Select and Tree Select popover scrolling.",
+      },
+    ],
+  },
+  {
+    version: "1.4.1",
+    title: "Vue 3, Medusa UI, floating nav",
+    date: "2026-11-28",
+    summary:
+      "Vue 3 component library on Reka UI with CLI support, per-stack framework guides, a floating-panel Navigation Menu, and full Medusa UI preset alignment.",
+    items: [
       {
         kind: "added",
         text: "Vue 3 support on Reka UI: 121 ported components, 109 interactive Vue examples, a dedicated Vue registry, and `--framework vue` in the CLI (`init`, `add`, `rm`) with auto-detection for Vite, Nuxt, Laravel + Inertia, and Astro.",
