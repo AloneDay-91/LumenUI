@@ -14,12 +14,19 @@ export type ChangelogItem = {
   links?: ChangelogLink[];
 };
 
+export type ChangelogHighlight = {
+  icon: "sparkles" | "layers" | "palette" | "zap" | "globe" | "shield";
+  title: string;
+  description: string;
+};
+
 export type ChangelogRelease = {
   version: string;
   /** A short name for the release, two to five words. Shown next to the version. */
   title: string;
   date: string;
   summary: string;
+  highlights?: ChangelogHighlight[];
   items: ChangelogItem[];
 };
 
@@ -218,6 +225,23 @@ export const changelog: ChangelogRelease[] = [
     date: "2026-11-28",
     summary:
       "Vue 3 component library on Reka UI with CLI support, 23 new React components across forms, data, SaaS, and layout, per-stack framework guides, a floating-panel Navigation Menu, and full Medusa UI preset alignment.",
+    highlights: [
+      {
+        icon: "sparkles",
+        title: "23 Extended Components",
+        description: "New forms, data, SaaS, and layout components built on primitives.",
+      },
+      {
+        icon: "layers",
+        title: "Vue 3 on Reka UI",
+        description: "121 ported components with CLI support and framework switcher.",
+      },
+      {
+        icon: "palette",
+        title: "Medusa UI Preset",
+        description: "Aligned surfaces, subtle elevations, and flush borders.",
+      },
+    ],
     items: [
       {
         kind: "added",

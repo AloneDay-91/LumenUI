@@ -4,7 +4,6 @@ import { usePathname } from "next/navigation"
 import * as React from "react"
 
 import { DocsPageLinks } from "@/components/docs/DocsPageLinks"
-import { DocsWhatsNew } from "@/components/docs/DocsWhatsNew"
 import { useDocsTOC } from "@/components/docs/DocsTOCContext"
 import { cn } from "@/lib/utils"
 
@@ -173,7 +172,6 @@ export default function DocsAside() {
         ) : null}
         <DocsPageLinks pathname={pathname} />
       </div>
-      <DocsWhatsNew />
     </aside>
   )
 }

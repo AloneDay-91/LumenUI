@@ -9,6 +9,7 @@ import { DocsBreadcrumb } from "@/components/docs/DocsBreadcrumb"
 import { DocsHeader } from "@/components/docs/DocsHeader"
 import { DocsPager } from "@/components/docs/DocsPager"
 import { DocsSidebar } from "@/components/docs/DocsSidebar"
+import { DocsWhatsNew } from "@/components/docs/DocsWhatsNew"
 
 export function DocsShell({ children }: { children: ReactNode }) {
   const pathname = usePathname()
@@ -37,6 +38,7 @@ export function DocsShell({ children }: { children: ReactNode }) {
         </div>
         <DocsAside />
       </div>
+      <DocsWhatsNew />
     </div>
   )
 }
