@@ -580,11 +580,11 @@ export function ThemePreview() {
   return (
     <div
       className={cn(
-        "bg-background p-3 text-foreground md:w-max",
+        "min-h-full w-full bg-background p-4 text-foreground sm:p-5",
         palette === "dark" ? "dark" : "light",
       )}
     >
-      <div className="grid w-full grid-cols-1 items-start gap-3 md:w-[3090px] md:grid-cols-9 xl:w-[3600px]">
+      <div className="grid w-full grid-cols-1 items-start gap-4 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
         <Column>
           <Card>
             <CardContent className="flex flex-col gap-6">

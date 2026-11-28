@@ -1,12 +1,25 @@
 "use client"
 
-import type { ReactNode } from "react"
-import { Check, Copy, Download, Link2, RotateCcw } from "lucide-react"
+import { CheckIcon, CopyIcon, DownloadIcon, Link2Icon, RotateCcwIcon } from "lucide-react"
 
+import { useThemeDraft } from "@/components/theme/theme-draft"
+import {
+  Accordion,
+  AccordionItem,
+  AccordionPanel,
+  AccordionTrigger,
+} from "@/components/ui/Accordion"
+import { Badge } from "@/components/ui/Badge"
 import { Button } from "@/components/ui/Button"
 import { ColorPicker } from "@/components/ui/ColorPicker"
 import { CopyButton } from "@/components/ui/CopyButton"
+import { Field, FieldLabel } from "@/components/ui/Field"
 import { Input } from "@/components/ui/Input"
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupInput,
+} from "@/components/ui/InputGroup"
 import { Label } from "@/components/ui/Label"
 import {
   Select,
@@ -15,10 +28,18 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/Select"
+import { Separator } from "@/components/ui/Separator"
 import { Slider } from "@/components/ui/Slider"
+import {
+  Tabs,
+  TabsIndicator,
+  TabsList,
+  TabsPanel,
+  TabsPanels,
+  TabsTab,
+} from "@/components/ui/Tabs"
 import { Toggle } from "@/components/ui/Toggle"
 import { ToggleGroup } from "@/components/ui/ToggleGroup"
-import { useThemeDraft } from "@/components/theme/theme-draft"
 import {
   PRESET_COMMAND,
   encodePreset,
@@ -30,7 +51,6 @@ import {
   type ShadowPreset,
 } from "@/lib/theme-preset"
 import { useCopy } from "@/lib/use-copy"
-import { cn } from "@/lib/utils"
 
 const colorLabels: Record<ColorToken, string> = {
   background: "Background",
@@ -48,11 +68,11 @@ const colorLabels: Record<ColorToken, string> = {
   ring: "Ring",
 }
 
-const colorGroups: { title: string; tokens: ColorToken[] }[] = [
-  { title: "Surfaces", tokens: ["background", "foreground", "card", "card-foreground"] },
-  { title: "Actions", tokens: ["primary", "primary-foreground", "secondary", "secondary-foreground"] },
-  { title: "States", tokens: ["muted", "muted-foreground", "destructive"] },
-  { title: "Lines", tokens: ["border", "ring"] },
+const colorGroups: { id: string; title: string; tokens: ColorToken[] }[] = [
+  { id: "surfaces", title: "Surfaces", tokens: ["background", "foreground", "card", "card-foreground"] },
+  { id: "actions", title: "Actions", tokens: ["primary", "primary-foreground", "secondary", "secondary-foreground"] },
+  { id: "states", title: "States", tokens: ["muted", "muted-foreground", "destructive"] },
+  { id: "lines", title: "Lines", tokens: ["border", "ring"] },
 ]
 
 const shadowOptions: [ShadowPreset, string][] = [
@@ -60,28 +80,8 @@ const shadowOptions: [ShadowPreset, string][] = [
   ["soft", "Soft"],
   ["medium", "Medium"],
   ["strong", "Strong"],
-  ["medusa", "Ring"],
+  ["medusa", "Medusa"],
 ]
-
-function Section({
-  title,
-  action,
-  children,
-}: {
-  title: string
-  action?: ReactNode
-  children: ReactNode
-}) {
-  return (
-    <section className="flex flex-col gap-3 py-5 first:pt-0">
-      <div className="flex min-h-7 items-center justify-between gap-3">
-        <h2 className="text-xs font-medium text-foreground">{title}</h2>
-        {action}
-      </div>
-      {children}
-    </section>
-  )
-}
 
 /** The controls of the Customize page. Pass `withExport={false}` to render the export elsewhere. */
 export function ThemeControls({
@@ -94,186 +94,237 @@ export function ThemeControls({
   const { preset, setPreset, palette, setPalette, updateColor, reset } = useThemeDraft()
 
   return (
-    <div className="flex flex-col divide-y divide-border">
-      <Section
-        title="Preset"
-        action={
-          <Button type="button" size="xs" variant="ghost" onClick={reset}>
-            <RotateCcw />
-            Reset
-          </Button>
-        }
-      >
-        <div className="grid grid-cols-2 gap-2">
+    <div className="flex flex-col gap-4">
+      <div className="flex flex-col gap-2">
+        <div className="flex items-center justify-between gap-2">
+          <Label className="text-xs font-medium text-foreground">Preset</Label>
+          {withExport ? (
+            <Button type="button" size="xs" variant="ghost" onClick={reset}>
+              <RotateCcwIcon />
+              Reset
+            </Button>
+          ) : null}
+        </div>
+        <div className="grid grid-cols-1 gap-1.5">
           {themePresets.map((item) => {
             const active = isSamePreset(preset, item.preset)
             const colors = item.preset[palette]
             return (
-              <button
+              <Button
                 key={item.id}
                 type="button"
+                variant={active ? "secondary" : "outline"}
+                size="sm"
                 aria-pressed={active}
                 onClick={() => setPreset(item.preset)}
-                className={cn(
-                  "flex items-center gap-2.5 rounded-lg border p-2.5 text-left text-xs font-medium outline-none transition-colors focus-visible:ring-3 focus-visible:ring-ring/30",
-                  active
-                    ? "border-foreground/40 bg-muted text-foreground"
-                    : "border-border text-muted-foreground hover:bg-muted hover:text-foreground",
-                )}
+                className="h-9 w-full justify-start gap-2.5 px-2.5"
               >
                 <span
                   aria-hidden
                   className="flex shrink-0 overflow-hidden border border-border"
                   style={{ borderRadius: `${item.preset.radius}rem` }}
                 >
-                  {(["background", "primary", "muted"] as const).map((token) => (
-                    <span key={token} className="size-4" style={{ background: colors[token] }} />
+                  {(["background", "card", "primary", "muted"] as const).map((token) => (
+                    <span
+                      key={token}
+                      className="size-3.5"
+                      style={{ background: colors[token] }}
+                    />
                   ))}
                 </span>
-                {item.name}
-              </button>
+                <span className="flex-1 text-left text-xs font-medium">
+                  {item.name}
+                </span>
+                {active ? <CheckIcon className="size-3.5 text-muted-foreground" /> : null}
+              </Button>
             )
           })}
         </div>
-      </Section>
+      </div>
 
-      <Section
-        title="Color"
-        action={
-          <ToggleGroup
-            aria-label="Palette"
-            value={[palette]}
-            onValueChange={(next) => {
-              const mode = next[0]
-              if (mode === "light" || mode === "dark") setPalette(mode)
-            }}
-          >
-            <Toggle value="light">Light</Toggle>
-            <Toggle value="dark">Dark</Toggle>
-          </ToggleGroup>
-        }
-      >
-        <div className="flex flex-col gap-4">
-          {colorGroups.map((group) => (
-            <div key={group.title} className="flex flex-col gap-1">
-              <p className="text-[11px] text-muted-foreground">{group.title}</p>
-              <ul className="flex flex-col">
-                {group.tokens.map((token) => (
-                  <li key={token} className="flex h-9 items-center gap-2.5">
-                    <ColorPicker
-                      value={preset[palette][token]}
-                      aria-label={colorLabels[token]}
-                      onValueChange={(next) => updateColor(token, next)}
-                      className="size-6"
-                    />
-                    <Label className="min-w-0 flex-1 truncate text-xs font-normal">
-                      {colorLabels[token]}
-                    </Label>
-                    <Input
-                      value={preset[palette][token]}
-                      aria-label={`${colorLabels[token]} value`}
-                      spellCheck={false}
-                      className="h-7 w-24 px-2 font-mono text-[11px]"
-                      onChange={(event) => updateColor(token, event.target.value)}
-                    />
-                  </li>
-                ))}
-              </ul>
+      <Separator />
+
+      <Tabs defaultValue="colors" className="gap-3">
+        <TabsList className="w-full">
+          <TabsIndicator />
+          <TabsTab value="colors" className="flex-1">
+            Colors
+          </TabsTab>
+          <TabsTab value="type" className="flex-1">
+            Type
+          </TabsTab>
+          <TabsTab value="shape" className="flex-1">
+            Shape
+          </TabsTab>
+        </TabsList>
+
+        <TabsPanels className="overflow-visible">
+          <TabsPanel value="colors" className="flex flex-col gap-3">
+            <div className="flex items-center justify-between gap-2">
+              <Label className="text-xs font-normal text-muted-foreground">
+                Palette
+              </Label>
+              <ToggleGroup
+                aria-label="Palette"
+                value={[palette]}
+                onValueChange={(next) => {
+                  const mode = next[0]
+                  if (mode === "light" || mode === "dark") setPalette(mode)
+                }}
+              >
+                <Toggle value="light">Light</Toggle>
+                <Toggle value="dark">Dark</Toggle>
+              </ToggleGroup>
             </div>
-          ))}
-        </div>
-      </Section>
 
-      <Section title="Type">
-        <div className="flex flex-col gap-2">
-          <Choice
-            id="sans"
-            label="Sans"
-            value={preset.sans}
-            options={[
-              ["inter", "Inter"],
-              ["system", "System"],
-            ]}
-            onChange={(value) => {
-              if (value === "inter" || value === "system") {
-                setPreset((current) => ({ ...current, sans: value }))
-              }
-            }}
-          />
-          <Choice
-            id="heading"
-            label="Heading"
-            value={preset.heading}
-            options={[
-              ["sans", "Same as sans"],
-              ["fraunces", "Fraunces"],
-            ]}
-            onChange={(value) => {
-              if (value === "sans" || value === "fraunces") {
-                setPreset((current) => ({ ...current, heading: value satisfies HeadingFont }))
-              }
-            }}
-          />
-          <Choice
-            id="mono"
-            label="Mono"
-            value={preset.mono}
-            options={[
-              ["jetbrains", "JetBrains Mono"],
-              ["system", "System mono"],
-            ]}
-            onChange={(value) => {
-              if (value === "jetbrains" || value === "system") {
-                setPreset((current) => ({ ...current, mono: value satisfies MonoFont }))
-              }
-            }}
-          />
-        </div>
-        <Range
-          label="Font size"
-          display={`${preset.fontSize}px`}
-          min={14}
-          max={20}
-          step={1}
-          value={preset.fontSize}
-          onChange={(fontSize) => setPreset((current) => ({ ...current, fontSize }))}
-        />
-      </Section>
+            <Accordion multiple defaultValue={["surfaces", "actions"]}>
+              {colorGroups.map((group) => (
+                <AccordionItem key={group.id} value={group.id}>
+                  <AccordionTrigger className="py-2.5 text-xs">
+                    {group.title}
+                  </AccordionTrigger>
+                  <AccordionPanel>
+                    <ul className="flex flex-col gap-1">
+                      {group.tokens.map((token) => (
+                        <li key={token} className="flex h-8 items-center gap-2">
+                          <ColorPicker
+                            value={preset[palette][token]}
+                            aria-label={colorLabels[token]}
+                            onValueChange={(next) => updateColor(token, next)}
+                            className="size-6"
+                          />
+                          <Label className="min-w-0 flex-1 truncate text-xs font-normal text-foreground">
+                            {colorLabels[token]}
+                          </Label>
+                          <Input
+                            value={preset[palette][token]}
+                            aria-label={`${colorLabels[token]} value`}
+                            spellCheck={false}
+                            className="h-7 w-24 px-2 font-mono text-[11px]"
+                            onChange={(event) => updateColor(token, event.target.value)}
+                          />
+                        </li>
+                      ))}
+                    </ul>
+                  </AccordionPanel>
+                </AccordionItem>
+              ))}
+            </Accordion>
+          </TabsPanel>
 
-      <Section title="Shape">
-        <Range
-          label="Radius"
-          display={`${preset.radius.toFixed(3)}rem`}
-          min={0}
-          max={1.5}
-          step={0.025}
-          value={preset.radius}
-          onChange={(radius) => setPreset((current) => ({ ...current, radius }))}
-        />
-        <div className="flex flex-col gap-2">
-          <Label className="text-xs font-normal text-muted-foreground">Shadow</Label>
-          <ToggleGroup
-            aria-label="Shadow"
-            value={[preset.shadow]}
-            onValueChange={(next) => {
-              const shadow = shadowOptions.find(([option]) => option === next[0])?.[0]
-              if (shadow) setPreset((current) => ({ ...current, shadow }))
-            }}
-            className="grid w-full grid-cols-3"
-          >
-            {shadowOptions.map(([option, text]) => (
-              <Toggle key={option} value={option}>
-                {text}
-              </Toggle>
-            ))}
-          </ToggleGroup>
-        </div>
-      </Section>
+          <TabsPanel value="type" className="flex flex-col gap-4">
+            <div className="flex flex-col gap-3">
+              <Choice
+                id="sans"
+                label="Sans"
+                value={preset.sans}
+                options={[
+                  ["inter", "Inter"],
+                  ["system", "System"],
+                ]}
+                onChange={(value) => {
+                  if (value === "inter" || value === "system") {
+                    setPreset((current) => ({ ...current, sans: value }))
+                  }
+                }}
+              />
+              <Choice
+                id="heading"
+                label="Heading"
+                value={preset.heading}
+                options={[
+                  ["sans", "Same as sans"],
+                  ["fraunces", "Fraunces"],
+                ]}
+                onChange={(value) => {
+                  if (value === "sans" || value === "fraunces") {
+                    setPreset((current) => ({
+                      ...current,
+                      heading: value satisfies HeadingFont,
+                    }))
+                  }
+                }}
+              />
+              <Choice
+                id="mono"
+                label="Mono"
+                value={preset.mono}
+                options={[
+                  ["jetbrains", "JetBrains Mono"],
+                  ["system", "System mono"],
+                ]}
+                onChange={(value) => {
+                  if (value === "jetbrains" || value === "system") {
+                    setPreset((current) => ({
+                      ...current,
+                      mono: value satisfies MonoFont,
+                    }))
+                  }
+                }}
+              />
+            </div>
+
+            <Separator />
+
+            <Range
+              label="Base font size"
+              display={`${preset.fontSize}px`}
+              min={14}
+              max={20}
+              step={1}
+              value={preset.fontSize}
+              onChange={(fontSize) =>
+                setPreset((current) => ({ ...current, fontSize }))
+              }
+            />
+          </TabsPanel>
+
+          <TabsPanel value="shape" className="flex flex-col gap-4">
+            <Range
+              label="Radius"
+              display={`${preset.radius.toFixed(3)}rem`}
+              min={0}
+              max={1.5}
+              step={0.025}
+              value={preset.radius}
+              onChange={(radius) =>
+                setPreset((current) => ({ ...current, radius }))
+              }
+            />
+
+            <Separator />
+
+            <div className="flex flex-col gap-2">
+              <Label className="text-xs font-normal text-muted-foreground">
+                Shadow
+              </Label>
+              <ToggleGroup
+                aria-label="Shadow"
+                value={[preset.shadow]}
+                onValueChange={(next) => {
+                  const shadow = shadowOptions.find(
+                    ([option]) => option === next[0]
+                  )?.[0]
+                  if (shadow) setPreset((current) => ({ ...current, shadow }))
+                }}
+                className="grid w-full grid-cols-3"
+              >
+                {shadowOptions.map(([option, text]) => (
+                  <Toggle key={option} value={option}>
+                    {text}
+                  </Toggle>
+                ))}
+              </ToggleGroup>
+            </div>
+          </TabsPanel>
+        </TabsPanels>
+      </Tabs>
 
       {withExport ? (
-        <Section title="Export">
+        <>
+          <Separator />
           <ThemeExport onNavigate={onNavigate} />
-        </Section>
+        </>
       ) : null}
     </div>
   )
@@ -305,20 +356,29 @@ export function ThemeExport({ onNavigate }: { onNavigate?: () => void }) {
   }
 
   return (
-    <div className="flex flex-col gap-2.5">
-      <div className="flex items-center gap-1 rounded-lg border border-border bg-muted/50 py-1 ps-2.5 pe-1">
-        <code className="min-w-0 flex-1 truncate font-mono text-[11px] text-muted-foreground">
-          {PRESET_COMMAND}
-        </code>
-        <CopyButton value={PRESET_COMMAND} size="icon-xs" aria-label="Copy the command" />
-      </div>
+    <div className="flex flex-col gap-2">
+      <InputGroup className="h-8">
+        <InputGroupInput
+          readOnly
+          value={PRESET_COMMAND}
+          aria-label="CLI preset command"
+          className="font-mono text-[11px] text-muted-foreground"
+        />
+        <InputGroupAddon align="end" className="pe-1">
+          <CopyButton
+            value={PRESET_COMMAND}
+            size="icon-xs"
+            aria-label="Copy the command"
+          />
+        </InputGroupAddon>
+      </InputGroup>
       <div className="flex gap-1.5">
         <Button type="button" size="sm" className="flex-1" onClick={() => copy(css)}>
-          {copied ? <Check /> : <Copy />}
+          {copied ? <CheckIcon /> : <CopyIcon />}
           {copied ? "Copied" : "Copy CSS"}
         </Button>
         <Button type="button" size="sm" variant="outline" onClick={share}>
-          {linkCopied ? <Check /> : <Link2 />}
+          {linkCopied ? <CheckIcon /> : <Link2Icon />}
           {linkCopied ? "Copied" : "Link"}
         </Button>
         <Button
@@ -328,7 +388,7 @@ export function ThemeExport({ onNavigate }: { onNavigate?: () => void }) {
           aria-label="Download lumen-preset.css"
           onClick={download}
         >
-          <Download />
+          <DownloadIcon />
         </Button>
       </div>
     </div>
@@ -349,10 +409,10 @@ function Choice({
   onChange: (value: string) => void
 }) {
   return (
-    <div className="grid grid-cols-[4.5rem_1fr] items-center gap-2">
-      <Label htmlFor={id} className="text-xs font-normal text-muted-foreground">
+    <Field className="gap-1.5">
+      <FieldLabel htmlFor={id} className="text-xs font-normal text-muted-foreground">
         {label}
-      </Label>
+      </FieldLabel>
       <Select
         items={options.map(([option, text]) => ({ value: option, label: text }))}
         value={value}
@@ -369,7 +429,7 @@ function Choice({
           ))}
         </SelectContent>
       </Select>
-    </div>
+    </Field>
   )
 }
 
@@ -392,9 +452,11 @@ function Range({
 }) {
   return (
     <div className="flex flex-col gap-2.5">
-      <div className="flex items-center justify-between gap-2 text-xs">
-        <span className="text-muted-foreground">{label}</span>
-        <span className="font-mono text-[11px] tabular-nums text-foreground">{display}</span>
+      <div className="flex items-center justify-between gap-2">
+        <Label className="text-xs font-normal text-muted-foreground">{label}</Label>
+        <Badge variant="secondary" className="font-mono text-[11px] tabular-nums">
+          {display}
+        </Badge>
       </div>
       <Slider
         aria-label={label}
