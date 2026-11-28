@@ -13,6 +13,16 @@
       ]
     },
     {
+      "name": "activity-feed",
+      "title": "Activity Feed",
+      "dependencies": [],
+      "registryDependencies": [
+        "avatar",
+        "badge",
+        "utils"
+      ]
+    },
+    {
       "name": "alert",
       "title": "Alert",
       "dependencies": [
@@ -30,6 +40,19 @@
       ],
       "registryDependencies": [
         "styles",
+        "utils"
+      ]
+    },
+    {
+      "name": "api-key-field",
+      "title": "Api Key Field",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "copy-button",
         "utils"
       ]
     },
@@ -114,6 +137,16 @@
       ],
       "registryDependencies": [
         "button-variants",
+        "utils"
+      ]
+    },
+    {
+      "name": "bar-list",
+      "title": "Bar List",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
         "utils"
       ]
     },
@@ -318,6 +351,20 @@
       ]
     },
     {
+      "name": "comment-thread",
+      "title": "Comment Thread",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "avatar",
+        "badge",
+        "button",
+        "textarea",
+        "utils"
+      ]
+    },
+    {
       "name": "comparison-slider",
       "title": "Comparison Slider",
       "dependencies": [
@@ -385,6 +432,37 @@
       ]
     },
     {
+      "name": "credit-card-input",
+      "title": "Credit Card Input",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "input",
+        "input-group",
+        "label",
+        "utils"
+      ]
+    },
+    {
+      "name": "cron-picker",
+      "title": "Cron Picker",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "badge",
+        "input",
+        "label",
+        "select",
+        "separator",
+        "tabs",
+        "toggle",
+        "toggle-group",
+        "utils"
+      ]
+    },
+    {
       "name": "currency-input",
       "title": "Currency Input",
       "dependencies": [
@@ -432,6 +510,20 @@
       ]
     },
     {
+      "name": "date-range-picker",
+      "title": "Date Range Picker",
+      "dependencies": [
+        "date-fns",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "popover",
+        "separator",
+        "utils"
+      ]
+    },
+    {
       "name": "dialog",
       "title": "Dialog",
       "dependencies": [
@@ -452,6 +544,16 @@
       ],
       "registryDependencies": [
         "copy-button",
+        "utils"
+      ]
+    },
+    {
+      "name": "dock",
+      "title": "Dock",
+      "dependencies": [],
+      "registryDependencies": [
+        "separator",
+        "tooltip",
         "utils"
       ]
     },
@@ -560,6 +662,17 @@
       "title": "Form",
       "dependencies": [
         "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "gantt",
+      "title": "Gantt",
+      "dependencies": [
+        "date-fns",
+        "lucide-react"
       ],
       "registryDependencies": [
         "utils"
@@ -675,10 +788,49 @@
       ]
     },
     {
+      "name": "key-value-editor",
+      "title": "Key Value Editor",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "input",
+        "utils"
+      ]
+    },
+    {
+      "name": "keyboard-shortcuts-dialog",
+      "title": "Keyboard Shortcuts Dialog",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "dialog",
+        "input",
+        "kbd",
+        "separator",
+        "utils"
+      ]
+    },
+    {
       "name": "label",
       "title": "Label",
       "dependencies": [],
       "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "lightbox",
+      "title": "Lightbox",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
         "utils"
       ]
     },
@@ -698,6 +850,14 @@
       "dependencies": [
         "lucide-react"
       ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "masonry",
+      "title": "Masonry",
+      "dependencies": [],
       "registryDependencies": [
         "utils"
       ]
@@ -765,6 +925,21 @@
       ],
       "registryDependencies": [
         "select",
+        "utils"
+      ]
+    },
+    {
+      "name": "multi-select",
+      "title": "Multi Select",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "input-group",
+        "popover",
+        "separator",
         "utils"
       ]
     },
@@ -916,6 +1091,17 @@
     {
       "name": "prompt-input",
       "title": "Prompt Input",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "utils"
+      ]
+    },
+    {
+      "name": "qr-code",
+      "title": "Qr Code",
       "dependencies": [
         "lucide-react"
       ],
@@ -1109,6 +1295,14 @@
       ],
       "registryDependencies": [
         "trace"
+      ]
+    },
+    {
+      "name": "sparkline",
+      "title": "Sparkline",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
       ]
     },
     {
@@ -1398,6 +1592,48 @@
       ]
     },
     {
+      "name": "transfer-list",
+      "title": "Transfer List",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "checkbox",
+        "input",
+        "scroll-area",
+        "utils"
+      ]
+    },
+    {
+      "name": "tree-select",
+      "title": "Tree Select",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "input-group",
+        "popover",
+        "separator",
+        "utils"
+      ]
+    },
+    {
+      "name": "tree-table",
+      "title": "Tree Table",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "checkbox",
+        "utils"
+      ]
+    },
+    {
       "name": "tree-view",
       "title": "Tree View",
       "dependencies": [
@@ -1418,6 +1654,28 @@
       ]
     },
     {
+      "name": "uptime-bar",
+      "title": "Uptime Bar",
+      "dependencies": [
+        "date-fns"
+      ],
+      "registryDependencies": [
+        "tooltip",
+        "utils"
+      ]
+    },
+    {
+      "name": "usage-meter",
+      "title": "Usage Meter",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "badge",
+        "utils"
+      ]
+    },
+    {
       "name": "video",
       "title": "Video",
       "dependencies": [
@@ -1431,12 +1689,32 @@
       ]
     },
     {
+      "name": "virtual-list",
+      "title": "Virtual List",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
       "name": "visually-hidden",
       "title": "Visually Hidden",
       "dependencies": [
         "@base-ui/react"
       ],
       "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "voice-input",
+      "title": "Voice Input",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
         "utils"
       ]
     }

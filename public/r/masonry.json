@@ -1,0 +1,16 @@
+{
+  "name": "masonry",
+  "title": "Masonry",
+  "type": "registry:ui",
+  "internal": false,
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "name": "Masonry.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\nexport type MasonryColumns =\n  | number\n  | {\n      base?: number\n      sm?: number\n      md?: number\n      lg?: number\n      xl?: number\n    }\n\nexport type MasonryProps = React.ComponentProps<\"div\"> & {\n  columns?: MasonryColumns\n  gap?: number\n}\n\nfunction resolveColumns(columns: MasonryColumns, width: number): number {\n  if (typeof columns === \"number\") {\n    return Math.max(1, Math.floor(columns))\n  }\n  const base = columns.base ?? 1\n  const sm = columns.sm ?? base\n  const md = columns.md ?? sm\n  const lg = columns.lg ?? md\n  const xl = columns.xl ?? lg\n\n  if (width >= 1280) return Math.max(1, Math.floor(xl))\n  if (width >= 1024) return Math.max(1, Math.floor(lg))\n  if (width >= 768) return Math.max(1, Math.floor(md))\n  if (width >= 640) return Math.max(1, Math.floor(sm))\n  return Math.max(1, Math.floor(base))\n}\n\nfunction subscribeResize(callback: () => void) {\n  window.addEventListener(\"resize\", callback)\n  return () => window.removeEventListener(\"resize\", callback)\n}\n\nfunction getViewportWidth() {\n  return window.innerWidth\n}\n\nfunction getServerViewportWidth() {\n  return 0\n}\n\nfunction Masonry({\n  columns = { base: 1, sm: 2, md: 3 },\n  gap = 16,\n  className,\n  style,\n  children,\n  ...props\n}: MasonryProps) {\n  const viewportWidth = React.useSyncExternalStore(\n    subscribeResize,\n    getViewportWidth,\n    getServerViewportWidth\n  )\n\n  const columnCount = resolveColumns(columns, viewportWidth)\n\n  const items = React.Children.toArray(children)\n  const buckets = React.useMemo(() => {\n    const cols: React.ReactNode[][] = Array.from({ length: columnCount }, () => [])\n    items.forEach((child, index) => {\n      cols[index % columnCount].push(child)\n    })\n    return cols\n  }, [items, columnCount])\n\n  return (\n    <div\n      data-slot=\"masonry\"\n      data-columns={columnCount}\n      style={{ gap: `${gap}px`, ...style }}\n      className={cn(\"flex w-full items-start\", className)}\n      {...props}\n    >\n      {buckets.map((bucket, colIndex) => (\n        <div\n          key={colIndex}\n          data-slot=\"masonry-column\"\n          style={{ gap: `${gap}px` }}\n          className=\"flex min-w-0 flex-1 flex-col\"\n        >\n          {bucket}\n        </div>\n      ))}\n    </div>\n  )\n}\n\nexport type MasonryItemProps = React.ComponentProps<\"div\">\n\nfunction MasonryItem({ className, ...props }: MasonryItemProps) {\n  return (\n    <div\n      data-slot=\"masonry-item\"\n      className={cn(\"w-full min-w-0\", className)}\n      {...props}\n    />\n  )\n}\n\nexport { Masonry, MasonryItem }\n"
+    }
+  ]
+}

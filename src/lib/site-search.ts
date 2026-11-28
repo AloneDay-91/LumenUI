@@ -1,4 +1,4 @@
-import { docsSections } from "@/lib/docs-nav"
+import { allDocsSections } from "@/lib/docs-nav"
 
 export type SiteSearchCategory = "docs" | "pages"
 
@@ -51,7 +51,7 @@ function buildSiteSearchIndex(): SiteSearchItem[] {
     push({ ...page, id: page.href })
   }
 
-  for (const section of docsSections) {
+  for (const section of allDocsSections) {
     if (section.href) {
       const isComponents = section.href === "/docs/components"
       push({

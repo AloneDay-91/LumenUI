@@ -185,14 +185,45 @@ const fieldComponents: ChangelogLink[] = [
   { name: "Currency Input", href: "/docs/components/currency-input", new: true },
 ];
 
+const expandedReactComponents: ChangelogLink[] = [
+  { name: "Date Range Picker", href: "/docs/components/date-range-picker", new: true },
+  { name: "Multi Select", href: "/docs/components/multi-select", new: true },
+  { name: "Tree Select", href: "/docs/components/tree-select", new: true },
+  { name: "Key Value Editor", href: "/docs/components/key-value-editor", new: true },
+  { name: "Credit Card Input", href: "/docs/components/credit-card-input", new: true },
+  { name: "Voice Input", href: "/docs/components/voice-input", new: true },
+  { name: "Cron Picker", href: "/docs/components/cron-picker", new: true },
+  { name: "Sparkline", href: "/docs/components/sparkline", new: true },
+  { name: "Bar List", href: "/docs/components/bar-list", new: true },
+  { name: "Uptime Bar", href: "/docs/components/uptime-bar", new: true },
+  { name: "Gantt", href: "/docs/components/gantt", new: true },
+  { name: "Tree Table", href: "/docs/components/tree-table", new: true },
+  { name: "Virtual List", href: "/docs/components/virtual-list", new: true },
+  { name: "Comment Thread", href: "/docs/components/comment-thread", new: true },
+  { name: "API Key Field", href: "/docs/components/api-key-field", new: true },
+  { name: "Usage Meter", href: "/docs/components/usage-meter", new: true },
+  { name: "Keyboard Shortcuts Dialog", href: "/docs/components/keyboard-shortcuts-dialog", new: true },
+  { name: "Activity Feed", href: "/docs/components/activity-feed", new: true },
+  { name: "Transfer List", href: "/docs/components/transfer-list", new: true },
+  { name: "Dock", href: "/docs/components/dock", new: true },
+  { name: "Masonry", href: "/docs/components/masonry", new: true },
+  { name: "Lightbox", href: "/docs/components/lightbox", new: true },
+  { name: "QR Code", href: "/docs/components/qr-code", new: true },
+];
+
 export const changelog: ChangelogRelease[] = [
   {
     version: "1.4.1",
     title: "Vue 3, Medusa UI, floating nav",
     date: "2026-11-28",
     summary:
-      "Vue 3 component library on Reka UI with CLI support, per-stack framework guides, a floating-panel Navigation Menu with Base UI transitions, full Medusa UI preset alignment, and removal of the legacy Blocks section.",
+      "Vue 3 component library on Reka UI with CLI support, 23 new React components across forms, data, SaaS, and layout, per-stack framework guides, a floating-panel Navigation Menu, and full Medusa UI preset alignment.",
     items: [
+      {
+        kind: "added",
+        text: "Twenty-three new React components: Date Range Picker, Multi Select, Tree Select, Key Value Editor, Credit Card Input, Voice Input, Cron Picker, Sparkline, Bar List, Uptime Bar, Gantt, Tree Table, Virtual List, Comment Thread, API Key Field, Usage Meter, Keyboard Shortcuts Dialog, Activity Feed, Transfer List, Dock, Masonry, Lightbox, and QR Code.",
+        links: expandedReactComponents,
+      },
       {
         kind: "added",
         text: "Vue 3 support on Reka UI: 121 ported components, 109 interactive Vue examples, a dedicated Vue registry, and `--framework vue` in the CLI (`init`, `add`, `rm`) with auto-detection for Vite, Nuxt, Laravel + Inertia, and Astro.",
