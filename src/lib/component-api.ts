@@ -2892,16 +2892,27 @@ export const componentApis: Record<string, ComponentApi> = {
     slug: "attachment",
     source: "src/components/ui/Attachment.tsx",
     parts: [
-      part("AttachmentList", "Row of attachments that wraps.", [
+      part("AttachmentList", "Wrapping list of attachments with shared variant and optional overflow clamping.", [
         className,
+        { name: "variant", type: `"card" | "compact" | "grid"`, default: `"card"`, description: "Shared layout variant for child attachments." },
+        { name: "maxVisible", type: "number", description: "Collapses items beyond this count behind a +N more button." },
         children,
       ]),
-      part("Attachment", "One file.", [
+      part("Attachment", "One file attachment with type icon/thumbnail, status, preview dialog, and actions.", [
         className,
-        { name: "name", type: "string", description: "File name." },
-        { name: "type", type: "string", description: "MIME type. Picks the icon." },
-        { name: "size", type: "number", description: "Bytes." },
-        { name: "previewUrl", type: "string", description: "Thumbnail for images." },
+        { name: "name", type: "string", description: "File name (also used as extension fallback for icons)." },
+        { name: "type", type: "string", description: "MIME type. Picks the color-coded icon." },
+        { name: "size", type: "number", description: "File size in bytes." },
+        { name: "previewUrl", type: "string", description: "Thumbnail and preview dialog source for images." },
+        { name: "variant", type: `"card" | "compact" | "grid"`, description: "Overrides the variant inherited from AttachmentList." },
+        { name: "status", type: `"idle" | "uploading" | "complete" | "error"`, default: `"idle"`, description: "Transfer state." },
+        { name: "progress", type: "number", description: "Upload percentage (0–100) shown while uploading." },
+        { name: "error", type: "string", description: "Error message; switches the attachment to error styling." },
+        { name: "previewable", type: "boolean", default: "true", description: "Enables the built-in image preview dialog." },
+        { name: "downloadUrl", type: "string", description: "Direct download link; renders a download button." },
+        { name: "onDownload", type: "() => void", description: "Custom download handler." },
+        { name: "onPreview", type: "() => void", description: "Overrides the built-in preview dialog." },
+        { name: "onRetry", type: "() => void", description: "Shows a retry button in error state." },
         { name: "onRemove", type: "() => void", description: "Shows a remove button." },
       ]),
     ],

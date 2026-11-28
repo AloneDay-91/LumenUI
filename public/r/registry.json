@@ -71,7 +71,10 @@
         "lucide-react"
       ],
       "registryDependencies": [
+        "button",
+        "dialog",
         "file-upload",
+        "spinner",
         "utils"
       ]
     },
