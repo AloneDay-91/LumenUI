@@ -1,4 +1,4 @@
-import { Tabs, TabsIndicator, TabsList, TabsPanel, TabsPanels, TabsTab } from "lumen-ui"
+import { Tabs, TabsIndicator, TabsList, TabsPanel, TabsPanels, TabsTab } from "planar-ui"
 
 export const Default = () => (
   <Tabs defaultValue="tokens" className="w-64">

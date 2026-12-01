@@ -1,5 +1,5 @@
 import { ChevronDownIcon } from "lucide-react"
-import { Button, Collapsible, CollapsiblePanel, CollapsibleTrigger } from "lumen-ui"
+import { Button, Collapsible, CollapsiblePanel, CollapsibleTrigger } from "planar-ui"
 
 export const Open = () => (
   <Collapsible className="w-full max-w-md" defaultOpen>

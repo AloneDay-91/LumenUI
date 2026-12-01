@@ -1,4 +1,4 @@
-import { Rating } from "lumen-ui"
+import { Rating } from "planar-ui"
 
 export const Default = () => <Rating defaultValue={4} label="Docs quality" />
 

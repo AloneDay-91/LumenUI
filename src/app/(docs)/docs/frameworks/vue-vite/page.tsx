@@ -5,7 +5,7 @@ export default function VueViteGuidePage() {
   return (
     <FrameworkGuide
       title="Vite + Vue"
-      description="A Vue 3 app from create-vue or the Vite template. init finds the stylesheet main.ts already imports and puts Lumen in it."
+      description="A Vue 3 app from create-vue or the Vite template. init finds the stylesheet main.ts already imports and puts Planar in it."
       stack="vue"
       headings={[
         { id: "create-vue", text: "create-vue", level: 2 },
@@ -23,11 +23,11 @@ export default function VueViteGuidePage() {
           language="bash"
           code={`npm create vue@latest my-app -- --typescript
 cd my-app
-npx @aloneday/lumenui@latest init
-npx @aloneday/lumenui@latest add button dialog`}
+npx @aloneday/planarui@latest init
+npx @aloneday/planarui@latest add button dialog`}
         />
         <p>
-          <code>init</code> replaces <code>src/assets/main.css</code> with the Lumen sheet (the old
+          <code>init</code> replaces <code>src/assets/main.css</code> with the Planar sheet (the old
           one stays as <code>main.css.bak</code>) and writes <code>postcss.config.mjs</code>, which
           Vite reads.
         </p>

@@ -6,7 +6,7 @@ import {
   CarouselItem,
   CarouselNext,
   CarouselPrevious,
-} from "lumen-ui"
+} from "planar-ui"
 
 const sheets = [
   { index: "01", title: "Paper", text: "The page is the surface." },

@@ -1,5 +1,5 @@
 import { ArrowRightIcon, MailIcon, PlusIcon, TrashIcon } from "lucide-react"
-import { Button, Spinner } from "lumen-ui"
+import { Button, Spinner } from "planar-ui"
 
 export const Variants = () => (
   <div className="flex flex-wrap items-center gap-3">

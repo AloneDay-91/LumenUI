@@ -1,9 +1,9 @@
-import { Accordion, AccordionItem, AccordionPanel, AccordionTrigger } from "lumen-ui"
+import { Accordion, AccordionItem, AccordionPanel, AccordionTrigger } from "planar-ui"
 
 export const Default = () => (
   <Accordion className="w-full max-w-md" defaultValue={["faq-1"]}>
     <AccordionItem value="faq-1">
-      <AccordionTrigger>What is Lumen UI?</AccordionTrigger>
+      <AccordionTrigger>What is Planar UI?</AccordionTrigger>
       <AccordionPanel>A copy-paste system. Behavior comes from Base UI.</AccordionPanel>
     </AccordionItem>
     <AccordionItem value="faq-2">

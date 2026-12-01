@@ -6,7 +6,7 @@ import {
   PaginationLink,
   PaginationNext,
   PaginationPrevious,
-} from "lumen-ui"
+} from "planar-ui"
 
 export const Default = () => (
   <Pagination>

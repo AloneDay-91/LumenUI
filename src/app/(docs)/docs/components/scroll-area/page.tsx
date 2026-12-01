@@ -14,7 +14,7 @@ export default function ScrollAreaPage() {
               <p className="text-sm leading-6">
                 Inter, Fraunces, JetBrains Mono. Semantic tokens, pills, warm
                 paper. Copy-paste, not a library. Base UI for behavior.
-                CVA for variants. The chrome stays Lumen.
+                CVA for variants. The chrome stays Planar.
               </p>
             </CardContent>
           </ScrollArea>

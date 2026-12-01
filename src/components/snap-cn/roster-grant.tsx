@@ -2,8 +2,8 @@
 
 // Roster Grant · adapted from snapcn (https://snapcn.dev/docs/scenes/roster-grant).
 // The camera, the three rows, the pointer and the grant cascade are snapcn's
-// measured curves; the cards are live Lumen components, the call to action is
-// a Lumen Button, and every colour is a theme token.
+// measured curves; the cards are live Planar components, the call to action is
+// a Planar Button, and every colour is a theme token.
 
 import { useMemo } from "react"
 import { useCurrentFrame, useVideoConfig } from "remotion"
@@ -24,7 +24,7 @@ const ROW_PITCH = 109.5
 const CARD = { w: 286, h: 94, gap: 26 }
 const CARD_PITCH = CARD.w + CARD.gap
 const AVATAR = { size: 48, padX: 16 }
-/** The Lumen button, sized up for the shot: h-11, px-6, text-sm, no icon. */
+/** The Planar button, sized up for the shot: h-11, px-6, text-sm, no icon. */
 const PILL = { h: 44, padX: 24, label: 14, iconGap: 0, iconW: 0 }
 
 /* Curves, read off the reference frame by frame. */
@@ -95,8 +95,8 @@ const turnOf = (row: number, step: number) => 6 * Math.floor(step / 2) + (TURNS[
 
 export type RosterEntry = ComponentExample
 
-/** What Lumen is granting: its own components, live. */
-export const LUMEN_ROSTER = COMPONENT_EXAMPLES
+/** What Planar is granting: its own components, live. */
+export const PLANAR_ROSTER = COMPONENT_EXAMPLES
 
 /** Inter's advance widths in em, so the button's width is known before it is drawn. */
 const ADVANCE: Record<string, number> = {
@@ -186,7 +186,7 @@ export interface RosterGrantProps {
 }
 
 /** Rows of components stream past a button; a pointer clicks it and the roster lights up. */
-export function RosterGrant({ rows = LUMEN_ROSTER, label = "Install all" }: RosterGrantProps) {
+export function RosterGrant({ rows = PLANAR_ROSTER, label = "Install all" }: RosterGrantProps) {
   const frame = useCurrentFrame()
   const { fps } = useVideoConfig()
   const t = frame / fps

@@ -18,23 +18,22 @@ export const metadata: Metadata = {
 
 function ShadersSkeleton() {
   return (
-    <Stack gap="xl">
-      <Stack align="center" gap="sm" className="pt-4">
-        <Skeleton className="h-5 w-48 rounded-full" />
-        <Skeleton className="h-9 w-40" />
-        <Skeleton className="h-4 w-80 rounded-full" />
+    <Stack gap="xl" className="pt-8 md:pt-14">
+      <Stack align="center" gap="sm">
+        <Skeleton className="h-9 w-36" />
+        <Skeleton className="h-4 w-72" />
       </Stack>
-      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {Array.from({ length: 6 }).map((_, index) => (
-          <Card key={index} size="sm" className="gap-3 p-2.5">
+          <Card key={index} className="gap-0 p-0">
             <CardContent className="p-0">
-              <AspectRatio ratio={4 / 4.15}>
-                <Skeleton className="size-full rounded-[min(var(--radius-3xl),18px)]" />
+              <AspectRatio ratio={4 / 3}>
+                <Skeleton className="size-full rounded-none" />
               </AspectRatio>
             </CardContent>
-            <CardHeader className="gap-2 px-2 pt-0 pb-1">
-              <Skeleton className="h-4 w-32 rounded-full" />
-              <Skeleton className="h-3 w-48 rounded-full" />
+            <CardHeader className="gap-1.5 px-4 py-3">
+              <Skeleton className="h-3.5 w-28" />
+              <Skeleton className="h-3 w-20" />
             </CardHeader>
           </Card>
         ))}

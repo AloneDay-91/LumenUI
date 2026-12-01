@@ -1,7 +1,7 @@
 import os, io, json, cairosvg
 from PIL import Image, ImageDraw, ImageFont
-exec(open("/workspace/lumen-ui-logo/v5/lib5.py").read().replace('/v5"','/final"'))
-F="/workspace/lumen-ui-logo/final"
+exec(open("/workspace/planar-ui-logo/v5/lib5.py").read().replace('/v5"','/final"'))
+F="/workspace/planar-ui-logo/final"
 K2=kdiag(9,[4,4,4,4,4,2,2,1])()      # 9x9 units
 K4=kz(7,[4,4,4,4,2,2,2],r=0.1)()      # 7x7 units
 MARKS={"K2":(K2,9),"K4":(K4,7)}
@@ -21,17 +21,17 @@ SIZES=[64,128,256,512,1024,2048]
 for name,(g,N) in MARKS.items():
     tag={"K2":"symbol","K4":"symbol-small"}[name]
     for cn,c in COL.items():
-        body=f'<title>Lumen UI</title><path fill-rule="evenodd" fill="{c}" d="{P(g)}"/>'
-        open(f"{mk('svg',tag)}/lumen-{tag}-{cn}.svg","w").write(svg(f"0 0 {N} {N}",body,N*16,N*16))
+        body=f'<title>Planar UI</title><path fill-rule="evenodd" fill="{c}" d="{P(g)}"/>'
+        open(f"{mk('svg',tag)}/planar-{tag}-{cn}.svg","w").write(svg(f"0 0 {N} {N}",body,N*16,N*16))
         pad=N*0.18; vb=(-pad,-pad,N+2*pad,N+2*pad)
         sb=svg(" ".join(f"{v:g}" for v in vb),rect(vb,BG[cn])+body)
-        open(f"{mk('svg',tag)}/lumen-{tag}-{cn}-on-bg.svg","w").write(sb)
+        open(f"{mk('svg',tag)}/planar-{tag}-{cn}-on-bg.svg","w").write(sb)
         for s in SIZES:
-            save_png(svg(f"0 0 {N} {N}",body),f"{mk('png',tag,cn)}/lumen-{tag}-{cn}-{s}.png",s)
-            save_png(sb,f"{mk('png',tag,cn+'-on-bg')}/lumen-{tag}-{cn}-on-bg-{s}.png",s)
+            save_png(svg(f"0 0 {N} {N}",body),f"{mk('png',tag,cn)}/planar-{tag}-{cn}-{s}.png",s)
+            save_png(sb,f"{mk('png',tag,cn+'-on-bg')}/planar-{tag}-{cn}-on-bg-{s}.png",s)
 # ---- wordmark / lockups (cap height = 100 units) ----
 SIZE=100*upm/CAP
-def word(x0,base): return text_path("Lumen UI",SIZE,x0,base)
+def word(x0,base): return text_path("Planar UI",SIZE,x0,base)
 def lockup_h(c):
     H=120; s=H/9; top=-10
     d=P(K2,s,0,top); t,xe=word(9*s+62,100)
@@ -45,13 +45,13 @@ def stacked(c):
 for kind,fn in (("lockup-horizontal",lockup_h),("wordmark",wordmark),("lockup-stacked",stacked)):
     for cn in ("black","light","pure-black","pure-white"):
         body,vb=fn(COL[cn]); vbs=" ".join(f"{v:.2f}" for v in vb)
-        a=svg(vbs,f'<title>Lumen UI</title>'+body); b=svg(vbs,rect(vb,BG[cn])+body)
-        open(f"{mk('svg',kind)}/lumen-{kind}-{cn}.svg","w").write(a)
-        open(f"{mk('svg',kind)}/lumen-{kind}-{cn}-on-bg.svg","w").write(b)
+        a=svg(vbs,f'<title>Planar UI</title>'+body); b=svg(vbs,rect(vb,BG[cn])+body)
+        open(f"{mk('svg',kind)}/planar-{kind}-{cn}.svg","w").write(a)
+        open(f"{mk('svg',kind)}/planar-{kind}-{cn}-on-bg.svg","w").write(b)
         for w in (1024,2048):
             h=round(w*vb[3]/vb[2])
-            save_png(a,f"{mk('png',kind)}/lumen-{kind}-{cn}-{w}.png",w,h)
-            save_png(b,f"{mk('png',kind)}/lumen-{kind}-{cn}-on-bg-{w}.png",w,h)
+            save_png(a,f"{mk('png',kind)}/planar-{kind}-{cn}-{w}.png",w,h)
+            save_png(b,f"{mk('png',kind)}/planar-{kind}-{cn}-on-bg-{w}.png",w,h)
 # ---- favicons (K4, pixel-aligned: 7 modules + 0.5 module padding = 8) ----
 fav=mk("favicon")
 k4=P(K4)
@@ -61,7 +61,7 @@ for s in (16,32,48):
     save_png(fsvg("#171717"),f"{fav}/favicon-{s}.png",s); imgs[s]=Image.open(f"{fav}/favicon-{s}.png")
 imgs[48].save(f"{fav}/favicon.ico",sizes=[(16,16),(32,32),(48,48)],append_images=[imgs[16],imgs[32]])
 open(f"{fav}/icon.svg","w").write(f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="-0.5 -0.5 8 8" fill="none">
-  <title>Lumen UI</title>
+  <title>Planar UI</title>
   <style>
     path {{ fill: #171717; }}
     @media (prefers-color-scheme: dark) {{ path {{ fill: #f5f4ef; }} }}
@@ -80,12 +80,12 @@ appicon(180,14,f"{app}/apple-touch-icon.png")
 appicon(192,14,f"{app}/android-chrome-192x192.png")
 appicon(512,36,f"{app}/android-chrome-512x512.png")
 appicon(512,28,f"{app}/maskable-512x512.png")
-open(f"{app}/site.webmanifest","w").write(json.dumps({"name":"Lumen UI","short_name":"Lumen UI","icons":[
+open(f"{app}/site.webmanifest","w").write(json.dumps({"name":"Planar UI","short_name":"Planar UI","icons":[
  {"src":"/android-chrome-192x192.png","sizes":"192x192","type":"image/png"},
  {"src":"/android-chrome-512x512.png","sizes":"512x512","type":"image/png"},
  {"src":"/maskable-512x512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}],
  "theme_color":"#111111","background_color":"#111111","display":"standalone"},indent=2)+"\n")
-open(f"{F}/head-snippet.html","w").write('''<!-- Lumen UI — favicons & icônes (fichiers à placer à la racine du site / dossier public) -->
+open(f"{F}/head-snippet.html","w").write('''<!-- Planar UI — favicons & icônes (fichiers à placer à la racine du site / dossier public) -->
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">

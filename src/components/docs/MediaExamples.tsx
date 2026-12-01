@@ -6,7 +6,7 @@ import { MusicIcon } from "lucide-react"
 import { AudioPlayer, getAudioPeaks } from "@/components/ui/AudioPlayer"
 import { ComparisonSlider } from "@/components/ui/ComparisonSlider"
 
-const THEME = "/video/lumen-theme.mp3"
+const THEME = "/video/planar-theme.mp3"
 
 export function AudioPlayerDemo() {
   const [peaks, setPeaks] = React.useState<number[]>()
@@ -27,7 +27,7 @@ export function AudioPlayerDemo() {
     <AudioPlayer
       src={THEME}
       preload="metadata"
-      title="Lumen theme"
+      title="Planar theme"
       description="Showcase soundtrack"
       artwork={
         <span className="flex size-full items-center justify-center text-muted-foreground">
@@ -52,11 +52,11 @@ export function ComparisonSliderDemo() {
       afterLabel="Dark"
       before={
         // eslint-disable-next-line @next/next/no-img-element -- demo of a portable component
-        <img src="/images/lumen-showcase-poster.jpg" alt="Lumen in light mode" />
+        <img src="/images/planar-showcase-poster.jpg" alt="Planar in light mode" />
       }
       after={
         // eslint-disable-next-line @next/next/no-img-element -- demo of a portable component
-        <img src="/images/lumen-showcase-dark-poster.jpg" alt="Lumen in dark mode" />
+        <img src="/images/planar-showcase-dark-poster.jpg" alt="Planar in dark mode" />
       }
     />
   )

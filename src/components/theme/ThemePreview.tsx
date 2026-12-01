@@ -590,7 +590,7 @@ export function ThemePreview() {
             <CardContent className="flex flex-col gap-6">
               <div className="flex flex-col gap-1">
                 <div className="font-heading text-2xl font-medium">
-                  Lumen — {heading}
+                  Planar — {heading}
                 </div>
                 <p className="line-clamp-2 text-sm text-muted-foreground">
                   A preview of the type, the color, and the radius you are
@@ -1321,7 +1321,7 @@ export function ThemePreview() {
             <CardContent className="flex flex-col gap-3">
               <Field>
                 <FieldLabel>Name</FieldLabel>
-                <Input defaultValue="Lumen" />
+                <Input defaultValue="Planar" />
                 <FieldDescription>
                   Shown on the wordmark and in the copied file headers.
                 </FieldDescription>
@@ -1333,8 +1333,8 @@ export function ThemePreview() {
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="studio">studio@lumen.ui</SelectItem>
-                    <SelectItem value="hello">hello@lumen.ui</SelectItem>
+                    <SelectItem value="studio">studio@planar.ui</SelectItem>
+                    <SelectItem value="hello">hello@planar.ui</SelectItem>
                   </SelectContent>
                 </Select>
               </Field>

@@ -12,7 +12,7 @@ import {
   CardTitle,
 } from "@/components/ui/Card"
 import { Separator } from "@/components/ui/Separator"
-import { LUMEN_GLOBAL_CSS } from "@/lib/lumen-css"
+import { PLANAR_GLOBAL_CSS } from "@/lib/planar-css"
 
 const swatches = [
   { name: "background", swatch: "bg-background" },
@@ -30,7 +30,7 @@ const tokens = [
   ["--background", "White surface / #111"],
   ["--foreground", "Primary text"],
   ["--card", "Card and Alert surfaces"],
-  ["--primary", "Actions and focus: blue"],
+  ["--primary", "Actions and focus: black in light mode, white in dark mode"],
   ["--muted", "Secondary surfaces"],
   ["--muted-foreground", "Metadata, dates"],
   ["--border", "Dividers, outlines"],
@@ -90,7 +90,7 @@ export default function StylesPage() {
         <PageIntro
           eyebrow="Foundations"
           title="Styles"
-          description="White paper, near-black text, and a blue primary. Customize also offers Paper, the warm black theme, and Medusa, a zinc inverted primary with a 6px radius. Hue is optional: gray, indigo, cyan, orange, crimson, and jade."
+          description="White paper, near-black text, and a monochrome black/white primary. Customize also offers Cobalt (the blue palette), Paper (the warm theme), Medusa, and Polar. Hue is optional: gray, indigo, cyan, orange, crimson, and jade."
         />
 
         <section className="space-y-4">
@@ -104,12 +104,12 @@ export default function StylesPage() {
             <Link href="/docs/installation#manual">manual installation</Link>. To
             change the look, edit the variables, or build a preset in{" "}
             <Link href="/customize">Customize</Link> and apply it with{" "}
-            <code>lumenui preset</code>.
+            <code>planarui preset</code>.
           </p>
           <CodeBlock
             filename="app/globals.css"
             language="css"
-            code={LUMEN_GLOBAL_CSS}
+            code={PLANAR_GLOBAL_CSS}
           />
         </section>
 

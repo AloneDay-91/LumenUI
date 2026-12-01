@@ -1,4 +1,4 @@
-import { Checkbox, Input, Label, Switch, Textarea } from "lumen-ui"
+import { Checkbox, Input, Label, Switch, Textarea } from "planar-ui"
 
 export const Default = () => (
   <div className="grid w-full max-w-sm gap-2">

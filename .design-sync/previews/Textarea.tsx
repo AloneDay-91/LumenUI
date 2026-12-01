@@ -1,4 +1,4 @@
-import { Label, Textarea } from "lumen-ui"
+import { Label, Textarea } from "planar-ui"
 
 export const Default = () => (
   <div className="grid w-full max-w-sm gap-2">

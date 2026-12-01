@@ -39,6 +39,12 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/Dialog"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/DropdownMenu"
 import { Field, FieldLabel } from "@/components/ui/Field"
 import { Input } from "@/components/ui/Input"
 import { Label } from "@/components/ui/Label"
@@ -49,7 +55,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/Select"
-import { ScrollArea } from "@/components/ui/ScrollArea"
 import { Separator } from "@/components/ui/Separator"
 import { Slider } from "@/components/ui/Slider"
 import { Stack } from "@/components/ui/Stack"
@@ -164,7 +169,7 @@ export function ShaderStudio({
   const [aspect, setAspect] = React.useState<AspectMode>("fill")
   const [showOverlay, setShowOverlay] = React.useState(false)
   const [overlayDark, setOverlayDark] = React.useState(false)
-  const [overlayTitle, setOverlayTitle] = React.useState("Lumen Shaders")
+  const [overlayTitle, setOverlayTitle] = React.useState("Planar Shaders")
   const [overlaySubtitle, setOverlaySubtitle] = React.useState(
     "Real-time WebGL backgrounds crafted for modern interfaces.",
   )
@@ -186,7 +191,7 @@ export function ShaderStudio({
       ...initialShader,
       name: name.trim() || "Untitled Shader",
       description:
-        description.trim() || "Custom WebGL shader created in Lumen Studio.",
+        description.trim() || "Custom WebGL shader created in Planar Studio.",
       category,
       config,
     }),
@@ -242,7 +247,7 @@ export function ShaderStudio({
     )
     if (!dataUrl) return
     const link = document.createElement("a")
-    const slug = (name.trim() || "lumen-shader")
+    const slug = (name.trim() || "planar-shader")
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, "-")
       .replace(/^-|-$/g, "")
@@ -372,97 +377,127 @@ export function ShaderStudio({
   )
 
   return (
-    <Stack gap="lg">
-      {/* Studio Top Bar */}
+    <Stack gap="md" className="pt-2">
+      {/* Clean Studio Top Bar */}
       <Stack direction="row" align="center" justify="between" wrap gap="sm">
         <Stack direction="row" align="center" gap="sm">
-          <Button variant="outline" onClick={onBack}>
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={onBack}
+            className="text-muted-foreground hover:text-foreground"
+          >
             <ArrowLeft data-icon="inline-start" />
-            Back
+            Shaders
           </Button>
+          <Separator orientation="vertical" className="h-4" />
           <Stack direction="row" align="center" gap="sm">
-            <h1 className="text-base font-medium tracking-tight text-foreground sm:text-lg">
+            <h1 className="font-heading text-base font-normal tracking-[-0.02em] text-foreground sm:text-lg">
               {name.trim() || "Untitled Shader"}
             </h1>
             {isNew ? (
               <Badge color="jade">New</Badge>
             ) : initialShader.isCustom ? (
               <Badge color="indigo">Custom</Badge>
-            ) : (
-              <Badge variant="secondary">Preset</Badge>
-            )}
+            ) : null}
           </Stack>
         </Stack>
 
-        <Stack direction="row" align="center" wrap gap="sm">
-          <Button variant="default" onClick={openVariationsDialog}>
+        <Stack direction="row" align="center" wrap gap="xs">
+          <Tooltip>
+            <TooltipTrigger
+              render={
+                <Button
+                  variant="ghost"
+                  size="icon-sm"
+                  aria-label="Randomize shader"
+                  onClick={() =>
+                    setConfig((prev) => randomizeShaderConfig(prev))
+                  }
+                >
+                  <Shuffle />
+                </Button>
+              }
+            />
+            <TooltipContent>Randomize</TooltipContent>
+          </Tooltip>
+
+          <Tooltip>
+            <TooltipTrigger
+              render={
+                <Button
+                  variant="ghost"
+                  size="icon-sm"
+                  aria-label={config.animated ? "Pause motion" : "Play motion"}
+                  onClick={() => updateConfig("animated", !config.animated)}
+                >
+                  {config.animated ? <Pause /> : <Play />}
+                </Button>
+              }
+            />
+            <TooltipContent>
+              {config.animated ? "Pause motion" : "Play motion"}
+            </TooltipContent>
+          </Tooltip>
+
+          <Tooltip>
+            <TooltipTrigger
+              render={
+                <Button
+                  variant="ghost"
+                  size="icon-sm"
+                  aria-label="Copy share URL"
+                  onClick={handleCopyShareUrl}
+                >
+                  {copiedShare ? <Check /> : <Link2 />}
+                </Button>
+              }
+            />
+            <TooltipContent>
+              {copiedShare ? "Link copied" : "Copy share URL"}
+            </TooltipContent>
+          </Tooltip>
+
+          <Button
+            variant="secondary"
+            size="sm"
+            onClick={openVariationsDialog}
+          >
             <Images data-icon="inline-start" />
-            Generate images
+            Variations
           </Button>
-          <Button
-            variant="outline"
-            onClick={() => setConfig((prev) => randomizeShaderConfig(prev))}
-          >
-            <Shuffle data-icon="inline-start" />
-            Randomize
-          </Button>
-          <Button
-            variant="outline"
-            onClick={() => updateConfig("animated", !config.animated)}
-          >
-            {config.animated ? (
-              <>
-                <Pause data-icon="inline-start" />
-                Pause
-              </>
-            ) : (
-              <>
-                <Play data-icon="inline-start" />
-                Play
-              </>
-            )}
-          </Button>
-          <Button variant="outline" onClick={handleCopyShareUrl}>
-            {copiedShare ? (
-              <>
-                <Check data-icon="inline-start" />
-                Link copied
-              </>
-            ) : (
-              <>
-                <Link2 data-icon="inline-start" />
-                Share URL
-              </>
-            )}
-          </Button>
-          <ButtonGroup>
-            <Button
-              variant="outline"
-              onClick={() => handleExportPng(1920, 1080)}
-            >
-              <Download data-icon="inline-start" />
-              PNG 1080p
-            </Button>
-            <Button
-              variant="secondary"
-              onClick={() => handleExportPng(3840, 2160)}
-            >
-              4K PNG
-            </Button>
-          </ButtonGroup>
+
+          <DropdownMenu>
+            <DropdownMenuTrigger
+              render={
+                <Button size="sm">
+                  <Download data-icon="inline-start" />
+                  Export PNG
+                </Button>
+              }
+            />
+            <DropdownMenuContent align="end">
+              <DropdownMenuItem onClick={() => handleExportPng(1920, 1080)}>
+                Full HD · 1920 × 1080
+              </DropdownMenuItem>
+              <DropdownMenuItem onClick={() => handleExportPng(3840, 2160)}>
+                4K UHD · 3840 × 2160
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
         </Stack>
       </Stack>
 
       {/* Main Split Studio */}
-      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_370px]">
-        {/* Left: Live WebGL Canvas Stage inside LumenUI Card */}
+      <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
+        {/* Left: Live WebGL Canvas Stage inside PlanarUI Card */}
         <Card
           ref={stageRef}
           className={cn(
-            "relative flex w-full items-center justify-center p-0",
+            "relative flex w-full items-center justify-center p-0 lg:sticky lg:top-6",
             fullscreen
               ? "h-dvh rounded-none border-0"
-              : "min-h-[420px] sm:min-h-[540px] lg:h-[calc(100dvh-13rem)] lg:min-h-[580px]",
+              : "min-h-[420px] sm:min-h-[540px] lg:h-[calc(100dvh-11rem)] lg:min-h-[560px]",
           )}
         >
           {aspect === "fill" ? (
@@ -476,7 +511,7 @@ export function ShaderStudio({
               <AspectRatio
                 ratio={aspect === "16:9" ? 16 / 9 : aspect === "4:3" ? 4 / 3 : 1}
                 className={cn(
-                  "rounded-2xl border border-border",
+                  "rounded-lg border border-border",
                   aspect === "1:1" ? "max-h-full max-w-[460px]" : "max-w-[92%]",
                 )}
               >
@@ -500,7 +535,6 @@ export function ShaderStudio({
               onValueChange={(next) => {
                 if (next[0]) setAspect(next[0] as AspectMode)
               }}
-              className="bg-background/85 backdrop-blur-md"
             >
               {(["fill", "16:9", "4:3", "1:1"] as AspectMode[]).map((mode) => (
                 <Toggle
@@ -518,9 +552,6 @@ export function ShaderStudio({
                 variant={showOverlay ? "default" : "secondary"}
                 size="sm"
                 onClick={() => setShowOverlay((v) => !v)}
-                className={
-                  showOverlay ? undefined : "bg-background/85 backdrop-blur-md"
-                }
               >
                 <Eye data-icon="inline-start" />
                 Overlay
@@ -533,7 +564,6 @@ export function ShaderStudio({
                       size="icon-sm"
                       aria-label={fullscreen ? "Exit fullscreen" : "Fullscreen"}
                       onClick={toggleFullscreen}
-                      className="bg-background/85 backdrop-blur-md"
                     >
                       {fullscreen ? <Minimize2 /> : <Maximize2 />}
                     </Button>
@@ -546,7 +576,7 @@ export function ShaderStudio({
             </Stack>
           </Stack>
 
-          {/* GLSL Compile Error using LumenUI Alert */}
+          {/* GLSL Compile Error using PlanarUI Alert */}
           {glslError ? (
             <Alert
               variant="destructive"
@@ -561,7 +591,7 @@ export function ShaderStudio({
           ) : null}
         </Card>
 
-        {/* Right: Inspector & Creator Controls inside LumenUI Card */}
+        {/* Right: Inspector & Creator Controls inside PlanarUI Card */}
         <Card size="sm" className="gap-0 py-0">
           <CardContent className="p-4">
             <Tabs defaultValue="shape">
@@ -585,57 +615,57 @@ export function ShaderStudio({
               {/* SHAPE TAB */}
               <TabsPanel value="shape">
                 <Stack gap="md">
-                  <Stack gap="sm">
-                    <Label>Shader Engine</Label>
-                    <ScrollArea className="h-52 rounded-2xl">
-                      <div className="grid grid-cols-2 gap-1.5 pr-2.5">
-                        {SHADER_ENGINES.map((engine) => {
-                          const active = config.engine === engine.id
-                          return (
-                            <Button
-                              key={engine.id}
-                              variant={active ? "default" : "outline"}
-                              onClick={() => handleEngineChange(engine.id)}
-                              className="h-auto flex-col items-start gap-0.5 rounded-2xl px-3 py-2 text-left"
-                            >
-                              <span className="text-xs font-medium">
-                                {engine.label}
-                              </span>
-                              <span
-                                className={cn(
-                                  "text-[10px] font-normal",
-                                  active
-                                    ? "text-primary-foreground/80"
-                                    : "text-muted-foreground",
-                                )}
-                              >
+                  <Field>
+                    <FieldLabel className="font-normal text-muted-foreground">
+                      Engine
+                    </FieldLabel>
+                    <Select
+                      value={config.engine}
+                      onValueChange={(value) => {
+                        if (value) handleEngineChange(value as ShaderEngine)
+                      }}
+                    >
+                      <SelectTrigger className="w-full">
+                        <SelectValue>
+                          {() =>
+                            SHADER_ENGINES.find((e) => e.id === config.engine)
+                              ?.label ?? "Engine"
+                          }
+                        </SelectValue>
+                      </SelectTrigger>
+                      <SelectContent>
+                        {SHADER_ENGINES.map((engine) => (
+                          <SelectItem key={engine.id} value={engine.id}>
+                            <span className="flex w-full items-center justify-between gap-4">
+                              <span>{engine.label}</span>
+                              <span className="text-[11px] text-muted-foreground">
                                 {engine.hint}
                               </span>
-                            </Button>
-                          )
-                        })}
-                      </div>
-                    </ScrollArea>
+                            </span>
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </Field>
+
+                  <Stack direction="row" align="center" justify="between">
+                    <Label
+                      htmlFor="shader-animate-switch"
+                      className="font-normal text-muted-foreground"
+                    >
+                      Animate
+                    </Label>
+                    <Switch
+                      id="shader-animate-switch"
+                      checked={config.animated}
+                      onCheckedChange={(checked) =>
+                        updateConfig("animated", checked)
+                      }
+                      aria-label="Toggle shader animation"
+                    />
                   </Stack>
 
-                  <Card variant="secondary" size="sm" className="py-2.5">
-                    <CardContent className="flex items-center justify-between px-3">
-                      <Stack gap="none">
-                        <Label htmlFor="shader-animate-switch">Animation</Label>
-                        <span className="text-[11px] text-muted-foreground">
-                          Continuous real-time motion
-                        </span>
-                      </Stack>
-                      <Switch
-                        id="shader-animate-switch"
-                        checked={config.animated}
-                        onCheckedChange={(checked) =>
-                          updateConfig("animated", checked)
-                        }
-                        aria-label="Toggle shader animation"
-                      />
-                    </CardContent>
-                  </Card>
+                  <Separator />
 
                   <Stack gap="md">
                     <SliderControl
@@ -734,7 +764,7 @@ export function ShaderStudio({
                           variant="outline"
                           size="sm"
                           onClick={() => updateConfig("colors", palette.colors)}
-                          className="justify-between rounded-2xl px-2.5"
+                          className="justify-between px-2.5"
                         >
                           <span className="truncate text-[11px]">
                             {palette.name}
@@ -942,7 +972,7 @@ export function ShaderStudio({
                             customGlsl: e.target.value,
                           }))
                         }}
-                        className="min-h-[260px] max-h-[300px] overflow-y-auto bg-background font-mono text-[11px] leading-4.5"
+                        className="min-h-[260px] max-h-[300px] overflow-y-auto font-mono text-[11px] leading-4.5"
                         aria-label="Custom GLSL fragment shader"
                       />
                     </Stack>
@@ -1056,27 +1086,29 @@ export function ShaderStudio({
         </Card>
       </div>
 
-      {/* Image Variations Generator Dialog (100% LumenUI components) */}
+      {/* Image Variations Generator Dialog (100% PlanarUI components) */}
       <Dialog open={variationsOpen} onOpenChange={setVariationsOpen}>
-        <DialogContent className="sm:max-w-3xl">
+        <DialogContent className="bg-card sm:max-w-3xl dark:bg-background">
           <DialogHeader>
-            <DialogTitle>Generate images · {name.trim() || "Shader"}</DialogTitle>
+            <DialogTitle>Variations · {name.trim() || "Shader"}</DialogTitle>
             <DialogDescription>
-              Four unique procedural compositions generated in this exact visual
-              style and palette. Download any frame in HD or 4K PNG, or load it
-              into the Studio.
+              Four compositions in this style. Load any frame in the studio or
+              export as PNG.
             </DialogDescription>
           </DialogHeader>
 
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             {variations.map((variant, index) => (
-              <Card key={`${variant.seed}-${index}`} size="sm" className="gap-2 p-2">
+              <Card
+                key={`${variant.seed}-${index}`}
+                className="gap-0 bg-background p-0 dark:bg-card"
+              >
                 <CardContent className="p-0">
                   <AspectRatio
                     ratio={
                       aspect === "1:1" ? 1 : aspect === "4:3" ? 4 / 3 : 16 / 9
                     }
-                    className="rounded-xl border border-border"
+                    className="border-b border-border"
                   >
                     <ShaderCanvas
                       config={variant}
@@ -1085,7 +1117,7 @@ export function ShaderStudio({
                     />
                   </AspectRatio>
                 </CardContent>
-                <CardFooter className="justify-between gap-2 px-1 pt-0.5">
+                <CardFooter className="justify-between gap-2 px-3 py-2.5">
                   <Button
                     variant="outline"
                     size="xs"

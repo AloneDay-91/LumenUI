@@ -83,11 +83,11 @@ export function ThemeDraftProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!ready) return
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(preset))
-    const style = document.querySelector("[data-lumen-preset]") ?? document.createElement("style")
-    style.setAttribute("data-lumen-preset", "")
+    const style = document.querySelector("[data-planar-preset]") ?? document.createElement("style")
+    style.setAttribute("data-planar-preset", "")
     style.textContent = css
-      .replace("/* lumen-preset:start */", "")
-      .replace("/* lumen-preset:end */", "")
+      .replace("/* planar-preset:start */", "")
+      .replace("/* planar-preset:end */", "")
     document.head.appendChild(style)
     return () => style.remove()
   }, [css, preset, ready])

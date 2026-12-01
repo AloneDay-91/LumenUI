@@ -8,21 +8,21 @@ export default function NuxtGuidePage() {
       description="Nuxt 4 with the Vue components. Tailwind runs through its Vite plugin, and the components are imported, not auto-registered."
       stack="vue"
       headings={[
-        { id: "config", text: "lumen.json", level: 2 },
+        { id: "config", text: "planar.json", level: 2 },
         { id: "tailwind", text: "Tailwind and the stylesheet", level: 2 },
         { id: "components", text: "Imports", level: 2 },
         { id: "root", text: "The root element", level: 2 },
       ]}
     >
       <section className="space-y-4">
-        <h2 id="config">lumen.json</h2>
+        <h2 id="config">planar.json</h2>
         <p>
           Nuxt 4 keeps the app in <code>app/</code>, and both <code>~/</code> and <code>@/</code>{" "}
-          point there. Write <code>lumen.json</code> before <code>init</code> so the files land in
+          point there. Write <code>planar.json</code> before <code>init</code> so the files land in
           the right folders.
         </p>
         <CodeBlock
-          filename="lumen.json"
+          filename="planar.json"
           language="json"
           code={`{
   "framework": "vue",
@@ -38,8 +38,8 @@ export default function NuxtGuidePage() {
         <CodeBlock
           language="bash"
           code={`npm install -D @tailwindcss/vite
-npx @aloneday/lumenui@latest init
-npx @aloneday/lumenui@latest add button dialog`}
+npx @aloneday/planarui@latest init
+npx @aloneday/planarui@latest add button dialog`}
         />
         <p>
           With <code>@tailwindcss/vite</code> installed, <code>init</code> skips{" "}
@@ -59,7 +59,7 @@ export default defineNuxtConfig({
   vite: {
     plugins: [tailwindcss()],
   },
-  // Lumen parts share names across folders (button/Button.vue…): import them instead.
+  // Planar parts share names across folders (button/Button.vue…): import them instead.
   components: [{ path: "~/components", ignore: ["ui/**"] }],
 })`}
         />

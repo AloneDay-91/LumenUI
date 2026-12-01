@@ -9,7 +9,7 @@ import {
   DrawerPopup,
   DrawerTitle,
   DrawerTrigger,
-} from "lumen-ui"
+} from "planar-ui"
 
 export const Bottom = () => (
   <Drawer defaultOpen>

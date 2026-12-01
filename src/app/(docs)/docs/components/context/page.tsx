@@ -14,7 +14,7 @@ export default function ContextPage() {
   max={200_000}
   usage={{ input: 41_000, output: 5_800, reasoning: 1_400, cached: 32_000 }}
   cost="$0.04"
-  model="Lumen Large"
+  model="Planar Large"
 />`}
       extraHeadings={[
         { id: "tone", text: "Warnings", level: 2 },

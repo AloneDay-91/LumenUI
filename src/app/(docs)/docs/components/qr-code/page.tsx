@@ -9,7 +9,7 @@ export default function QrCodePage() {
       preview={<QrCodeDemo />}
       usage={`import { QrCode } from "@/components/ui/QrCode"
 
-<QrCode value="https://lumenui.dev" size={192} downloadable />`}
+<QrCode value="https://planarui.dev" size={192} downloadable />`}
       extraHeadings={[
         { id: "encoding", text: "Encoding and sizing", level: 2 },
         { id: "branding", text: "Logo and export", level: 2 },

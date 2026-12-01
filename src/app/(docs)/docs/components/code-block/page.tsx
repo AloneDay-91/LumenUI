@@ -10,7 +10,7 @@ export default function CodeBlockPage() {
       preview={<CodeBlockDemo />}
       usage={`import { CodeBlock } from "@/components/ui/CodeBlock"
 
-<CodeBlock title="lumen.json" lineNumbers code={source} />`}
+<CodeBlock title="planar.json" lineNumbers code={source} />`}
       extraHeadings={[
         { id: "highlight", text: "Syntax highlighting", level: 2 },
         { id: "options", text: "Options", level: 2 },

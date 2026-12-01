@@ -6,6 +6,7 @@ import {
   SearchIcon,
 } from "lucide-react";
 
+import { LogoLockup } from "@/components/Logo";
 import { CodeBlock } from "@/components/docs/CodeBlock";
 import {
   Breadcrumb,
@@ -37,14 +38,9 @@ export function HeroDocs({ doc }: { doc: HeroDoc }) {
       {/* Same markup and classes as DocsHeader, with inert buttons. */}
       <div className="flex h-14 items-center gap-3 border-b border-border px-4 md:px-6">
         <div className="flex min-w-0 items-center gap-8">
-          <svg
-            viewBox="0 -10 682.5 120"
-            fill="currentColor"
-            aria-hidden
-            className="h-[18px] w-[102.4px] shrink-0 overflow-visible"
-          >
-            <use href="#lumen-lockup" />
-          </svg>
+          <span aria-hidden className="inline-flex shrink-0 items-center text-foreground">
+            <LogoLockup className="h-[18px]" />
+          </span>
           <span className="hidden text-xs text-muted-foreground lg:inline">
             Documentation
           </span>
@@ -54,7 +50,7 @@ export function HeroDocs({ doc }: { doc: HeroDoc }) {
             {formatDocsVersion()}
           </span>
           {[
-            { label: "Ask Lumen", Icon: MessageSquareIcon },
+            { label: "Ask Planar", Icon: MessageSquareIcon },
             { label: "Search", Icon: SearchIcon },
             { label: "Menu", Icon: MenuIcon },
           ].map(({ label, Icon }) => (

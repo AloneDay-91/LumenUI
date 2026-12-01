@@ -47,7 +47,7 @@ const stackVariants = cva("flex", {
   },
 })
 
-/** Flex layout on the Lumen spacing steps. Renders a div unless `render` says otherwise. */
+/** Flex layout on the Planar spacing steps. Renders a div unless `render` says otherwise. */
 function Stack({
   className,
   direction,

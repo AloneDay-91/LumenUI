@@ -31,7 +31,7 @@ export function buildRegistry({ uiDir, utilsFile, cssFile }) {
   collectImports(utils, utils.files[0].content)
 
   return {
-    name: "lumen",
+    name: "planar",
     css: readGlobalCss(cssFile),
     items: serialize(items, INTERNAL),
   }
@@ -78,7 +78,7 @@ export function buildVueRegistry({ uiDir, utilsFile, cssFile }) {
   collectImports(utils, utils.files[0].content)
 
   return {
-    name: "lumen",
+    name: "planar",
     framework: "vue",
     css: readGlobalCss(cssFile),
     items: serialize(items, VUE_INTERNAL),
@@ -87,9 +87,9 @@ export function buildVueRegistry({ uiDir, utilsFile, cssFile }) {
 
 function readGlobalCss(cssFile) {
   const cssSource = readFileSync(cssFile, "utf8")
-  const css = cssSource.match(/LUMEN_GLOBAL_CSS = `([\s\S]*)`\s*$/)?.[1]
+  const css = cssSource.match(/PLANAR_GLOBAL_CSS = `([\s\S]*)`\s*$/)?.[1]
   if (!css) {
-    throw new Error("Could not read LUMEN_GLOBAL_CSS")
+    throw new Error("Could not read PLANAR_GLOBAL_CSS")
   }
   return css
 }

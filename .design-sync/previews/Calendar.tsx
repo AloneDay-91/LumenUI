@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Calendar } from "lumen-ui"
+import { Calendar } from "planar-ui"
 
 export const Single = () => {
   const [date, setDate] = React.useState<Date | undefined>(new Date(2026, 9, 14))

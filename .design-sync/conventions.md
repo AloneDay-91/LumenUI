@@ -1,6 +1,6 @@
-# Lumen UI — how to build with it
+# Planar UI — how to build with it
 
-Paper and pills. Warm ink-on-paper neutrals, flat surfaces, no shadows on cards, pill-shaped controls. Components come from `window.LumenUI` (React, behavior from Base UI). Styling is **Tailwind utility classes over CSS-variable tokens**: every color is a token, never a raw hex.
+Paper and pills. Warm ink-on-paper neutrals, flat surfaces, no shadows on cards, pill-shaped controls. Components come from `window.PlanarUI` (React, behavior from Base UI). Styling is **Tailwind utility classes over CSS-variable tokens**: every color is a token, never a raw hex.
 
 ## Setup
 
@@ -8,7 +8,7 @@ Paper and pills. Warm ink-on-paper neutrals, flat surfaces, no shadows on cards,
 - Light by default. **Dark mode = `class="dark"` on an ancestor** (`<html>` or any wrapper); `class="light"` inside it forces light again.
 - Wrap the app in `<div className="root">` (`isolation: isolate`) so portalled popups (Dialog, Menu, Select, Popover, Tooltip, toasts) stack above the page.
 - Providers: `TooltipProvider` around tooltips; `SidebarProvider` around `Sidebar` + `SidebarInset` (Sidebar throws without it); `ToastProvider` + `<Toaster />` once at the root, then `useToastManager().add({ title, description })`.
-- Charts: `Chart` + `ChartGrid` / `ChartXAxis` / `ChartYAxis` / `ChartTooltip` / `ChartLegend` wrap recharts. Take the series primitives from the same bundle — `const { BarChart, Bar, AreaChart, Area, LineChart, Line, PieChart, Pie, Cell } = window.LumenUI.Recharts` — never a separate recharts copy (the wrappers would render nothing).
+- Charts: `Chart` + `ChartGrid` / `ChartXAxis` / `ChartYAxis` / `ChartTooltip` / `ChartLegend` wrap recharts. Take the series primitives from the same bundle — `const { BarChart, Bar, AreaChart, Area, LineChart, Line, PieChart, Pie, Cell } = window.PlanarUI.Recharts` — never a separate recharts copy (the wrappers would render nothing).
 - Compound parts are flat exports: `Card` + `CardHeader` / `CardTitle` / `CardDescription` / `CardContent` / `CardFooter`; `Field` + `FieldLabel` / `FieldControl` / `FieldDescription` / `FieldError`; `Tabs` + `TabsList` / `TabsTab` / `TabsIndicator` / `TabsPanels` / `TabsPanel`. Each component's `.prompt.md` has an API table for every part.
 
 ## Styling vocabulary (all compiled into styles.css)
@@ -34,7 +34,7 @@ Prefer component props over classes for component looks: `Button variant="defaul
 ## Example
 
 ```tsx
-const { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter, Button, Badge } = window.LumenUI
+const { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter, Button, Badge } = window.PlanarUI
 
 <div className="root min-h-screen bg-background p-6 text-sm text-foreground">
   <Card className="max-w-md">
@@ -44,7 +44,7 @@ const { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter, B
     </CardHeader>
     <CardContent className="flex items-center gap-2">
       <Badge color="jade">Ready</Badge>
-      <span className="text-muted-foreground">lumen-ui.vercel.app</span>
+      <span className="text-muted-foreground">planar-ui.vercel.app</span>
     </CardContent>
     <CardFooter className="gap-2">
       <Button>Open</Button>

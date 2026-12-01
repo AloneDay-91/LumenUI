@@ -21,7 +21,7 @@ export default function AstroGuidePage() {
         <CodeBlock
           language="bash"
           code={`npx astro add react
-npx @aloneday/lumenui@latest init`}
+npx @aloneday/planarui@latest init`}
         />
         <CodeBlock
           filename="tsconfig.json"

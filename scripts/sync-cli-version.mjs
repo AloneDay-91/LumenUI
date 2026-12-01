@@ -8,10 +8,10 @@ const cliPath = path.join(root, "cli/package.json")
 const cli = JSON.parse(readFileSync(cliPath, "utf8"))
 
 if (cli.version === site.version) {
-  console.log(`@aloneday/lumenui@${cli.version}`)
+  console.log(`@aloneday/planarui@${cli.version}`)
   process.exit(0)
 }
 
 cli.version = site.version
 writeFileSync(cliPath, `${JSON.stringify(cli, null, 2)}\n`)
-console.log(`@aloneday/lumenui@${cli.version}`)
+console.log(`@aloneday/planarui@${cli.version}`)

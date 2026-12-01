@@ -241,7 +241,7 @@ export function UptimeBarDemo() {
         ))}
       </div>
       <UptimeBar
-        title="API Gateway — api.lumenui.dev"
+        title="API Gateway — api.planarui.dev"
         days={days}
         showLegend
       />

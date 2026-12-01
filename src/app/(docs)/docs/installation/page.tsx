@@ -4,7 +4,7 @@ import HeadingsSetter from "@/components/docs/HeadingsSetter";
 import { CodeBlock } from "@/components/docs/CodeBlock";
 import { PageIntro } from "@/components/docs/Preview";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/Alert";
-import { LUMEN_GLOBAL_CSS } from "@/lib/lumen-css";
+import { PLANAR_GLOBAL_CSS } from "@/lib/planar-css";
 
 export default function InstallationPage() {
   return (
@@ -20,7 +20,7 @@ export default function InstallationPage() {
           { id: "run", text: "5. Run the app", level: 2 },
           { id: "cli", text: "CLI reference", level: 2 },
           { id: "update", text: "Update and remove", level: 2 },
-          { id: "config", text: "lumen.json", level: 2 },
+          { id: "config", text: "planar.json", level: 2 },
           { id: "theme", text: "Your theme", level: 2 },
           { id: "manual", text: "Manual installation", level: 2 },
           { id: "troubleshooting", text: "Troubleshooting", level: 2 },
@@ -31,13 +31,13 @@ export default function InstallationPage() {
         <PageIntro
           eyebrow="Getting started"
           title="Installation"
-          description="From a React app to your first Lumen component in five steps. The CLI copies the source into your project: every file is yours to edit."
+          description="From a React app to your first Planar component in five steps. The CLI copies the source into your project: every file is yours to edit."
         />
 
         <Alert>
           <AlertTitle>Not a package</AlertTitle>
           <AlertDescription>
-            You never import from <code>@aloneday/lumenui</code>. The CLI writes
+            You never import from <code>@aloneday/planarui</code>. The CLI writes
             plain <code>.tsx</code> files into <code>components/ui</code>. Base
             UI stays an npm dependency for focus, keyboard and portals; the
             styles live in your repo.
@@ -63,7 +63,7 @@ export default function InstallationPage() {
               </strong>{" "}
               pointing to your source folder. Next.js sets it up. If your
               template uses another alias, such as <code>~/</code>, change it in{" "}
-              <a href="#config">lumen.json</a>.
+              <a href="#config">planar.json</a>.
             </li>
             <li>
               <strong>Tailwind CSS 4</strong>. No need to install it first: the
@@ -98,12 +98,12 @@ cd my-app`}
           </p>
           <CodeBlock
             language="bash"
-            code={`npx @aloneday/lumenui@latest init`}
+            code={`npx @aloneday/planarui@latest init`}
           />
           <p>It writes these files and installs the packages they need:</p>
           <ul className="docs-list">
             <li>
-              <code>lumen.json</code>: where components go and how they import
+              <code>planar.json</code>: where components go and how they import
               each other.
             </li>
             <li>
@@ -111,7 +111,7 @@ cd my-app`}
               component uses to merge classes.
             </li>
             <li>
-              <code>app/globals.css</code>: Tailwind, the Lumen tokens, light
+              <code>app/globals.css</code>: Tailwind, the Planar tokens, light
               and dark. An existing file without the tokens is replaced and kept
               as <code>globals.css.bak</code>.
             </li>
@@ -203,7 +203,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </p>
           <CodeBlock
             language="bash"
-            code={`npx @aloneday/lumenui@latest add button`}
+            code={`npx @aloneday/planarui@latest add button`}
           />
           <p>
             The file lands in <code>components/ui/Button.tsx</code>. Import it
@@ -234,8 +234,8 @@ export default function Page() {
           </p>
           <CodeBlock
             language="bash"
-            code={`npx @aloneday/lumenui@latest add dialog select card
-npx @aloneday/lumenui@latest add all`}
+            code={`npx @aloneday/planarui@latest add dialog select card
+npx @aloneday/planarui@latest add all`}
           />
           <p>
             Not sure which one to pick?{" "}
@@ -249,10 +249,10 @@ npx @aloneday/lumenui@latest add all`}
         <section className="space-y-4">
           <h2 id="cli">CLI reference</h2>
           <p>
-            Run any command with <code>npx @aloneday/lumenui@latest</code>, or
+            Run any command with <code>npx @aloneday/planarui@latest</code>, or
             install the CLI once with{" "}
-            <code>npm install -D @aloneday/lumenui</code> and call{" "}
-            <code>npx lumenui</code>.
+            <code>npm install -D @aloneday/planarui</code> and call{" "}
+            <code>npx planarui</code>.
           </p>
           <table>
             <thead>
@@ -267,7 +267,7 @@ npx @aloneday/lumenui@latest add all`}
                   <code>init</code>
                 </td>
                 <td>
-                  Writes lumen.json, cn(), globals.css and the PostCSS config,
+                  Writes planar.json, cn(), globals.css and the PostCSS config,
                   and installs Tailwind.
                 </td>
               </tr>
@@ -360,8 +360,8 @@ npx @aloneday/lumenui@latest add all`}
           </p>
           <CodeBlock
             language="bash"
-            code={`npx @aloneday/lumenui@latest add button --overwrite
-npx @aloneday/lumenui@latest rm button`}
+            code={`npx @aloneday/planarui@latest add button --overwrite
+npx @aloneday/planarui@latest rm button`}
           />
           <p>
             <code>rm</code> refuses to delete a file another installed component
@@ -371,7 +371,7 @@ npx @aloneday/lumenui@latest rm button`}
         </section>
 
         <section className="space-y-4">
-          <h2 id="config">lumen.json</h2>
+          <h2 id="config">planar.json</h2>
           <p>
             <code>init</code> writes this file at the root. <code>paths</code>{" "}
             says where files are written; <code>aliases</code> says how the
@@ -379,7 +379,7 @@ npx @aloneday/lumenui@latest rm button`}
             date by <code>add</code> and <code>rm</code>.
           </p>
           <CodeBlock
-            filename="lumen.json"
+            filename="planar.json"
             language="json"
             code={`{
   "aliases": {
@@ -399,7 +399,7 @@ npx @aloneday/lumenui@latest rm button`}
             <code>add</code>:
           </p>
           <CodeBlock
-            filename="lumen.json"
+            filename="planar.json"
             language="json"
             code={`{
   "aliases": { "ui": "~/components/ui", "lib": "~/lib" },
@@ -413,12 +413,12 @@ npx @aloneday/lumenui@latest rm button`}
           <p>
             <Link href="/customize">Customize</Link> previews the colors, fonts,
             radius and shadow on real components. Download the result as{" "}
-            <code>lumen-preset.css</code> and write it into your stylesheet. Run
+            <code>planar-preset.css</code> and write it into your stylesheet. Run
             it again with a new file to replace the previous preset.
           </p>
           <CodeBlock
             language="bash"
-            code={`npx @aloneday/lumenui@latest preset lumen-preset.css`}
+            code={`npx @aloneday/planarui@latest preset planar-preset.css`}
           />
           <p>
             The tokens and the dark palette are described in{" "}
@@ -456,7 +456,7 @@ export default config`}
           <CodeBlock
             filename="app/globals.css"
             language="css"
-            code={LUMEN_GLOBAL_CSS}
+            code={PLANAR_GLOBAL_CSS}
           />
           <h3>Add cn() and copy a component</h3>
           <CodeBlock
@@ -484,7 +484,7 @@ export function cn(...inputs: ClassValue[]) {
             The project has no <code>@/</code> alias, or it points somewhere
             else. Add <code>{`"paths": { "@/*": ["./src/*"] }`}</code> to{" "}
             <code>tsconfig.json</code> (without <code>src/</code> if you have
-            none), or set your own alias in <a href="#config">lumen.json</a> and
+            none), or set your own alias in <a href="#config">planar.json</a> and
             run <code>add --overwrite</code>.
           </p>
           <h3>The components have no style</h3>

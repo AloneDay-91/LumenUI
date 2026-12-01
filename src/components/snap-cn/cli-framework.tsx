@@ -11,7 +11,7 @@ export const REF_W = 960
 export const REF_H = 540
 export const DURATION = 130
 
-const COMMAND = "npx lumenui add attachment sparkline --framework vue"
+const COMMAND = "npx planarui add attachment sparkline --framework vue"
 
 const OUTPUT_LINES = [
   { at: 66, text: "Detected Nuxt 4 · Reka UI + Tailwind CSS v4" },
@@ -21,7 +21,7 @@ const OUTPUT_LINES = [
 ]
 
 /**
- * Dual-framework CLI tech demo: uses LumenUI's real Tabs switcher and real
+ * Dual-framework CLI tech demo: uses PlanarUI's real Tabs switcher and real
  * Terminal component to demonstrate React & Vue 3 CLI parity.
  */
 export function CliFramework() {
@@ -85,7 +85,7 @@ export function CliFramework() {
         }}
       />
 
-      {/* Real LumenUI Tabs switcher */}
+      {/* Real PlanarUI Tabs switcher */}
       <div
         className="absolute top-[126px] left-1/2"
         style={{ translate: "-50% 0" }}
@@ -103,7 +103,7 @@ export function CliFramework() {
         </Tabs>
       </div>
 
-      {/* Real LumenUI Terminal component */}
+      {/* Real PlanarUI Terminal component */}
       <div
         className="absolute top-[186px] left-1/2 w-[660px]"
         style={{
@@ -112,7 +112,7 @@ export function CliFramework() {
         }}
       >
         <Terminal
-          command={COMMAND.slice(0, typed) || "npx lumenui"}
+          command={COMMAND.slice(0, typed) || "npx planarui"}
           output={visibleOutput}
           status={done ? "done" : "running"}
           exitCode={done ? 0 : undefined}

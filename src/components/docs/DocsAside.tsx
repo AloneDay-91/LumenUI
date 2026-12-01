@@ -138,7 +138,7 @@ export default function DocsAside() {
   }
 
   return (
-    <aside className="sticky top-[calc(var(--update-banner-height)+3.5rem)] hidden h-[calc(100dvh-var(--update-banner-height)-3.5rem)] w-52 shrink-0 flex-col self-start border-l border-border bg-background lg:flex">
+    <aside className="sticky top-14 hidden h-[calc(100dvh-3.5rem)] w-52 shrink-0 flex-col self-start border-l border-border bg-background lg:flex">
       <div className="min-h-0 flex-1 overflow-y-auto">
         {items.length > 0 ? (
           <nav aria-label="On this page" className="px-3 pt-5">

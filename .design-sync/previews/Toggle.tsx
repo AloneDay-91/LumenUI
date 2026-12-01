@@ -1,5 +1,5 @@
 import { BoldIcon, ItalicIcon, UnderlineIcon } from "lucide-react"
-import { Toggle } from "lumen-ui"
+import { Toggle } from "planar-ui"
 
 export const Default = () => (
   <div className="flex flex-wrap items-center gap-3">

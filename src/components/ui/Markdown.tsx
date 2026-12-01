@@ -340,7 +340,7 @@ function renderBlocks(blocks: Block[], options: RenderOptions, key = "b", tight 
 type RenderOptions = { headingOffset: number; headingIds: boolean; copyCode: boolean }
 
 /**
- * Markdown rendered with Lumen's Typography: headings, lists and task lists,
+ * Markdown rendered with Planar's Typography: headings, lists and task lists,
  * tables, quotes, code blocks with a copy button, links, and images. Text is
  * escaped, raw HTML is shown as text, and only safe link schemes are kept.
  */

@@ -15,7 +15,7 @@ export default function StackPage() {
   return (
     <ComponentDocs
       name="Stack"
-      description="Flex layout on the Lumen spacing steps. Direction, gap, alignment, and wrap as props instead of a string of classes."
+      description="Flex layout on the Planar spacing steps. Direction, gap, alignment, and wrap as props instead of a string of classes."
       preview={
         <Stack gap="sm" className="w-48">
           <Box>One</Box>

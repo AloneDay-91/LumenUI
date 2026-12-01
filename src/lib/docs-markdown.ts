@@ -10,7 +10,7 @@ import {
 import { componentInstallCommand, getComponentApi } from "@/lib/component-api"
 import { installPlan, joinList } from "@/lib/install-closure"
 import { getDocsLocation } from "@/lib/docs-nav"
-import { LUMEN_GLOBAL_CSS } from "@/lib/lumen-css"
+import { PLANAR_GLOBAL_CSS } from "@/lib/planar-css"
 import { formatDocsVersion, SITE_NAME } from "@/lib/site"
 
 const UI_DIR = path.join(process.cwd(), "src/components/ui")
@@ -228,13 +228,13 @@ function extractDocBlocks(source: string) {
     })
   }
 
-  for (const match of source.matchAll(/<CodeBlock\b([^>]*?)code=\{LUMEN_GLOBAL_CSS\}/g)) {
+  for (const match of source.matchAll(/<CodeBlock\b([^>]*?)code=\{PLANAR_GLOBAL_CSS\}/g)) {
     const attrs = match[1] ?? ""
     blocks.push({
       kind: "code",
       filename: attrs.match(/filename="([^"]+)"/)?.[1] ?? "app/globals.css",
       language: attrs.match(/language="([^"]+)"/)?.[1] ?? "css",
-      code: LUMEN_GLOBAL_CSS,
+      code: PLANAR_GLOBAL_CSS,
       index: match.index ?? 0,
     })
   }

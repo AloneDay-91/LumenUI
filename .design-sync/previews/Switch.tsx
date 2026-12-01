@@ -1,4 +1,4 @@
-import { Label, Switch } from "lumen-ui"
+import { Label, Switch } from "planar-ui"
 
 export const Default = () => (
   <Label className="gap-2">

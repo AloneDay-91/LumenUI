@@ -12,7 +12,7 @@ import {
   ItemMedia,
   ItemSeparator,
   ItemTitle,
-} from "lumen-ui"
+} from "planar-ui"
 
 const people = [
   { initials: "IN", name: "Ink", text: "One black, then quieter greys." },

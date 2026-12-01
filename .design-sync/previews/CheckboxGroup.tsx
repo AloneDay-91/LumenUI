@@ -1,4 +1,4 @@
-import { Checkbox, CheckboxGroup, Label } from "lumen-ui"
+import { Checkbox, CheckboxGroup, Label } from "planar-ui"
 
 export const Default = () => (
   <CheckboxGroup defaultValue={["inter"]} className="w-48">

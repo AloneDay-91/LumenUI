@@ -16,7 +16,7 @@ export default function AstroVueGuidePage() {
         <h2 id="setup">Setup</h2>
         <p>
           Add Vue and Tailwind to Astro, map <code>@/</code> in <code>tsconfig.json</code>, then
-          point <code>lumen.json</code> at Astro&apos;s stylesheet.
+          point <code>planar.json</code> at Astro&apos;s stylesheet.
         </p>
         <CodeBlock language="bash" code={`npx astro add vue tailwind`} />
         <CodeBlock
@@ -30,7 +30,7 @@ export default function AstroVueGuidePage() {
 }`}
         />
         <CodeBlock
-          filename="lumen.json"
+          filename="planar.json"
           language="json"
           code={`{
   "framework": "vue",
@@ -45,8 +45,8 @@ export default function AstroVueGuidePage() {
         />
         <CodeBlock
           language="bash"
-          code={`npx @aloneday/lumenui@latest init
-npx @aloneday/lumenui@latest add button dialog`}
+          code={`npx @aloneday/planarui@latest init
+npx @aloneday/planarui@latest add button dialog`}
         />
       </section>
 

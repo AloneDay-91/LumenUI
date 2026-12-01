@@ -1,4 +1,4 @@
-import { Button, Spinner } from "lumen-ui"
+import { Button, Spinner } from "planar-ui"
 
 export const Default = () => <Spinner className="size-5" />
 

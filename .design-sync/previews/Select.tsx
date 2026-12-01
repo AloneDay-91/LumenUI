@@ -6,7 +6,7 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "lumen-ui"
+} from "planar-ui"
 
 const frameworks = [
   { value: "next", label: "Next.js" },

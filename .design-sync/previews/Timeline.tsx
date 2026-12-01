@@ -7,7 +7,7 @@ import {
   TimelineSeparator,
   TimelineTime,
   TimelineTitle,
-} from "lumen-ui"
+} from "planar-ui"
 
 const releases = [
   {

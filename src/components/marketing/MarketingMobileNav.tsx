@@ -4,8 +4,8 @@ import type { ComponentProps } from "react"
 import Link from "next/link"
 import { XIcon } from "lucide-react"
 
-import { AskLumen } from "@/components/docs/AskLumen"
-import { ThemeToggle } from "@/components/ui/ThemeToggle"
+import { AccountNavButton } from "@/components/auth/AccountNavButton"
+import { AskPlanar } from "@/components/docs/AskPlanar"
 import { SiteLogo } from "@/components/marketing/SiteLogo"
 import {
   Drawer,
@@ -16,22 +16,45 @@ import {
   DrawerTitle,
   DrawerTrigger,
 } from "@/components/ui/Drawer"
+import { Separator } from "@/components/ui/Separator"
+import { ThemeToggle } from "@/components/ui/ThemeToggle"
 import { GITHUB_URL, SITE_NAME } from "@/lib/site"
+import { IS_DEV_MODE } from "@/lib/site-mode"
 
-const mobileLinks = [
-  { title: "Home", href: "/" },
-  { title: "Shaders", href: "/shaders" },
-  { title: "Customize", href: "/customize" },
-  { title: "Documentation", href: "/docs" },
-  { title: "Installation", href: "/docs/installation" },
-  { title: "Choose a component", href: "/docs/choose" },
-  { title: "From shadcn", href: "/docs/shadcn" },
-  { title: "Accessibility", href: "/docs/accessibility" },
-  { title: "Form recipe", href: "/docs/recipes/form" },
-  { title: "Settings recipe", href: "/docs/recipes/settings" },
-  { title: "Components", href: "/docs/components" },
-  { title: "Styles", href: "/docs/styles" },
-  { title: "GitHub", href: GITHUB_URL, target: "_blank" as const },
+const mobileSections: Array<{
+  label: string
+  items: Array<{ title: string; href: string; target?: "_blank" }>
+}> = [
+  {
+    label: "Explore",
+    items: [
+      { title: "Documentation", href: "/docs" },
+      { title: "Components", href: "/docs/components" },
+      { title: "Blocks", href: "/blocks" },
+      { title: "Shaders", href: "/shaders" },
+      { title: "Customize", href: "/customize" },
+      { title: "MCP", href: "/docs/mcp" },
+    ],
+  },
+  ...(IS_DEV_MODE
+    ? []
+    : [
+        {
+          label: "Pro",
+          items: [
+            { title: "Pricing", href: "/pricing" },
+            { title: "Account", href: "/account" },
+          ],
+        },
+      ]),
+  {
+    label: "Resources",
+    items: [
+      { title: "Installation", href: "/docs/installation" },
+      { title: "Styles", href: "/docs/styles" },
+      { title: "GitHub", href: GITHUB_URL, target: "_blank" },
+    ],
+  },
 ]
 
 function ListIcon(props: ComponentProps<"svg">) {
@@ -52,7 +75,8 @@ export function MarketingMobileNav() {
     <div className="flex w-full items-center justify-between py-6 md:hidden">
       <SiteLogo />
       <div className="flex items-center gap-1">
-        <AskLumen />
+        <AccountNavButton compact />
+        <AskPlanar />
         <Drawer swipeDirection="left">
           <DrawerTrigger
             className="inline-flex size-9 items-center justify-center text-muted-foreground outline-none hover:text-foreground focus-visible:text-foreground"
@@ -72,38 +96,46 @@ export function MarketingMobileNav() {
                   <XIcon className="size-4" />
                 </DrawerClose>
               </DrawerHeader>
-              <nav className="flex flex-col gap-1 py-2">
-                {mobileLinks.map((item) =>
-                  item.target === "_blank" ? (
-                    <DrawerClose
-                      key={item.title}
-                      nativeButton={false}
-                      render={
-                        <a
-                          href={item.href}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="py-1 text-lg tracking-tight text-foreground"
-                        />
-                      }
-                    >
-                      {item.title}
-                    </DrawerClose>
-                  ) : (
-                    <DrawerClose
-                      key={item.title}
-                      nativeButton={false}
-                      render={
-                        <Link
-                          href={item.href}
-                          className="py-1 text-lg tracking-tight text-foreground"
-                        />
-                      }
-                    >
-                      {item.title}
-                    </DrawerClose>
-                  ),
-                )}
+              <nav className="flex flex-col gap-5 py-3">
+                {mobileSections.map((section, index) => (
+                  <div key={section.label} className="flex flex-col gap-1.5">
+                    {index > 0 ? <Separator className="mb-3" /> : null}
+                    <p className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
+                      {section.label}
+                    </p>
+                    {section.items.map((item) =>
+                      item.target === "_blank" ? (
+                        <DrawerClose
+                          key={item.title}
+                          nativeButton={false}
+                          render={
+                            <a
+                              href={item.href}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="py-1 text-base tracking-tight text-foreground"
+                            />
+                          }
+                        >
+                          {item.title}
+                        </DrawerClose>
+                      ) : (
+                        <DrawerClose
+                          key={item.title}
+                          nativeButton={false}
+                          render={
+                            <Link
+                              href={item.href}
+                              className="py-1 text-base tracking-tight text-foreground"
+                            />
+                          }
+                        >
+                          {item.title}
+                        </DrawerClose>
+                      )
+                    )}
+                  </div>
+                ))}
               </nav>
               <div className="mt-4">
                 <ThemeToggle />

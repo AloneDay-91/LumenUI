@@ -142,7 +142,7 @@ export default function AiPage() {
           </p>
           <CodeBlock
             language="bash"
-            code={`npx @aloneday/lumenui@latest add chat message prompt-input reasoning tool`}
+            code={`npx @aloneday/planarui@latest add chat message prompt-input reasoning tool`}
           />
         </section>
 
@@ -150,14 +150,14 @@ export default function AiPage() {
           <h2 id="from-ai-elements">From AI Elements</h2>
           <p>
             Coming from shadcn/ui AI Elements or elements.ai-sdk.dev? The names
-            mostly match. Here is where each file lands in Lumen.
+            mostly match. Here is where each file lands in Planar.
           </p>
           <div className="overflow-x-auto">
             <table>
               <thead>
                 <tr>
                   <th>AI Elements</th>
-                  <th>Lumen</th>
+                  <th>Planar</th>
                 </tr>
               </thead>
               <tbody>

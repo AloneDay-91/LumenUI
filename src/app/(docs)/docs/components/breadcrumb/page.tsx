@@ -95,7 +95,7 @@ import {
             <h2 id="link">Linking</h2>
             <p>
               <code>BreadcrumbLink</code> renders an <code>a</code> by default.
-              Pass <code>render</code> to swap in a router link — the Lumen
+              Pass <code>render</code> to swap in a router link — the Planar
               classes merge onto whatever you hand it, the same way{" "}
               <code>TooltipTrigger</code> works.
             </p>

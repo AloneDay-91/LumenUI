@@ -1,4 +1,4 @@
-import { Autocomplete, AutocompleteContent, AutocompleteEmpty, AutocompleteInput, AutocompleteItem, AutocompleteList, Label } from "lumen-ui"
+import { Autocomplete, AutocompleteContent, AutocompleteEmpty, AutocompleteInput, AutocompleteItem, AutocompleteList, Label } from "planar-ui"
 
 const frameworks = ["Next.js", "Astro", "Vite", "Remix", "SvelteKit", "Nuxt"]
 

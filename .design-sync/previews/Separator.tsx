@@ -1,8 +1,8 @@
-import { Separator } from "lumen-ui"
+import { Separator } from "planar-ui"
 
 export const Horizontal = () => (
   <div className="w-56">
-    <p className="text-sm">Lumen UI</p>
+    <p className="text-sm">Planar UI</p>
     <Separator className="my-3" />
     <p className="text-sm text-muted-foreground">Copy-paste</p>
   </div>

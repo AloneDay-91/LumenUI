@@ -15,7 +15,7 @@ const rows = [
     from: "dropdown-menu",
     to: "Menu",
     href: "/docs/components/menu",
-    note: "lumenui add menu copies DropdownMenu.tsx. add dropdown-menu still writes that file.",
+    note: "planarui add menu copies DropdownMenu.tsx. add dropdown-menu still writes that file.",
   },
   {
     from: "sheet",
@@ -70,9 +70,9 @@ export default function FromShadcnPage() {
           <h2 id="same-name">Same name</h2>
           <p>
             When the name matches, the command matches.{" "}
-            <code>lumenui add button</code> is Button,{" "}
-            <code>lumenui add dialog</code> is Dialog, and{" "}
-            <code>lumenui add sidebar</code> is Sidebar.
+            <code>planarui add button</code> is Button,{" "}
+            <code>planarui add dialog</code> is Dialog, and{" "}
+            <code>planarui add sidebar</code> is Sidebar.
           </p>
         </section>
 
@@ -82,7 +82,7 @@ export default function FromShadcnPage() {
             <thead>
               <tr>
                 <th>shadcn/ui</th>
-                <th>Lumen</th>
+                <th>Planar</th>
                 <th>What changed</th>
               </tr>
             </thead>
@@ -106,25 +106,25 @@ export default function FromShadcnPage() {
           <h2 id="side-by-side">In a shadcn project</h2>
           <p>
             Both systems write to <code>components/ui</code>, and{" "}
-            <code>init</code> replaces a <code>globals.css</code> without the Lumen
+            <code>init</code> replaces a <code>globals.css</code> without the Planar
             tokens (the old one is kept as <code>globals.css.bak</code>). To move
             over gradually, run <code>init</code>, then point{" "}
-            <code>lumen.json</code> at its own folder before the first{" "}
+            <code>planar.json</code> at its own folder before the first{" "}
             <code>add</code>. Your shadcn files stay where they are, and you swap
             imports one screen at a time.
           </p>
           <CodeBlock
-            filename="lumen.json"
+            filename="planar.json"
             language="json"
             code={`{
-  "aliases": { "ui": "@/components/lumen", "lib": "@/lib" },
-  "paths": { "ui": "src/components/lumen", "lib": "src/lib" }
+  "aliases": { "ui": "@/components/planar", "lib": "@/lib" },
+  "paths": { "ui": "src/components/planar", "lib": "src/lib" }
 }`}
           />
           <p>
             Both share <code>cn()</code> in <code>lib/utils.ts</code> with the same
             code. The tokens do not: shadcn variables such as{" "}
-            <code>--primary</code> keep their names but take Lumen values, so check
+            <code>--primary</code> keep their names but take Planar values, so check
             your remaining shadcn screens after <code>init</code>.
           </p>
         </section>

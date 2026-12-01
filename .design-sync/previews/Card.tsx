@@ -6,7 +6,7 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "lumen-ui"
+} from "planar-ui"
 
 function ReleaseCard({ variant }: { variant?: "default" | "secondary" }) {
   return (
@@ -16,7 +16,7 @@ function ReleaseCard({ variant }: { variant?: "default" | "secondary" }) {
         <CardDescription>Paper tokens, pill buttons, Base UI for behavior.</CardDescription>
       </CardHeader>
       <CardContent>
-        <p className="text-sm text-muted-foreground">Lumen UI 0.2</p>
+        <p className="text-sm text-muted-foreground">Planar UI 0.2</p>
       </CardContent>
       <CardFooter>
         <Button size="sm" variant={variant === "secondary" ? "outline" : "default"}>

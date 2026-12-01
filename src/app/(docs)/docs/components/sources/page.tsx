@@ -11,7 +11,7 @@ export default function SourcesPage() {
 
 <Sources
   sources={[
-    { href: "https://lumen-ui.dev/docs/components/split-button", title: "Split Button" },
+    { href: "https://planar-ui.dev/docs/components/split-button", title: "Split Button" },
     { href: "https://developer.mozilla.org/…", title: "ARIA: menu role" },
   ]}
 />`}

@@ -29,8 +29,8 @@ jobs:
           node scripts/sync-cli-version.mjs
           cd cli
           version=$(node -p "require('./package.json').version")
-          if npm view "@aloneday/lumenui@${version}" version >/dev/null 2>&1; then
-            echo "@aloneday/lumenui@${version} is already on npm."
+          if npm view "@aloneday/planarui@${version}" version >/dev/null 2>&1; then
+            echo "@aloneday/planarui@${version} is already on npm."
             exit 0
           fi
           npm publish --access public --provenance

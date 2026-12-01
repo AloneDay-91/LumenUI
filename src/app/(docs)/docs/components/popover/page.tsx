@@ -23,7 +23,7 @@ export default function PopoverPage() {
           <PopoverContent>
             <PopoverTitle>Dimensions</PopoverTitle>
             <PopoverDescription>
-              Width, height, and radius from Lumen tokens.
+              Width, height, and radius from Planar tokens.
             </PopoverDescription>
           </PopoverContent>
         </Popover>

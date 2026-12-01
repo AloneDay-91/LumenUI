@@ -220,11 +220,69 @@ const expandedReactComponents: ChangelogLink[] = [
 
 export const changelog: ChangelogRelease[] = [
   {
+    version: "1.5.0",
+    title: "Planar UI, Blocks, Pro & MCP",
+    date: "2026-12-01",
+    summary:
+      "LumenUI becomes Planar UI. Includes full Vue 3 component parity, the new /blocks catalog with free MIT and Pro sections, Better Auth + Polar.sh billing, remote MCP server, legal & analytics compliance, and a free-only dev mode toggle.",
+    highlights: [
+      {
+        icon: "sparkles",
+        title: "Planar UI Rebrand",
+        description:
+          "New identity, logo kit, PWA icons, planar.css tokens, and @aloneday/planarui CLI.",
+      },
+      {
+        icon: "layers",
+        title: "Blocks Catalog & Full Vue Parity",
+        description:
+          "Production-ready /blocks catalog with live previews and the remaining Vue 3 component ports.",
+      },
+      {
+        icon: "shield",
+        title: "Auth, Pro Billing & Remote MCP",
+        description:
+          "Better Auth (GitHub + Magic Link), Polar.sh subscriptions, /api/mcp server, and NEXT_PUBLIC_DEV_MODE free-only mode.",
+      },
+    ],
+    items: [
+      {
+        kind: "changed",
+        text: "Rebranded LumenUI to Planar UI across the documentation, logo kit, PWA manifest, showcase assets, and @aloneday/planarui CLI.",
+      },
+      {
+        kind: "added",
+        text: "Ported the remaining components to Vue 3 for full React and Vue component parity.",
+        href: "/docs/vue",
+      },
+      {
+        kind: "added",
+        text: "Added the /blocks catalog featuring free MIT blocks (Feature Bento, KPI Overview) and Pro sections (Pricing Section, Billing & Usage, Team Access List) with live previews and CLI installation.",
+        href: "/blocks",
+        new: true,
+      },
+      {
+        kind: "added",
+        text: "Added Better Auth (GitHub OAuth and Magic Link emails via Resend/SMTP), Polar.sh billing, /pricing, /account dashboard, and React Email transactional templates.",
+      },
+      {
+        kind: "added",
+        text: "Added the remote MCP server (/api/mcp) and /docs/mcp guide for AI coding assistants.",
+        href: "/docs/mcp",
+        new: true,
+      },
+      {
+        kind: "added",
+        text: "Added /legal, /terms, and /privacy pages, cookie consent banner, cookieless Umami analytics, and NEXT_PUBLIC_DEV_MODE to run in free-only mode (hiding login, pricing, and Pro blocks).",
+      },
+    ],
+  },
+  {
     version: "1.4.2",
     title: "23 Extended components & Attachment v2",
     date: "2026-11-28",
     summary:
-      "Twenty-three new extended React components, a Primitives/Extended docs sidebar, a redesigned Attachment component with variants and preview dialog, a LumenUI-built Customize workspace, and an upgraded beat-locked showcase film.",
+      "Twenty-three new extended React components, a Primitives/Extended docs sidebar, a redesigned Attachment component with variants and preview dialog, a PlanarUI-built Customize workspace, and an upgraded beat-locked showcase film.",
     highlights: [
       {
         icon: "sparkles",
@@ -262,12 +320,12 @@ export const changelog: ChangelogRelease[] = [
       },
       {
         kind: "changed",
-        text: "Rebuilt the /customize workspace exclusively with LumenUI components and redesigned What's New as a floating release card using the Dreamy Fabrica WebGL shader.",
+        text: "Rebuilt the /customize workspace exclusively with PlanarUI components and redesigned What's New as a floating release card using the Dreamy Fabrica WebGL shader.",
         href: "/customize",
       },
       {
         kind: "changed",
-        text: "Upgraded the Lumen showcase video with Extended, Forms & SaaS, WebGL Shaders, and React & Vue 3 CLI scenes, optical blur transitions, and a beat-locked 171.43 BPM Liquid DnB soundtrack.",
+        text: "Upgraded the Planar showcase video with Extended, Forms & SaaS, WebGL Shaders, and React & Vue 3 CLI scenes, optical blur transitions, and a beat-locked 171.43 BPM Liquid DnB soundtrack.",
         href: "/video",
       },
       {
@@ -322,17 +380,17 @@ export const changelog: ChangelogRelease[] = [
     title: "Media, boards, shaders, smarter fields",
     date: "2026-11-24",
     summary:
-      "Nineteen components for media, writing, planning, dashboards, and forms, a real-time WebGL Shaders gallery and studio, a Project board block, a fuller Color Picker, and the Lumen theme as the installed default.",
+      "Nineteen components for media, writing, planning, dashboards, and forms, a real-time WebGL Shaders gallery and studio, a Project board block, a fuller Color Picker, and the Planar theme as the installed default.",
     items: [
       {
         kind: "added",
-        text: "Shaders: a real-time WebGL shader gallery and studio built with Lumen components, shipping 53 presets across 25 procedural GLSL engines (fluted and cubic glass, halftone print, ASCII matrix, dither, prism godrays, holographic sheen, hero domes, cloudscapes, and custom GLSL), live Blur and Chromatic Aberration controls, a 4-variation image generator, 1080p/4K PNG and React/GLSL export, and local saved shaders.",
+        text: "Shaders: a real-time WebGL shader gallery and studio built with Planar components, shipping 53 presets across 25 procedural GLSL engines (fluted and cubic glass, halftone print, ASCII matrix, dither, prism godrays, holographic sheen, hero domes, cloudscapes, and custom GLSL), live Blur and Chromatic Aberration controls, a 4-variation image generator, 1080p/4K PNG and React/GLSL export, and local saved shaders.",
         href: "/shaders",
         new: true,
       },
       {
         kind: "added",
-        text: "Media with Lumen controls: Video with a buffered scrubber, speed, captions, and fullscreen; Audio Player with an optional waveform; Comparison Slider to wipe between two images.",
+        text: "Media with Planar controls: Video with a buffered scrubber, speed, captions, and fullscreen; Audio Player with an optional waveform; Comparison Slider to wipe between two images.",
         links: mediaComponents,
       },
       {
@@ -347,7 +405,7 @@ export const changelog: ChangelogRelease[] = [
       },
       {
         kind: "added",
-        text: "Writing: Markdown renders replies and docs with Lumen typography, safely and while they stream; Mention Input opens people on @ and commands on /; Emoji Picker searches emoji by name with skin tones.",
+        text: "Writing: Markdown renders replies and docs with Planar typography, safely and while they stream; Mention Input opens people on @ and commands on /; Emoji Picker searches emoji by name with skin tones.",
         links: contentComponents,
       },
       {
@@ -383,7 +441,7 @@ export const changelog: ChangelogRelease[] = [
       },
       {
         kind: "changed",
-        text: "The Lumen theme is the default: init installs it and Customize opens on it. The warm, black theme stays as the Paper preset.",
+        text: "The Planar theme is the default: init installs it and Customize opens on it. The warm, black theme stays as the Paper preset.",
         href: "/customize",
       },
       {
@@ -405,7 +463,7 @@ export const changelog: ChangelogRelease[] = [
       },
       {
         kind: "changed",
-        text: "Chart series step down from the primary instead of the foreground, so charts take the theme hue: blue on Lumen, grey on Paper.",
+        text: "Chart series step down from the primary instead of the foreground, so charts take the theme hue: blue on Planar, grey on Paper.",
         href: "/docs/components/chart",
       },
       {
@@ -438,11 +496,11 @@ export const changelog: ChangelogRelease[] = [
     title: "Blocks, versions, sharper defaults",
     date: "2026-11-17",
     summary:
-      "The Lumen kit as standalone blocks, versioned docs, a new theme, and components that follow the radius token.",
+      "The Planar kit as standalone blocks, versioned docs, a new theme, and components that follow the radius token.",
     items: [
       {
         kind: "added",
-        text: "The Lumen kit is rebuilt as frozen, standalone blocks: the current landing, the earlier ones, and the site chrome. Blocks sit on the docs layout.",
+        text: "The Planar kit is rebuilt as frozen, standalone blocks: the current landing, the earlier ones, and the site chrome. Blocks sit on the docs layout.",
       },
       {
         kind: "added",
@@ -544,7 +602,7 @@ export const changelog: ChangelogRelease[] = [
     items: [
       {
         kind: "changed",
-        text: "Installation is five steps from a React app to a rendered Button, then a CLI reference, lumen.json, theming, manual installation, and troubleshooting.",
+        text: "Installation is five steps from a React app to a rendered Button, then a CLI reference, planar.json, theming, manual installation, and troubleshooting.",
         href: "/docs/installation",
         new: true,
       },
@@ -562,7 +620,7 @@ export const changelog: ChangelogRelease[] = [
       },
       {
         kind: "changed",
-        text: "The CLI name for the dropdown is menu. lumenui list hides dropdown-menu. add menu still copies DropdownMenu.tsx, and add dropdown-menu still writes that file.",
+        text: "The CLI name for the dropdown is menu. planarui list hides dropdown-menu. add menu still copies DropdownMenu.tsx, and add dropdown-menu still writes that file.",
         href: "/docs/components/menu",
         new: true,
       },
@@ -620,7 +678,7 @@ export const changelog: ChangelogRelease[] = [
       },
       {
         kind: "added",
-        text: "lumenui add skips a file you edited and says so. --overwrite replaces it.",
+        text: "planarui add skips a file you edited and says so. --overwrite replaces it.",
         href: "/docs/installation#update",
       },
       {
@@ -724,7 +782,7 @@ export const changelog: ChangelogRelease[] = [
       },
       {
         kind: "changed",
-        text: "init and add write globals.css, install Tailwind, and add the PostCSS config. An existing sheet without the Lumen tokens is replaced, and the previous file is kept as globals.css.bak.",
+        text: "init and add write globals.css, install Tailwind, and add the PostCSS config. An existing sheet without the Planar tokens is replaced, and the previous file is kept as globals.css.bak.",
         href: "/docs/installation",
       },
       {
@@ -751,7 +809,7 @@ export const changelog: ChangelogRelease[] = [
       },
       {
         kind: "fixed",
-        text: "CLI rejects path traversal in lumen.json and only installs packages declared in the registry, with --ignore-scripts.",
+        text: "CLI rejects path traversal in planar.json and only installs packages declared in the registry, with --ignore-scripts.",
       },
       {
         kind: "fixed",
@@ -821,7 +879,7 @@ export const changelog: ChangelogRelease[] = [
       },
       {
         kind: "added",
-        text: "Header search opens a Command palette. Ask Lumen sits next to it.",
+        text: "Header search opens a Command palette. Ask Planar sits next to it.",
       },
       {
         kind: "changed",
@@ -847,7 +905,7 @@ export const changelog: ChangelogRelease[] = [
     items: [
       {
         kind: "changed",
-        text: "New logo: the Lumen UI symbol and wordmark from the logo kit. The favicon, the app icon and the share image follow.",
+        text: "New logo: the Planar UI symbol and wordmark from the logo kit. The favicon, the app icon and the share image follow.",
       },
       {
         kind: "changed",
@@ -915,7 +973,7 @@ export const changelog: ChangelogRelease[] = [
     items: [
       {
         kind: "added",
-        text: "The home page copies npx @aloneday/lumenui@latest init.",
+        text: "The home page copies npx @aloneday/planarui@latest init.",
       },
     ],
   },
@@ -940,7 +998,7 @@ export const changelog: ChangelogRelease[] = [
     items: [
       {
         kind: "added",
-        text: "npx @aloneday/lumenui@latest installs the CLI. A GitHub release publishes that same version.",
+        text: "npx @aloneday/planarui@latest installs the CLI. A GitHub release publishes that same version.",
         href: "/docs/installation",
         new: true,
       },
@@ -960,7 +1018,7 @@ export const changelog: ChangelogRelease[] = [
       },
       {
         kind: "added",
-        text: "lumenui add, rm, and add all copy a component and install its npm dependencies.",
+        text: "planarui add, rm, and add all copy a component and install its npm dependencies.",
         href: "/docs/installation",
       },
       {
@@ -1019,7 +1077,7 @@ export const changelog: ChangelogRelease[] = [
       },
       {
         kind: "added",
-        text: "Favicon and Apple touch icon from the Lumen mark.",
+        text: "Favicon and Apple touch icon from the Planar mark.",
       },
       {
         kind: "changed",

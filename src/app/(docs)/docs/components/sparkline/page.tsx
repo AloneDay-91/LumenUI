@@ -25,7 +25,7 @@ export default function SparklinePage() {
           <section className="space-y-4">
             <h2 id="variants">Variants and hues</h2>
             <p>
-              Choose between <code>line</code>, <code>area</code>, and <code>bar</code> via <code>variant</code>. Pass <code>color</code> to pick any semantic LumenUI hue (<code>primary</code>, <code>jade</code>, <code>orange</code>, <code>crimson</code>, <code>indigo</code>, or <code>cyan</code>), and set <code>smooth</code> for curved segments.
+              Choose between <code>line</code>, <code>area</code>, and <code>bar</code> via <code>variant</code>. Pass <code>color</code> to pick any semantic PlanarUI hue (<code>primary</code>, <code>jade</code>, <code>orange</code>, <code>crimson</code>, <code>indigo</code>, or <code>cyan</code>), and set <code>smooth</code> for curved segments.
             </p>
           </section>
           <section className="space-y-4">

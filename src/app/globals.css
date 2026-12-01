@@ -11,6 +11,7 @@
   --font-heading: var(--font-sans);
   --font-serif: var(--font-fraunces, Fraunces), ui-serif, Georgia, serif;
   --font-mono: var(--font-jetbrains, "JetBrains Mono"), ui-monospace, monospace;
+  --font-logo: var(--font-inter-tight, "Inter Tight"), var(--font-sans);
   --shadow-sm: 0 1px 4px rgb(0 0 0 / 0.05);
   --shadow-md: 0 2px 8px rgb(0 0 0 / 0.06);
   --shadow-lg: 0 3px 12px rgb(0 0 0 / 0.07);
@@ -107,8 +108,8 @@
   --card-foreground: #1c1c1c;
   --popover: #ffffff;
   --popover-foreground: #1c1c1c;
-  --primary: #5877f7;
-  --primary-foreground: #fafafa;
+  --primary: #111111;
+  --primary-foreground: #ffffff;
   --secondary: #f5f5f5;
   --secondary-foreground: #262626;
   --muted: #f5f5f5;
@@ -196,8 +197,8 @@
   --card-foreground: #fafafa;
   --popover: oklch(0.205 0 0);
   --popover-foreground: oklch(0.985 0 0);
-  --primary: #8aacfc;
-  --primary-foreground: #262626;
+  --primary: #ffffff;
+  --primary-foreground: #111111;
   --secondary: #333333;
   --secondary-foreground: #fafafa;
   --muted: #333333;
@@ -681,7 +682,7 @@
   transform: translateX(var(--drawer-swipe-movement-x));
 }
 
-/* Flush to the edge — no swipe bleed padding (e.g. Ask Lumen). */
+/* Flush to the edge — no swipe bleed padding (e.g. Ask Planar). */
 [data-slot="drawer-popup"][data-swipe-direction="right"][data-drawer-flush] {
   --bleed: 0px;
   width: var(--drawer-width);
@@ -748,13 +749,13 @@
   margin: 1rem auto 0.25rem;
 }
 
-@keyframes lumen-blink {
+@keyframes planar-blink {
   50% {
     opacity: 0;
   }
 }
 
-@keyframes lumen-reveal {
+@keyframes planar-reveal {
   from {
     opacity: 0;
     transform: translateY(24px);
@@ -768,14 +769,14 @@
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .reveal {
-      animation: lumen-reveal linear both;
+      animation: planar-reveal linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 30%;
     }
   }
 }
 
-@keyframes lumen-paint {
+@keyframes planar-paint {
   from {
     opacity: 0;
   }
@@ -829,452 +830,452 @@
 /* scroll-fade: a mask that dissolves the content at the edges of a scroller.
    Each edge fades in as you scroll away from it, so the first edge is crisp at
    rest and the last one sharpens at the end. No overflow, no fade. */
-@property --lumen-fade-start {
+@property --planar-fade-start {
   syntax: "<number>";
   inherits: false;
   initial-value: 0;
 }
 
-@property --lumen-fade-end {
+@property --planar-fade-end {
   syntax: "<number>";
   inherits: false;
   initial-value: 0;
 }
 
-@keyframes lumen-fade-start {
+@keyframes planar-fade-start {
   from {
-    --lumen-fade-start: 0;
+    --planar-fade-start: 0;
   }
   to {
-    --lumen-fade-start: 1;
+    --planar-fade-start: 1;
   }
 }
 
-@keyframes lumen-fade-end {
+@keyframes planar-fade-end {
   from {
-    --lumen-fade-end: 1;
+    --planar-fade-end: 1;
   }
   to {
-    --lumen-fade-end: 0;
+    --planar-fade-end: 0;
   }
 }
 
 /* Both edges, vertical. */
 @utility scroll-fade {
-  --lumen-fade-dir: to bottom;
-  --lumen-fade-timeline: scroll(self block);
-  --lumen-fade-start-size: var(--scroll-fade-t-size, var(--lumen-fade-size));
-  --lumen-fade-end-size: var(--scroll-fade-b-size, var(--lumen-fade-size));
-  --lumen-fade-start-name: lumen-fade-start;
-  --lumen-fade-end-name: lumen-fade-end;
-  --lumen-fade-use-start: 1;
-  --lumen-fade-use-end: 1;
-  --lumen-fade-size: var(--scroll-fade-size, min(12%, 40px));
-  --lumen-fade-reveal: var(--scroll-fade-reveal, 96px);
+  --planar-fade-dir: to bottom;
+  --planar-fade-timeline: scroll(self block);
+  --planar-fade-start-size: var(--scroll-fade-t-size, var(--planar-fade-size));
+  --planar-fade-end-size: var(--scroll-fade-b-size, var(--planar-fade-size));
+  --planar-fade-start-name: planar-fade-start;
+  --planar-fade-end-name: planar-fade-end;
+  --planar-fade-use-start: 1;
+  --planar-fade-use-end: 1;
+  --planar-fade-size: var(--scroll-fade-size, min(12%, 40px));
+  --planar-fade-reveal: var(--scroll-fade-reveal, 96px);
   -webkit-mask-image: var(--scroll-fade-mask, linear-gradient(
-      var(--lumen-fade-dir),
+      var(--planar-fade-dir),
       transparent 0,
-      #000 calc(var(--lumen-fade-start-size) * var(--lumen-fade-start)),
-      #000 calc(100% - var(--lumen-fade-end-size) * var(--lumen-fade-end)),
+      #000 calc(var(--planar-fade-start-size) * var(--planar-fade-start)),
+      #000 calc(100% - var(--planar-fade-end-size) * var(--planar-fade-end)),
       transparent 100%
     ));
   mask-image: var(--scroll-fade-mask, linear-gradient(
-      var(--lumen-fade-dir),
+      var(--planar-fade-dir),
       transparent 0,
-      #000 calc(var(--lumen-fade-start-size) * var(--lumen-fade-start)),
-      #000 calc(100% - var(--lumen-fade-end-size) * var(--lumen-fade-end)),
+      #000 calc(var(--planar-fade-start-size) * var(--planar-fade-start)),
+      #000 calc(100% - var(--planar-fade-end-size) * var(--planar-fade-end)),
       transparent 100%
     ));
   /* Without scroll-driven animations: a static fade on the chosen edges. */
-  --lumen-fade-start: var(--lumen-fade-use-start);
-  --lumen-fade-end: var(--lumen-fade-use-end);
+  --planar-fade-start: var(--planar-fade-use-start);
+  --planar-fade-end: var(--planar-fade-use-end);
 
   @supports (animation-timeline: scroll()) {
-    --lumen-fade-start: 0;
-    --lumen-fade-end: 0;
-    animation-name: var(--lumen-fade-start-name), var(--lumen-fade-end-name);
+    --planar-fade-start: 0;
+    --planar-fade-end: 0;
+    animation-name: var(--planar-fade-start-name), var(--planar-fade-end-name);
     animation-timing-function: linear;
     animation-fill-mode: both;
     animation-duration: auto;
-    animation-timeline: var(--lumen-fade-timeline), var(--lumen-fade-timeline);
+    animation-timeline: var(--planar-fade-timeline), var(--planar-fade-timeline);
     animation-range:
-      0 var(--lumen-fade-reveal),
-      calc(100% - var(--lumen-fade-reveal)) 100%;
+      0 var(--planar-fade-reveal),
+      calc(100% - var(--planar-fade-reveal)) 100%;
   }
 }
 
 @utility scroll-fade-y {
-  --lumen-fade-dir: to bottom;
-  --lumen-fade-timeline: scroll(self block);
-  --lumen-fade-start-size: var(--scroll-fade-t-size, var(--lumen-fade-size));
-  --lumen-fade-end-size: var(--scroll-fade-b-size, var(--lumen-fade-size));
-  --lumen-fade-start-name: lumen-fade-start;
-  --lumen-fade-end-name: lumen-fade-end;
-  --lumen-fade-use-start: 1;
-  --lumen-fade-use-end: 1;
-  --lumen-fade-size: var(--scroll-fade-size, min(12%, 40px));
-  --lumen-fade-reveal: var(--scroll-fade-reveal, 96px);
+  --planar-fade-dir: to bottom;
+  --planar-fade-timeline: scroll(self block);
+  --planar-fade-start-size: var(--scroll-fade-t-size, var(--planar-fade-size));
+  --planar-fade-end-size: var(--scroll-fade-b-size, var(--planar-fade-size));
+  --planar-fade-start-name: planar-fade-start;
+  --planar-fade-end-name: planar-fade-end;
+  --planar-fade-use-start: 1;
+  --planar-fade-use-end: 1;
+  --planar-fade-size: var(--scroll-fade-size, min(12%, 40px));
+  --planar-fade-reveal: var(--scroll-fade-reveal, 96px);
   -webkit-mask-image: var(--scroll-fade-mask, linear-gradient(
-      var(--lumen-fade-dir),
+      var(--planar-fade-dir),
       transparent 0,
-      #000 calc(var(--lumen-fade-start-size) * var(--lumen-fade-start)),
-      #000 calc(100% - var(--lumen-fade-end-size) * var(--lumen-fade-end)),
+      #000 calc(var(--planar-fade-start-size) * var(--planar-fade-start)),
+      #000 calc(100% - var(--planar-fade-end-size) * var(--planar-fade-end)),
       transparent 100%
     ));
   mask-image: var(--scroll-fade-mask, linear-gradient(
-      var(--lumen-fade-dir),
+      var(--planar-fade-dir),
       transparent 0,
-      #000 calc(var(--lumen-fade-start-size) * var(--lumen-fade-start)),
-      #000 calc(100% - var(--lumen-fade-end-size) * var(--lumen-fade-end)),
+      #000 calc(var(--planar-fade-start-size) * var(--planar-fade-start)),
+      #000 calc(100% - var(--planar-fade-end-size) * var(--planar-fade-end)),
       transparent 100%
     ));
   /* Without scroll-driven animations: a static fade on the chosen edges. */
-  --lumen-fade-start: var(--lumen-fade-use-start);
-  --lumen-fade-end: var(--lumen-fade-use-end);
+  --planar-fade-start: var(--planar-fade-use-start);
+  --planar-fade-end: var(--planar-fade-use-end);
 
   @supports (animation-timeline: scroll()) {
-    --lumen-fade-start: 0;
-    --lumen-fade-end: 0;
-    animation-name: var(--lumen-fade-start-name), var(--lumen-fade-end-name);
+    --planar-fade-start: 0;
+    --planar-fade-end: 0;
+    animation-name: var(--planar-fade-start-name), var(--planar-fade-end-name);
     animation-timing-function: linear;
     animation-fill-mode: both;
     animation-duration: auto;
-    animation-timeline: var(--lumen-fade-timeline), var(--lumen-fade-timeline);
+    animation-timeline: var(--planar-fade-timeline), var(--planar-fade-timeline);
     animation-range:
-      0 var(--lumen-fade-reveal),
-      calc(100% - var(--lumen-fade-reveal)) 100%;
+      0 var(--planar-fade-reveal),
+      calc(100% - var(--planar-fade-reveal)) 100%;
   }
 }
 
 /* Both edges, horizontal. Follows the reading direction. */
 @utility scroll-fade-x {
-  --lumen-fade-dir: to right;
-  --lumen-fade-timeline: scroll(self inline);
-  --lumen-fade-start-size: var(--scroll-fade-s-size, var(--lumen-fade-size));
-  --lumen-fade-end-size: var(--scroll-fade-e-size, var(--lumen-fade-size));
-  --lumen-fade-start-name: lumen-fade-start;
-  --lumen-fade-end-name: lumen-fade-end;
-  --lumen-fade-use-start: 1;
-  --lumen-fade-use-end: 1;
-  --lumen-fade-size: var(--scroll-fade-size, min(12%, 40px));
-  --lumen-fade-reveal: var(--scroll-fade-reveal, 96px);
+  --planar-fade-dir: to right;
+  --planar-fade-timeline: scroll(self inline);
+  --planar-fade-start-size: var(--scroll-fade-s-size, var(--planar-fade-size));
+  --planar-fade-end-size: var(--scroll-fade-e-size, var(--planar-fade-size));
+  --planar-fade-start-name: planar-fade-start;
+  --planar-fade-end-name: planar-fade-end;
+  --planar-fade-use-start: 1;
+  --planar-fade-use-end: 1;
+  --planar-fade-size: var(--scroll-fade-size, min(12%, 40px));
+  --planar-fade-reveal: var(--scroll-fade-reveal, 96px);
   -webkit-mask-image: var(--scroll-fade-mask, linear-gradient(
-      var(--lumen-fade-dir),
+      var(--planar-fade-dir),
       transparent 0,
-      #000 calc(var(--lumen-fade-start-size) * var(--lumen-fade-start)),
-      #000 calc(100% - var(--lumen-fade-end-size) * var(--lumen-fade-end)),
+      #000 calc(var(--planar-fade-start-size) * var(--planar-fade-start)),
+      #000 calc(100% - var(--planar-fade-end-size) * var(--planar-fade-end)),
       transparent 100%
     ));
   mask-image: var(--scroll-fade-mask, linear-gradient(
-      var(--lumen-fade-dir),
+      var(--planar-fade-dir),
       transparent 0,
-      #000 calc(var(--lumen-fade-start-size) * var(--lumen-fade-start)),
-      #000 calc(100% - var(--lumen-fade-end-size) * var(--lumen-fade-end)),
+      #000 calc(var(--planar-fade-start-size) * var(--planar-fade-start)),
+      #000 calc(100% - var(--planar-fade-end-size) * var(--planar-fade-end)),
       transparent 100%
     ));
   /* Without scroll-driven animations: a static fade on the chosen edges. */
-  --lumen-fade-start: var(--lumen-fade-use-start);
-  --lumen-fade-end: var(--lumen-fade-use-end);
+  --planar-fade-start: var(--planar-fade-use-start);
+  --planar-fade-end: var(--planar-fade-use-end);
 
   @supports (animation-timeline: scroll()) {
-    --lumen-fade-start: 0;
-    --lumen-fade-end: 0;
-    animation-name: var(--lumen-fade-start-name), var(--lumen-fade-end-name);
+    --planar-fade-start: 0;
+    --planar-fade-end: 0;
+    animation-name: var(--planar-fade-start-name), var(--planar-fade-end-name);
     animation-timing-function: linear;
     animation-fill-mode: both;
     animation-duration: auto;
-    animation-timeline: var(--lumen-fade-timeline), var(--lumen-fade-timeline);
+    animation-timeline: var(--planar-fade-timeline), var(--planar-fade-timeline);
     animation-range:
-      0 var(--lumen-fade-reveal),
-      calc(100% - var(--lumen-fade-reveal)) 100%;
+      0 var(--planar-fade-reveal),
+      calc(100% - var(--planar-fade-reveal)) 100%;
   }
 
   &:dir(rtl) {
-    --lumen-fade-dir: to left;
+    --planar-fade-dir: to left;
   }
 }
 
 /* One edge only. t / b are block edges; s / e are inline edges that mirror in
    RTL; l / r are the physical left and right of a horizontal scroller. */
 @utility scroll-fade-t {
-  --lumen-fade-dir: to bottom;
-  --lumen-fade-timeline: scroll(self block);
-  --lumen-fade-start-size: var(--scroll-fade-t-size, var(--lumen-fade-size));
-  --lumen-fade-end-size: var(--scroll-fade-b-size, var(--lumen-fade-size));
-  --lumen-fade-start-name: lumen-fade-start;
-  --lumen-fade-end-name: none;
-  --lumen-fade-use-start: 1;
-  --lumen-fade-use-end: 0;
-  --lumen-fade-size: var(--scroll-fade-size, min(12%, 40px));
-  --lumen-fade-reveal: var(--scroll-fade-reveal, 96px);
+  --planar-fade-dir: to bottom;
+  --planar-fade-timeline: scroll(self block);
+  --planar-fade-start-size: var(--scroll-fade-t-size, var(--planar-fade-size));
+  --planar-fade-end-size: var(--scroll-fade-b-size, var(--planar-fade-size));
+  --planar-fade-start-name: planar-fade-start;
+  --planar-fade-end-name: none;
+  --planar-fade-use-start: 1;
+  --planar-fade-use-end: 0;
+  --planar-fade-size: var(--scroll-fade-size, min(12%, 40px));
+  --planar-fade-reveal: var(--scroll-fade-reveal, 96px);
   -webkit-mask-image: var(--scroll-fade-mask, linear-gradient(
-      var(--lumen-fade-dir),
+      var(--planar-fade-dir),
       transparent 0,
-      #000 calc(var(--lumen-fade-start-size) * var(--lumen-fade-start)),
-      #000 calc(100% - var(--lumen-fade-end-size) * var(--lumen-fade-end)),
+      #000 calc(var(--planar-fade-start-size) * var(--planar-fade-start)),
+      #000 calc(100% - var(--planar-fade-end-size) * var(--planar-fade-end)),
       transparent 100%
     ));
   mask-image: var(--scroll-fade-mask, linear-gradient(
-      var(--lumen-fade-dir),
+      var(--planar-fade-dir),
       transparent 0,
-      #000 calc(var(--lumen-fade-start-size) * var(--lumen-fade-start)),
-      #000 calc(100% - var(--lumen-fade-end-size) * var(--lumen-fade-end)),
+      #000 calc(var(--planar-fade-start-size) * var(--planar-fade-start)),
+      #000 calc(100% - var(--planar-fade-end-size) * var(--planar-fade-end)),
       transparent 100%
     ));
   /* Without scroll-driven animations: a static fade on the chosen edges. */
-  --lumen-fade-start: var(--lumen-fade-use-start);
-  --lumen-fade-end: var(--lumen-fade-use-end);
+  --planar-fade-start: var(--planar-fade-use-start);
+  --planar-fade-end: var(--planar-fade-use-end);
 
   @supports (animation-timeline: scroll()) {
-    --lumen-fade-start: 0;
-    --lumen-fade-end: 0;
-    animation-name: var(--lumen-fade-start-name), var(--lumen-fade-end-name);
+    --planar-fade-start: 0;
+    --planar-fade-end: 0;
+    animation-name: var(--planar-fade-start-name), var(--planar-fade-end-name);
     animation-timing-function: linear;
     animation-fill-mode: both;
     animation-duration: auto;
-    animation-timeline: var(--lumen-fade-timeline), var(--lumen-fade-timeline);
+    animation-timeline: var(--planar-fade-timeline), var(--planar-fade-timeline);
     animation-range:
-      0 var(--lumen-fade-reveal),
-      calc(100% - var(--lumen-fade-reveal)) 100%;
+      0 var(--planar-fade-reveal),
+      calc(100% - var(--planar-fade-reveal)) 100%;
   }
 }
 
 @utility scroll-fade-b {
-  --lumen-fade-dir: to bottom;
-  --lumen-fade-timeline: scroll(self block);
-  --lumen-fade-start-size: var(--scroll-fade-t-size, var(--lumen-fade-size));
-  --lumen-fade-end-size: var(--scroll-fade-b-size, var(--lumen-fade-size));
-  --lumen-fade-start-name: none;
-  --lumen-fade-end-name: lumen-fade-end;
-  --lumen-fade-use-start: 0;
-  --lumen-fade-use-end: 1;
-  --lumen-fade-size: var(--scroll-fade-size, min(12%, 40px));
-  --lumen-fade-reveal: var(--scroll-fade-reveal, 96px);
+  --planar-fade-dir: to bottom;
+  --planar-fade-timeline: scroll(self block);
+  --planar-fade-start-size: var(--scroll-fade-t-size, var(--planar-fade-size));
+  --planar-fade-end-size: var(--scroll-fade-b-size, var(--planar-fade-size));
+  --planar-fade-start-name: none;
+  --planar-fade-end-name: planar-fade-end;
+  --planar-fade-use-start: 0;
+  --planar-fade-use-end: 1;
+  --planar-fade-size: var(--scroll-fade-size, min(12%, 40px));
+  --planar-fade-reveal: var(--scroll-fade-reveal, 96px);
   -webkit-mask-image: var(--scroll-fade-mask, linear-gradient(
-      var(--lumen-fade-dir),
+      var(--planar-fade-dir),
       transparent 0,
-      #000 calc(var(--lumen-fade-start-size) * var(--lumen-fade-start)),
-      #000 calc(100% - var(--lumen-fade-end-size) * var(--lumen-fade-end)),
+      #000 calc(var(--planar-fade-start-size) * var(--planar-fade-start)),
+      #000 calc(100% - var(--planar-fade-end-size) * var(--planar-fade-end)),
       transparent 100%
     ));
   mask-image: var(--scroll-fade-mask, linear-gradient(
-      var(--lumen-fade-dir),
+      var(--planar-fade-dir),
       transparent 0,
-      #000 calc(var(--lumen-fade-start-size) * var(--lumen-fade-start)),
-      #000 calc(100% - var(--lumen-fade-end-size) * var(--lumen-fade-end)),
+      #000 calc(var(--planar-fade-start-size) * var(--planar-fade-start)),
+      #000 calc(100% - var(--planar-fade-end-size) * var(--planar-fade-end)),
       transparent 100%
     ));
   /* Without scroll-driven animations: a static fade on the chosen edges. */
-  --lumen-fade-start: var(--lumen-fade-use-start);
-  --lumen-fade-end: var(--lumen-fade-use-end);
+  --planar-fade-start: var(--planar-fade-use-start);
+  --planar-fade-end: var(--planar-fade-use-end);
 
   @supports (animation-timeline: scroll()) {
-    --lumen-fade-start: 0;
-    --lumen-fade-end: 0;
-    animation-name: var(--lumen-fade-start-name), var(--lumen-fade-end-name);
+    --planar-fade-start: 0;
+    --planar-fade-end: 0;
+    animation-name: var(--planar-fade-start-name), var(--planar-fade-end-name);
     animation-timing-function: linear;
     animation-fill-mode: both;
     animation-duration: auto;
-    animation-timeline: var(--lumen-fade-timeline), var(--lumen-fade-timeline);
+    animation-timeline: var(--planar-fade-timeline), var(--planar-fade-timeline);
     animation-range:
-      0 var(--lumen-fade-reveal),
-      calc(100% - var(--lumen-fade-reveal)) 100%;
+      0 var(--planar-fade-reveal),
+      calc(100% - var(--planar-fade-reveal)) 100%;
   }
 }
 
 @utility scroll-fade-s {
-  --lumen-fade-dir: to right;
-  --lumen-fade-timeline: scroll(self inline);
-  --lumen-fade-start-size: var(--scroll-fade-s-size, var(--lumen-fade-size));
-  --lumen-fade-end-size: var(--scroll-fade-e-size, var(--lumen-fade-size));
-  --lumen-fade-start-name: lumen-fade-start;
-  --lumen-fade-end-name: none;
-  --lumen-fade-use-start: 1;
-  --lumen-fade-use-end: 0;
-  --lumen-fade-size: var(--scroll-fade-size, min(12%, 40px));
-  --lumen-fade-reveal: var(--scroll-fade-reveal, 96px);
+  --planar-fade-dir: to right;
+  --planar-fade-timeline: scroll(self inline);
+  --planar-fade-start-size: var(--scroll-fade-s-size, var(--planar-fade-size));
+  --planar-fade-end-size: var(--scroll-fade-e-size, var(--planar-fade-size));
+  --planar-fade-start-name: planar-fade-start;
+  --planar-fade-end-name: none;
+  --planar-fade-use-start: 1;
+  --planar-fade-use-end: 0;
+  --planar-fade-size: var(--scroll-fade-size, min(12%, 40px));
+  --planar-fade-reveal: var(--scroll-fade-reveal, 96px);
   -webkit-mask-image: var(--scroll-fade-mask, linear-gradient(
-      var(--lumen-fade-dir),
+      var(--planar-fade-dir),
       transparent 0,
-      #000 calc(var(--lumen-fade-start-size) * var(--lumen-fade-start)),
-      #000 calc(100% - var(--lumen-fade-end-size) * var(--lumen-fade-end)),
+      #000 calc(var(--planar-fade-start-size) * var(--planar-fade-start)),
+      #000 calc(100% - var(--planar-fade-end-size) * var(--planar-fade-end)),
       transparent 100%
     ));
   mask-image: var(--scroll-fade-mask, linear-gradient(
-      var(--lumen-fade-dir),
+      var(--planar-fade-dir),
       transparent 0,
-      #000 calc(var(--lumen-fade-start-size) * var(--lumen-fade-start)),
-      #000 calc(100% - var(--lumen-fade-end-size) * var(--lumen-fade-end)),
+      #000 calc(var(--planar-fade-start-size) * var(--planar-fade-start)),
+      #000 calc(100% - var(--planar-fade-end-size) * var(--planar-fade-end)),
       transparent 100%
     ));
   /* Without scroll-driven animations: a static fade on the chosen edges. */
-  --lumen-fade-start: var(--lumen-fade-use-start);
-  --lumen-fade-end: var(--lumen-fade-use-end);
+  --planar-fade-start: var(--planar-fade-use-start);
+  --planar-fade-end: var(--planar-fade-use-end);
 
   @supports (animation-timeline: scroll()) {
-    --lumen-fade-start: 0;
-    --lumen-fade-end: 0;
-    animation-name: var(--lumen-fade-start-name), var(--lumen-fade-end-name);
+    --planar-fade-start: 0;
+    --planar-fade-end: 0;
+    animation-name: var(--planar-fade-start-name), var(--planar-fade-end-name);
     animation-timing-function: linear;
     animation-fill-mode: both;
     animation-duration: auto;
-    animation-timeline: var(--lumen-fade-timeline), var(--lumen-fade-timeline);
+    animation-timeline: var(--planar-fade-timeline), var(--planar-fade-timeline);
     animation-range:
-      0 var(--lumen-fade-reveal),
-      calc(100% - var(--lumen-fade-reveal)) 100%;
+      0 var(--planar-fade-reveal),
+      calc(100% - var(--planar-fade-reveal)) 100%;
   }
 
   &:dir(rtl) {
-    --lumen-fade-dir: to left;
+    --planar-fade-dir: to left;
   }
 }
 
 @utility scroll-fade-e {
-  --lumen-fade-dir: to right;
-  --lumen-fade-timeline: scroll(self inline);
-  --lumen-fade-start-size: var(--scroll-fade-s-size, var(--lumen-fade-size));
-  --lumen-fade-end-size: var(--scroll-fade-e-size, var(--lumen-fade-size));
-  --lumen-fade-start-name: none;
-  --lumen-fade-end-name: lumen-fade-end;
-  --lumen-fade-use-start: 0;
-  --lumen-fade-use-end: 1;
-  --lumen-fade-size: var(--scroll-fade-size, min(12%, 40px));
-  --lumen-fade-reveal: var(--scroll-fade-reveal, 96px);
+  --planar-fade-dir: to right;
+  --planar-fade-timeline: scroll(self inline);
+  --planar-fade-start-size: var(--scroll-fade-s-size, var(--planar-fade-size));
+  --planar-fade-end-size: var(--scroll-fade-e-size, var(--planar-fade-size));
+  --planar-fade-start-name: none;
+  --planar-fade-end-name: planar-fade-end;
+  --planar-fade-use-start: 0;
+  --planar-fade-use-end: 1;
+  --planar-fade-size: var(--scroll-fade-size, min(12%, 40px));
+  --planar-fade-reveal: var(--scroll-fade-reveal, 96px);
   -webkit-mask-image: var(--scroll-fade-mask, linear-gradient(
-      var(--lumen-fade-dir),
+      var(--planar-fade-dir),
       transparent 0,
-      #000 calc(var(--lumen-fade-start-size) * var(--lumen-fade-start)),
-      #000 calc(100% - var(--lumen-fade-end-size) * var(--lumen-fade-end)),
+      #000 calc(var(--planar-fade-start-size) * var(--planar-fade-start)),
+      #000 calc(100% - var(--planar-fade-end-size) * var(--planar-fade-end)),
       transparent 100%
     ));
   mask-image: var(--scroll-fade-mask, linear-gradient(
-      var(--lumen-fade-dir),
+      var(--planar-fade-dir),
       transparent 0,
-      #000 calc(var(--lumen-fade-start-size) * var(--lumen-fade-start)),
-      #000 calc(100% - var(--lumen-fade-end-size) * var(--lumen-fade-end)),
+      #000 calc(var(--planar-fade-start-size) * var(--planar-fade-start)),
+      #000 calc(100% - var(--planar-fade-end-size) * var(--planar-fade-end)),
       transparent 100%
     ));
   /* Without scroll-driven animations: a static fade on the chosen edges. */
-  --lumen-fade-start: var(--lumen-fade-use-start);
-  --lumen-fade-end: var(--lumen-fade-use-end);
+  --planar-fade-start: var(--planar-fade-use-start);
+  --planar-fade-end: var(--planar-fade-use-end);
 
   @supports (animation-timeline: scroll()) {
-    --lumen-fade-start: 0;
-    --lumen-fade-end: 0;
-    animation-name: var(--lumen-fade-start-name), var(--lumen-fade-end-name);
+    --planar-fade-start: 0;
+    --planar-fade-end: 0;
+    animation-name: var(--planar-fade-start-name), var(--planar-fade-end-name);
     animation-timing-function: linear;
     animation-fill-mode: both;
     animation-duration: auto;
-    animation-timeline: var(--lumen-fade-timeline), var(--lumen-fade-timeline);
+    animation-timeline: var(--planar-fade-timeline), var(--planar-fade-timeline);
     animation-range:
-      0 var(--lumen-fade-reveal),
-      calc(100% - var(--lumen-fade-reveal)) 100%;
+      0 var(--planar-fade-reveal),
+      calc(100% - var(--planar-fade-reveal)) 100%;
   }
 
   &:dir(rtl) {
-    --lumen-fade-dir: to left;
+    --planar-fade-dir: to left;
   }
 }
 
 @utility scroll-fade-l {
-  --lumen-fade-dir: to right;
-  --lumen-fade-timeline: scroll(self inline);
-  --lumen-fade-start-size: var(--scroll-fade-s-size, var(--lumen-fade-size));
-  --lumen-fade-end-size: var(--scroll-fade-e-size, var(--lumen-fade-size));
-  --lumen-fade-start-name: lumen-fade-start;
-  --lumen-fade-end-name: none;
-  --lumen-fade-use-start: 1;
-  --lumen-fade-use-end: 0;
-  --lumen-fade-size: var(--scroll-fade-size, min(12%, 40px));
-  --lumen-fade-reveal: var(--scroll-fade-reveal, 96px);
+  --planar-fade-dir: to right;
+  --planar-fade-timeline: scroll(self inline);
+  --planar-fade-start-size: var(--scroll-fade-s-size, var(--planar-fade-size));
+  --planar-fade-end-size: var(--scroll-fade-e-size, var(--planar-fade-size));
+  --planar-fade-start-name: planar-fade-start;
+  --planar-fade-end-name: none;
+  --planar-fade-use-start: 1;
+  --planar-fade-use-end: 0;
+  --planar-fade-size: var(--scroll-fade-size, min(12%, 40px));
+  --planar-fade-reveal: var(--scroll-fade-reveal, 96px);
   -webkit-mask-image: var(--scroll-fade-mask, linear-gradient(
-      var(--lumen-fade-dir),
+      var(--planar-fade-dir),
       transparent 0,
-      #000 calc(var(--lumen-fade-start-size) * var(--lumen-fade-start)),
-      #000 calc(100% - var(--lumen-fade-end-size) * var(--lumen-fade-end)),
+      #000 calc(var(--planar-fade-start-size) * var(--planar-fade-start)),
+      #000 calc(100% - var(--planar-fade-end-size) * var(--planar-fade-end)),
       transparent 100%
     ));
   mask-image: var(--scroll-fade-mask, linear-gradient(
-      var(--lumen-fade-dir),
+      var(--planar-fade-dir),
       transparent 0,
-      #000 calc(var(--lumen-fade-start-size) * var(--lumen-fade-start)),
-      #000 calc(100% - var(--lumen-fade-end-size) * var(--lumen-fade-end)),
+      #000 calc(var(--planar-fade-start-size) * var(--planar-fade-start)),
+      #000 calc(100% - var(--planar-fade-end-size) * var(--planar-fade-end)),
       transparent 100%
     ));
   /* Without scroll-driven animations: a static fade on the chosen edges. */
-  --lumen-fade-start: var(--lumen-fade-use-start);
-  --lumen-fade-end: var(--lumen-fade-use-end);
+  --planar-fade-start: var(--planar-fade-use-start);
+  --planar-fade-end: var(--planar-fade-use-end);
 
   @supports (animation-timeline: scroll()) {
-    --lumen-fade-start: 0;
-    --lumen-fade-end: 0;
-    animation-name: var(--lumen-fade-start-name), var(--lumen-fade-end-name);
+    --planar-fade-start: 0;
+    --planar-fade-end: 0;
+    animation-name: var(--planar-fade-start-name), var(--planar-fade-end-name);
     animation-timing-function: linear;
     animation-fill-mode: both;
     animation-duration: auto;
-    animation-timeline: var(--lumen-fade-timeline), var(--lumen-fade-timeline);
+    animation-timeline: var(--planar-fade-timeline), var(--planar-fade-timeline);
     animation-range:
-      0 var(--lumen-fade-reveal),
-      calc(100% - var(--lumen-fade-reveal)) 100%;
+      0 var(--planar-fade-reveal),
+      calc(100% - var(--planar-fade-reveal)) 100%;
   }
 
   &:dir(rtl) {
-    --lumen-fade-dir: to left;
-    --lumen-fade-start-name: none;
-    --lumen-fade-end-name: lumen-fade-end;
-    --lumen-fade-use-start: 0;
-    --lumen-fade-use-end: 1;
+    --planar-fade-dir: to left;
+    --planar-fade-start-name: none;
+    --planar-fade-end-name: planar-fade-end;
+    --planar-fade-use-start: 0;
+    --planar-fade-use-end: 1;
   }
 }
 
 @utility scroll-fade-r {
-  --lumen-fade-dir: to right;
-  --lumen-fade-timeline: scroll(self inline);
-  --lumen-fade-start-size: var(--scroll-fade-s-size, var(--lumen-fade-size));
-  --lumen-fade-end-size: var(--scroll-fade-e-size, var(--lumen-fade-size));
-  --lumen-fade-start-name: none;
-  --lumen-fade-end-name: lumen-fade-end;
-  --lumen-fade-use-start: 0;
-  --lumen-fade-use-end: 1;
-  --lumen-fade-size: var(--scroll-fade-size, min(12%, 40px));
-  --lumen-fade-reveal: var(--scroll-fade-reveal, 96px);
+  --planar-fade-dir: to right;
+  --planar-fade-timeline: scroll(self inline);
+  --planar-fade-start-size: var(--scroll-fade-s-size, var(--planar-fade-size));
+  --planar-fade-end-size: var(--scroll-fade-e-size, var(--planar-fade-size));
+  --planar-fade-start-name: none;
+  --planar-fade-end-name: planar-fade-end;
+  --planar-fade-use-start: 0;
+  --planar-fade-use-end: 1;
+  --planar-fade-size: var(--scroll-fade-size, min(12%, 40px));
+  --planar-fade-reveal: var(--scroll-fade-reveal, 96px);
   -webkit-mask-image: var(--scroll-fade-mask, linear-gradient(
-      var(--lumen-fade-dir),
+      var(--planar-fade-dir),
       transparent 0,
-      #000 calc(var(--lumen-fade-start-size) * var(--lumen-fade-start)),
-      #000 calc(100% - var(--lumen-fade-end-size) * var(--lumen-fade-end)),
+      #000 calc(var(--planar-fade-start-size) * var(--planar-fade-start)),
+      #000 calc(100% - var(--planar-fade-end-size) * var(--planar-fade-end)),
       transparent 100%
     ));
   mask-image: var(--scroll-fade-mask, linear-gradient(
-      var(--lumen-fade-dir),
+      var(--planar-fade-dir),
       transparent 0,
-      #000 calc(var(--lumen-fade-start-size) * var(--lumen-fade-start)),
-      #000 calc(100% - var(--lumen-fade-end-size) * var(--lumen-fade-end)),
+      #000 calc(var(--planar-fade-start-size) * var(--planar-fade-start)),
+      #000 calc(100% - var(--planar-fade-end-size) * var(--planar-fade-end)),
       transparent 100%
     ));
   /* Without scroll-driven animations: a static fade on the chosen edges. */
-  --lumen-fade-start: var(--lumen-fade-use-start);
-  --lumen-fade-end: var(--lumen-fade-use-end);
+  --planar-fade-start: var(--planar-fade-use-start);
+  --planar-fade-end: var(--planar-fade-use-end);
 
   @supports (animation-timeline: scroll()) {
-    --lumen-fade-start: 0;
-    --lumen-fade-end: 0;
-    animation-name: var(--lumen-fade-start-name), var(--lumen-fade-end-name);
+    --planar-fade-start: 0;
+    --planar-fade-end: 0;
+    animation-name: var(--planar-fade-start-name), var(--planar-fade-end-name);
     animation-timing-function: linear;
     animation-fill-mode: both;
     animation-duration: auto;
-    animation-timeline: var(--lumen-fade-timeline), var(--lumen-fade-timeline);
+    animation-timeline: var(--planar-fade-timeline), var(--planar-fade-timeline);
     animation-range:
-      0 var(--lumen-fade-reveal),
-      calc(100% - var(--lumen-fade-reveal)) 100%;
+      0 var(--planar-fade-reveal),
+      calc(100% - var(--planar-fade-reveal)) 100%;
   }
 
   &:dir(rtl) {
-    --lumen-fade-dir: to left;
-    --lumen-fade-start-name: lumen-fade-start;
-    --lumen-fade-end-name: none;
-    --lumen-fade-use-start: 1;
-    --lumen-fade-use-end: 0;
+    --planar-fade-dir: to left;
+    --planar-fade-start-name: planar-fade-start;
+    --planar-fade-end-name: none;
+    --planar-fade-use-start: 1;
+    --planar-fade-use-end: 0;
   }
 }
 
@@ -1312,7 +1313,7 @@
 /* shimmer: a light band that sweeps across text while something works. The
    band is the text colour lifted in lightness, so it works on any colour and
    brightens in dark mode. Under reduced motion the text renders normally. */
-@keyframes lumen-shimmer {
+@keyframes planar-shimmer {
   from {
     background-position: 100% 0;
   }
@@ -1322,15 +1323,15 @@
 }
 
 @utility shimmer {
-  --lumen-shimmer-band: var(--shimmer-color, oklch(from currentColor calc(l + 0.28) c h));
-  --lumen-shimmer-spread: var(--shimmer-spread, calc(3ch + 40px));
+  --planar-shimmer-band: var(--shimmer-color, oklch(from currentColor calc(l + 0.28) c h));
+  --planar-shimmer-spread: var(--shimmer-spread, calc(3ch + 40px));
   background-image: var(
     --shimmer-image,
     linear-gradient(
       calc(90deg + var(--shimmer-angle, 20deg)),
-      currentColor calc(50% - var(--lumen-shimmer-spread) / 2),
-      var(--lumen-shimmer-band) 50%,
-      currentColor calc(50% + var(--lumen-shimmer-spread) / 2)
+      currentColor calc(50% - var(--planar-shimmer-spread) / 2),
+      var(--planar-shimmer-band) 50%,
+      currentColor calc(50% + var(--planar-shimmer-spread) / 2)
     )
   );
   background-size: 250% 100%;
@@ -1338,7 +1339,7 @@
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: var(--shimmer-text-fill, transparent);
-  animation: lumen-shimmer var(--shimmer-duration, 2s) linear infinite;
+  animation: planar-shimmer var(--shimmer-duration, 2s) linear infinite;
 
   &:dir(rtl) {
     animation-direction: reverse;

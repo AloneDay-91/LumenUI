@@ -349,7 +349,7 @@ export function ThemeExport({ onNavigate }: { onNavigate?: () => void }) {
     const url = URL.createObjectURL(blob)
     const link = document.createElement("a")
     link.href = url
-    link.download = "lumen-preset.css"
+    link.download = "planar-preset.css"
     link.click()
     URL.revokeObjectURL(url)
     onNavigate?.()
@@ -385,7 +385,7 @@ export function ThemeExport({ onNavigate }: { onNavigate?: () => void }) {
           type="button"
           size="icon-sm"
           variant="outline"
-          aria-label="Download lumen-preset.css"
+          aria-label="Download planar-preset.css"
           onClick={download}
         >
           <DownloadIcon />

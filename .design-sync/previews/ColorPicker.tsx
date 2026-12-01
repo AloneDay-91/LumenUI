@@ -1,4 +1,4 @@
-import { ColorPicker, Label } from "lumen-ui"
+import { ColorPicker, Label } from "planar-ui"
 
 export const Default = () => <ColorPicker defaultValue="#262626" aria-label="Primary" />
 
