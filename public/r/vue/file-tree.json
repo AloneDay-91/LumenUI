@@ -3,7 +3,21 @@
   "title": "File Tree",
   "type": "registry:ui",
   "internal": false,
-  "dependencies": [],
-  "registryDependencies": [],
-  "files": []
+  "dependencies": [
+    "@lucide/vue"
+  ],
+  "registryDependencies": [
+    "tree-view",
+    "utils"
+  ],
+  "files": [
+    {
+      "name": "file-tree/FileTree.vue",
+      "content": "<script setup lang=\"ts\">\nimport { computed, h, type FunctionalComponent, type HTMLAttributes } from \"vue\"\nimport { File, Folder } from \"@lucide/vue\"\n\nimport { TreeView, type TreeItem } from \"@/components/ui/tree-view\"\nimport { cn } from \"@/lib/utils\"\nimport type { FileChange, FileNode } from \".\"\n\n/**\n * The files an agent changed, as a folder tree on Tree View, with A / M / D\n * marks in the hues. Every folder starts open; the full path is the item id.\n */\nconst props = withDefaults(\n  defineProps<{\n    files: FileNode[]\n    ariaLabel?: string\n    class?: HTMLAttributes[\"class\"]\n  }>(),\n  { ariaLabel: \"Changed files\" },\n)\n\nconst emit = defineEmits<{\n  /** Fires with the path of the picked file (not on folders). */\n  select: [path: string]\n}>()\n\nconst changeMark: Record<FileChange, { letter: string; className: string; label: string }> = {\n  added: { letter: \"A\", className: \"text-jade-ink\", label: \"added\" },\n  modified: { letter: \"M\", className: \"text-orange-ink\", label: \"modified\" },\n  deleted: { letter: \"D\", className: \"text-crimson-ink\", label: \"deleted\" },\n}\n\n/**\n * Tree View labels are plain text, so the icon slot carries the change: the\n * icon plus a mark pinned to the row's end, and a data-change hook the root\n * classes use to style the label (mono, struck through when deleted).\n */\nfunction iconFor(isFolder: boolean, change?: FileChange): FunctionalComponent {\n  const Icon = isFolder ? Folder : File\n  const mark = change ? changeMark[change] : null\n  return () => [\n    h(Icon),\n    mark\n      ? h(\n          \"span\",\n          {\n            \"data-change\": change,\n            class: cn(\"absolute end-2 top-1/2 -translate-y-1/2 font-mono text-[10px] font-medium\", mark.className),\n          },\n          mark.letter,\n        )\n      : null,\n  ]\n}\n\nfunction toItems(nodes: FileNode[], parent = \"\"): TreeItem[] {\n  return nodes.map((node) => {\n    const path = parent ? `${parent}/${node.name}` : node.name\n    const isFolder = Boolean(node.children)\n    return {\n      id: path,\n      textValue: node.name,\n      // Tree View labels are plain text: the A / M / D mark is visual only.\n      label: node.name,\n      icon: iconFor(isFolder, node.change),\n      children: node.children ? toItems(node.children, path) : undefined,\n    }\n  })\n}\n\nfunction allFolders(nodes: FileNode[], parent = \"\"): string[] {\n  return nodes.flatMap((node) => {\n    const path = parent ? `${parent}/${node.name}` : node.name\n    return node.children ? [path, ...allFolders(node.children, path)] : []\n  })\n}\n\nconst items = computed(() => toItems(props.files))\nconst folders = computed(() => allFolders(props.files))\n\nconst rootClass = cn(\n  \"[&_[data-slot=tree-view-row]>span:last-child]:flex-1\",\n  \"[&_[data-slot=tree-view-row]]:relative [&_[data-slot=tree-view-row]>span:last-child]:font-mono\",\n  \"[&_[data-slot=tree-view-row]:has([data-change])]:pe-6\",\n  \"[&_[data-slot=tree-view-row]:has([data-change=deleted])>span:last-child]:line-through\",\n  \"[&_[data-slot=tree-view-row]:has([data-change=deleted])>span:last-child]:opacity-60\",\n)\n\nfunction onSelect(id: string, item: TreeItem) {\n  if (!item.children) emit(\"select\", id)\n}\n</script>\n\n<template>\n  <TreeView\n    data-slot=\"file-tree\"\n    :aria-label=\"ariaLabel\"\n    :items=\"items\"\n    :default-expanded=\"folders\"\n    :class=\"cn(rootClass, props.class)\"\n    @select=\"onSelect\"\n  />\n</template>\n"
+    },
+    {
+      "name": "file-tree/index.ts",
+      "content": "export { default as FileTree } from \"./FileTree.vue\"\n\nexport type FileChange = \"added\" | \"modified\" | \"deleted\"\n\nexport type FileNode = {\n  /** Path segment: a folder or file name. */\n  name: string\n  change?: FileChange\n  children?: FileNode[]\n}\n"
+    }
+  ]
 }

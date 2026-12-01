@@ -18,9 +18,9 @@ export function useStageMode(): StageMode {
 }
 
 /**
- * The frame every Lumen scene is laid out in.
+ * The frame every Planar scene is laid out in.
  *
- * Lumen components are sized for a screen (text-sm, h-8 buttons), so a scene is
+ * Planar components are sized for a screen (text-sm, h-8 buttons), so a scene is
  * drawn at a reference size close to a laptop viewport and scaled up to the
  * composition as one piece. Nothing below a stage knows the render size, and
  * every colour, radius and font comes from the theme tokens in globals.css.
@@ -52,7 +52,7 @@ export function Stage({
       // scroll an overflow-hidden box and slide the whole frame; a clipped box cannot scroll.
       className={cn(
         mode,
-        "lumen-stage overflow-clip bg-background text-left font-sans text-foreground antialiased",
+        "planar-stage overflow-clip bg-background text-left font-sans text-foreground antialiased",
         className
       )}
       style={{ "--stage-t": frame / fps, textRendering: "geometricPrecision", ...style } as CSSProperties}

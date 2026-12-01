@@ -5,21 +5,21 @@ export default function ReactRouterGuidePage() {
   return (
     <FrameworkGuide
       title="React Router"
-      description="Framework mode and Remix. The code lives in app/ behind the ~/ alias, so lumen.json points there."
+      description="Framework mode and Remix. The code lives in app/ behind the ~/ alias, so planar.json points there."
       stack="react"
       headings={[
-        { id: "config", text: "lumen.json", level: 2 },
+        { id: "config", text: "planar.json", level: 2 },
         { id: "root", text: "Root layout", level: 2 },
       ]}
     >
       <section className="space-y-4">
-        <h2 id="config">lumen.json</h2>
+        <h2 id="config">planar.json</h2>
         <p>
-          Run <code>init</code>, then point <code>lumen.json</code> at <code>app/</code> before
+          Run <code>init</code>, then point <code>planar.json</code> at <code>app/</code> before
           adding components.
         </p>
         <CodeBlock
-          filename="lumen.json"
+          filename="planar.json"
           language="json"
           code={`{
   "aliases": { "ui": "~/components/ui", "lib": "~/lib" },
@@ -54,7 +54,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         />
         <p>
           The template already imports <code>app.css</code> with Tailwind: replace that import with{" "}
-          <code>globals.css</code>, or move the Lumen sheet into <code>app.css</code>.
+          <code>globals.css</code>, or move the Planar sheet into <code>app.css</code>.
         </p>
       </section>
     </FrameworkGuide>

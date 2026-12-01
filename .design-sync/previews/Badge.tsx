@@ -1,4 +1,4 @@
-import { Badge } from "lumen-ui"
+import { Badge } from "planar-ui"
 
 export const Default = () => (
   <div className="flex flex-wrap items-center gap-2">

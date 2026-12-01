@@ -3,7 +3,7 @@
 // Brand Wheel · adapted from snapcn (https://snapcn.dev/docs/text/brand-wheel).
 // The first roll, the twenty-frame steps, the fade with distance, the pointer's
 // approach, the press and the exit are snapcn's measurements; each pill is a
-// Lumen outline Button carrying a model's official mark and name.
+// Planar outline Button carrying a model's official mark and name.
 
 import { useCurrentFrame, useVideoConfig } from "remotion"
 

@@ -9,4 +9,4 @@ export interface FieldContext {
   name: ComputedRef<string | undefined>
 }
 
-export const fieldKey: InjectionKey<FieldContext> = Symbol("LumenField")
+export const fieldKey: InjectionKey<FieldContext> = Symbol("PlanarField")

@@ -8,7 +8,7 @@ import {
   ContextMenuItem,
   ContextMenuSeparator,
   ContextMenuTrigger,
-} from "lumen-ui"
+} from "planar-ui"
 
 // Opens the menu at a point inside the trigger, as a real right-click would.
 function useOpenAtPoint(ref: React.RefObject<HTMLDivElement | null>) {

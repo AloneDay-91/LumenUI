@@ -1,4 +1,4 @@
-import { Card, CardDescription, CardHeader, CardTitle, Typography } from "lumen-ui"
+import { Card, CardDescription, CardHeader, CardTitle, Typography } from "planar-ui"
 
 function Sample() {
   return (

@@ -1,6 +1,6 @@
 import packageJson from "../../package.json"
 
-export const SITE_NAME = "Lumen UI"
+export const SITE_NAME = "Planar UI"
 export const SITE_VERSION = packageJson.version
 export const SITE_URL = "https://ui.elouanb.fr"
 export const GITHUB_REPO = "AloneDay-91/LumenUI"
@@ -89,7 +89,7 @@ export const VUE_FRAMEWORKS = [
     mark: "laravel" as const,
     name: "Laravel + Inertia",
     href: "/docs/frameworks/laravel",
-    body: "The Vue starter kit. Lumen sits next to its shadcn-vue components.",
+    body: "The Vue starter kit. Planar sits next to its shadcn-vue components.",
   },
   {
     id: "astro-vue" as const,

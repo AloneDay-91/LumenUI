@@ -1,11 +1,11 @@
-# design-sync notes — Lumen UI
+# design-sync notes — Planar UI
 
 ## How this repo is synced
 
-- **No dist/.** Lumen UI is copy-paste source. `cfg.buildCmd` (`node .design-sync/build.mjs`)
+- **No dist/.** Planar UI is copy-paste source. `cfg.buildCmd` (`node .design-sync/build.mjs`)
   synthesizes the package the converter reads, under `.design-sync/.cache/pkg/`:
   - `index.mjs` — barrel `export *` over every `src/components/ui/[A-Z]*.tsx` (all 308 exports,
-    subparts included, land on `window.LumenUI`), first line imports `.design-sync/head.css`.
+    subparts included, land on `window.PlanarUI`), first line imports `.design-sync/head.css`.
   - `index.d.ts` — **roots only**: the 67 components listed in `src/lib/docs-nav.ts`
     (`componentGroups`). One card + `.d.ts` per documented component; subparts (CardHeader,
     DropdownMenuItem…) are documented in the parent's `.prompt.md` via the docs API tables.
@@ -13,7 +13,7 @@
   - `docs/<Name>.md` — rendered by the site's own `getDocsMarkdown` (`src/lib/docs-markdown.ts`,
     bundled by `.design-sync/gen-docs.ts` with the staged esbuild), minus Installation/Source;
     frontmatter `category` = docs-nav section → card group.
-  - `lumen.css` — `.design-sync/lumen.css` (`@import "../src/app/globals.css"`) compiled by
+  - `planar.css` — `.design-sync/planar.css` (`@import "../src/app/globals.css"`) compiled by
     Tailwind v4 via `@tailwindcss/postcss`, auto source detection from the repo root.
 - **Stage `.ds-sync/` (and `npm i esbuild ts-morph @types/react playwright` there) BEFORE
   `buildCmd`** — build.mjs imports esbuild from `.ds-sync/node_modules`.
@@ -30,7 +30,7 @@
 
 ## Preview authoring
 
-- Previews import components from `"lumen-ui"` and icons from `"lucide-react"` (bundled per preview).
+- Previews import components from `"planar-ui"` and icons from `"lucide-react"` (bundled per preview).
 - Port from `src/app/(docs)/docs/components/<slug>/page.tsx` (+ `src/components/docs/*Examples.tsx`).
 - **Tailwind classes in previews only exist in the CSS after a full `build.mjs` run** (it scans
   `.design-sync/previews/`). `preview-rebuild.mjs` does NOT recompile CSS. Prefer utilities already
@@ -51,9 +51,9 @@
 ## Preview gotchas (from the first sync's authoring waves)
 
 - Recharts: Chart.tsx wraps recharts but doesn't re-export primitives. The barrel exposes the
-  bundle's single copy as `window.LumenUI.Recharts` (`import { Recharts } from "lumen-ui"`). Never
+  bundle's single copy as `window.PlanarUI.Recharts` (`import { Recharts } from "planar-ui"`). Never
   import `recharts` directly in a preview — a second copy can't see the wrappers' chart store
-  (grid/axes/legend render nothing). Same rule for any lib a Lumen wrapper uses via context.
+  (grid/axes/legend render nothing). Same rule for any lib a Planar wrapper uses via context.
   Use `isAnimationActive={false}` on series so captures aren't mid-draw.
 - Base UI flex-col roots (NumberField, Menubar, DatePicker in a grid) stretch to the cell: `w-40`/`w-fit`
   or wrap in `flex flex-col items-start`.
@@ -90,7 +90,7 @@ cards — it renders the sun icon, click is a no-op); Chart tooltips; hover/focu
 - `build.mjs` depends on the docs-markdown generator's shape (`getDocsMarkdown`, `## Installation` /
   `## Source` headings) and on `componentGroups` in docs-nav.ts — a new docs page = a new card;
   a renamed page title must still match an export (else add to `EXPORT_NAME` in gen-docs.ts).
-- `lumen.css` imports `src/app/globals.css` live; the `@source inline()` safelist in it is hand-kept —
+- `planar.css` imports `src/app/globals.css` live; the `@source inline()` safelist in it is hand-kept —
   add new token families there when globals.css gains them (conventions.md documents that vocabulary).
 - Fonts load at runtime from Google Fonts (not shipped in `fonts/`); offline renders fall back.
 - Previews that seed state from effects (ContextMenu event, toasts) are timing-dependent (50 ms timeout).

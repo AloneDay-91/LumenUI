@@ -3,8 +3,8 @@
 // Capture Reveal · adapted from snapcn (https://snapcn.dev/docs/screens/capture-reveal).
 // The window's drop, the toast's press and pop, the counter, the cursor and the
 // headline's rise are snapcn's curves, measured in beats of a 24fps recording.
-// The window holds the real Customize page in the site theme, the toast is a Lumen Item
-// with the Spinner and status icon Lumen's Toast uses, and the type is the theme's.
+// The window holds the real Customize page in the site theme, the toast is a Planar Item
+// with the Spinner and status icon Planar's Toast uses, and the type is the theme's.
 
 import { Easing, useCurrentFrame, useVideoConfig } from "remotion"
 
@@ -14,7 +14,7 @@ import { ThemeControls } from "@/components/theme/ThemeControls"
 import { ThemePreview } from "@/components/theme/ThemePreview"
 import { StaticThemeDraft } from "@/components/theme/theme-draft"
 
-import { LUMEN_SITE_PRESET } from "./site-preset"
+import { PLANAR_SITE_PRESET } from "./site-preset"
 import { Pointer, Stage, useStageMode } from "./stage"
 
 export const REF_W = 714
@@ -81,7 +81,7 @@ export interface CaptureRevealProps {
   headline?: string
 }
 
-/** A toast counts a capture up over a window of Lumen UI; the window drops away and a headline rises from behind it. */
+/** A toast counts a capture up over a window of Planar UI; the window drops away and a headline rises from behind it. */
 export function CaptureReveal({
   capturing = "Capturing selection…",
   copied = "Copied to clipboard.",
@@ -163,15 +163,15 @@ export function CaptureReveal({
             <span key={dot} className="size-2 rounded-full bg-border" />
           ))}
           <span className="mx-auto rounded-md bg-muted px-6 py-0.5 font-mono text-[9px] text-muted-foreground">
-            lumen-ui.dev/customize
+            planar-ui.dev/customize
           </span>
         </div>
-        {/* The real Customize page, opened on the Lumen design system. */}
+        {/* The real Customize page, opened on the Planar design system. */}
         <div
           className="flex overflow-clip bg-background"
           style={{ width: PAGE_W, height: (WIN.w * 1.25 - 28) / (WIN.w / PAGE_W), scale: WIN.w / PAGE_W, transformOrigin: "0 0" }}
         >
-          <StaticThemeDraft preset={LUMEN_SITE_PRESET} palette={mode}>
+          <StaticThemeDraft preset={PLANAR_SITE_PRESET} palette={mode}>
             <aside className="w-72 shrink-0 overflow-clip border-r border-border px-4 py-5">
               <ThemeControls />
             </aside>

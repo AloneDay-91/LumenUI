@@ -1,14 +1,14 @@
 "use client"
 
 // Portal Intro · adapted from snapcn (https://snapcn.dev/docs/scenes/portal-intro).
-// snapcn's measured choreography, drawn with Lumen: the picture in the chip is a
-// screenful of Lumen components, the type is the theme's heading face, and the
+// snapcn's measured choreography, drawn with Planar: the picture in the chip is a
+// screenful of Planar components, the type is the theme's heading face, and the
 // title gets a page of its own.
 
 import { useMemo } from "react"
 import { Easing, interpolate, useCurrentFrame } from "remotion"
 
-import { LumenMosaic } from "./mosaic"
+import { PlanarMosaic } from "./mosaic"
 import { at, CLAMP, Stage, type Table } from "./stage"
 
 /** The frame, in the reference recording's own 714 × 402 pixels. */
@@ -226,7 +226,7 @@ export function PortalIntro({
                         scale: (at(CHIP_H, r) / REF_H) * 1.6 * at(CHIP_ZOOM, r),
                       }}
                     >
-                      <LumenMosaic />
+                      <PlanarMosaic />
                     </span>
                     <span className="absolute inset-0 bg-background" style={{ opacity: page }} />
                   </span>

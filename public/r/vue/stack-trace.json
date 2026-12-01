@@ -3,7 +3,31 @@
   "title": "Stack Trace",
   "type": "registry:ui",
   "internal": false,
-  "dependencies": [],
-  "registryDependencies": [],
-  "files": []
+  "dependencies": [
+    "@lucide/vue",
+    "reka-ui"
+  ],
+  "registryDependencies": [
+    "copy-button",
+    "trace",
+    "utils"
+  ],
+  "files": [
+    {
+      "name": "stack-trace/FrameRow.vue",
+      "content": "<script setup lang=\"ts\">\nimport { computed } from \"vue\"\n\nimport { cn } from \"@/lib/utils\"\nimport type { StackFrame } from \"./parse\"\n\nconst props = defineProps<{ frame: StackFrame }>()\n\nconst location = computed(() =>\n  [props.frame.file, props.frame.line, props.frame.column].filter((part) => part !== undefined).join(\":\"),\n)\n</script>\n\n<template>\n  <li :class=\"cn('flex flex-col gap-0.5 rounded-lg px-1.5 py-1 font-mono text-[11px] hover:bg-muted/60')\">\n    <span class=\"text-foreground\">{{ frame.fn ?? \"<anonymous>\" }}</span>\n    <span class=\"truncate text-muted-foreground\" :title=\"location\">{{ location }}</span>\n  </li>\n</template>\n"
+    },
+    {
+      "name": "stack-trace/StackTrace.vue",
+      "content": "<script setup lang=\"ts\">\nimport { computed, type HTMLAttributes } from \"vue\"\nimport { Bug } from \"@lucide/vue\"\nimport { useForwardPropsEmits, type CollapsibleRootEmits, type CollapsibleRootProps } from \"reka-ui\"\n\nimport { CopyButton } from \"@/components/ui/copy-button\"\nimport { Trace, TraceContent, TraceTrigger } from \"@/components/ui/trace\"\nimport FrameRow from \"./FrameRow.vue\"\nimport { parseStack, type StackFrame } from \"./parse\"\n\n/**\n * A failed call: the error name and message on the row, the frames below.\n * Your code first; frames from dependencies fold behind a count.\n */\nconst props = withDefaults(\n  defineProps<\n    CollapsibleRootProps & {\n      name?: string\n      message: string\n      /** A raw stack string, parsed for you. */\n      stack?: string\n      /** Or frames you parsed yourself. */\n      frames?: StackFrame[]\n      class?: HTMLAttributes[\"class\"]\n    }\n  >(),\n  { name: \"Error\", defaultOpen: true, open: undefined },\n)\nconst emits = defineEmits<CollapsibleRootEmits>()\n\nconst delegated = computed(() => {\n  const { class: _class, name: _name, message: _message, stack: _stack, frames: _frames, ...rest } = props\n  return rest\n})\nconst forwarded = useForwardPropsEmits(delegated, emits)\n\nconst frames = computed(() => props.frames ?? (props.stack ? parseStack(props.stack) : []))\nconst own = computed(() => frames.value.filter((frame) => !frame.internal))\nconst internal = computed(() => frames.value.filter((frame) => frame.internal))\n</script>\n\n<template>\n  <Trace data-slot=\"stack-trace\" variant=\"card\" status=\"error\" v-bind=\"forwarded\" :class=\"props.class\">\n    <TraceTrigger :show-status=\"false\">\n      <template #icon><Bug /></template>\n      <span class=\"font-mono text-crimson-ink\">{{ name }}</span>\n      <span class=\"text-muted-foreground\">: {{ message }}</span>\n    </TraceTrigger>\n    <TraceContent>\n      <div class=\"relative\">\n        <CopyButton\n          v-if=\"stack\"\n          :value=\"`${name}: ${message}\\n${stack}`\"\n          size=\"icon-xs\"\n          label=\"Copy stack\"\n          class=\"absolute end-1.5 top-1.5\"\n        />\n        <ol class=\"m-0 flex list-none flex-col p-1.5 pe-9\">\n          <FrameRow v-for=\"(frame, index) in own\" :key=\"index\" :frame=\"frame\" />\n        </ol>\n        <details v-if=\"internal.length > 0\" class=\"border-t border-border\">\n          <summary\n            class=\"cursor-pointer list-none px-3 py-2 text-muted-foreground outline-none select-none hover:text-foreground focus-visible:bg-muted/50 [&::-webkit-details-marker]:hidden\"\n          >\n            {{ internal.length }} frames from dependencies\n          </summary>\n          <ol class=\"m-0 flex list-none flex-col p-1.5 pt-0 opacity-70\">\n            <FrameRow v-for=\"(frame, index) in internal\" :key=\"index\" :frame=\"frame\" />\n          </ol>\n        </details>\n      </div>\n    </TraceContent>\n  </Trace>\n</template>\n"
+    },
+    {
+      "name": "stack-trace/index.ts",
+      "content": "export { default as StackTrace } from \"./StackTrace.vue\"\nexport { parseStack, type StackFrame } from \"./parse\"\n"
+    },
+    {
+      "name": "stack-trace/parse.ts",
+      "content": "export type StackFrame = {\n  fn?: string\n  file: string\n  line?: number\n  column?: number\n  /** Frames from node_modules or the runtime. Folded by default. */\n  internal?: boolean\n}\n\n/** Reads a JS stack string (\"at fn (file:line:col)\") into frames. */\nexport function parseStack(stack: string): StackFrame[] {\n  return stack\n    .split(\"\\n\")\n    .map((line) => line.trim())\n    .filter((line) => line.startsWith(\"at \"))\n    .map((line) => {\n      const match = line.match(/^at (.+?) \\((.+?):(\\d+):(\\d+)\\)$/) ?? line.match(/^at ()(.+?):(\\d+):(\\d+)$/)\n      if (!match) return { file: line.slice(3) }\n      const [, fn, file, lineNo, column] = match\n      return {\n        fn: fn || undefined,\n        file: file!,\n        line: Number(lineNo),\n        column: Number(column),\n        internal: /node_modules|node:internal|^node:/.test(file!),\n      }\n    })\n}\n"
+    }
+  ]
 }

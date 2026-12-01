@@ -1,4 +1,4 @@
-import { PreviewCard, PreviewCardContent, PreviewCardTrigger } from "lumen-ui"
+import { PreviewCard, PreviewCardContent, PreviewCardTrigger } from "planar-ui"
 
 export const Open = () => (
   <div className="flex justify-center" style={{ minHeight: 260, paddingTop: 48 }}>
@@ -11,11 +11,11 @@ export const Open = () => (
         <PreviewCardContent>
           <p className="text-sm font-medium">Base UI</p>
           <p className="mt-1 text-sm text-muted-foreground">
-            Accessible, unstyled components. Lumen draws the chrome on top.
+            Accessible, unstyled components. Planar draws the chrome on top.
           </p>
         </PreviewCardContent>
       </PreviewCard>
-      , the primitives under every Lumen overlay.
+      , the primitives under every Planar overlay.
     </p>
   </div>
 )

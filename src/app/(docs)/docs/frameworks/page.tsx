@@ -49,7 +49,7 @@ export default function FrameworksPage() {
         <PageIntro
           eyebrow="Frameworks"
           title="Frameworks"
-          description="Lumen ships React 19 components and Vue 3 components, both styled with Tailwind CSS 4. Neither imports a framework, so the same files run in every app below."
+          description="Planar ships React 19 components and Vue 3 components, both styled with Tailwind CSS 4. Neither imports a framework, so the same files run in every app below."
         />
 
         <section className="space-y-4">
@@ -78,14 +78,14 @@ export default function FrameworksPage() {
           </p>
           <ol className="docs-list">
             <li>
-              The import alias in <code>lumen.json</code> matches the one in the bundler and{" "}
+              The import alias in <code>planar.json</code> matches the one in the bundler and{" "}
               <code>tsconfig.json</code>: <code>@/</code> by default.
             </li>
             <li>
-              The Lumen stylesheet is imported once, at the entry of the app. In React{" "}
+              The Planar stylesheet is imported once, at the entry of the app. In React{" "}
               <code>init</code> writes <code>src/app/globals.css</code>; in Vue it uses the sheet{" "}
               <code>main.ts</code> already imports, or <code>paths.css</code> in{" "}
-              <code>lumen.json</code>.
+              <code>planar.json</code>.
             </li>
             <li>
               The fonts set <code>--font-inter</code>, <code>--font-fraunces</code> and{" "}
@@ -97,9 +97,9 @@ export default function FrameworksPage() {
             </li>
           </ol>
           <Alert>
-            <AlertTitle>Write lumen.json before the first add</AlertTitle>
+            <AlertTitle>Write planar.json before the first add</AlertTitle>
             <AlertDescription>
-              <code>init</code> creates <code>lumen.json</code> with the <code>@/</code> alias and
+              <code>init</code> creates <code>planar.json</code> with the <code>@/</code> alias and
               the detected framework. Change the alias and the paths there before <code>add</code>,
               and every copied file will import through them.
             </AlertDescription>

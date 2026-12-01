@@ -11,14 +11,14 @@ export default function ModelSelectorPage() {
 
 <ModelSelector
   models={[
-    { value: "lumen-large", label: "Lumen Large", description: "Thinks before it replies." },
-    { value: "lumen-small", label: "Lumen Small" },
+    { value: "planar-large", label: "Planar Large", description: "Thinks before it replies." },
+    { value: "planar-small", label: "Planar Small" },
   ]}
   model={model}
   onModelChange={setModel}
   effort={effort}
   onEffortChange={setEffort}
-  showEffort={model === "lumen-large"}
+  showEffort={model === "planar-large"}
 />`}
       extraHeadings={[
         { id: "effort", text: "Effort", level: 2 },

@@ -8,7 +8,7 @@ export default function AudioPlayerPage() {
   return (
     <ComponentDocs
       name="Audio Player"
-      description="An audio file in a Lumen card: art, title, play, a scrubber or a waveform, the time, speed, and mute."
+      description="An audio file in a Planar card: art, title, play, a scrubber or a waveform, the time, speed, and mute."
       preview={<AudioPlayerDemo />}
       usage={`import { AudioPlayer } from "@/components/ui/AudioPlayer"
 

@@ -3,7 +3,26 @@
   "title": "Queue",
   "type": "registry:ui",
   "internal": false,
-  "dependencies": [],
-  "registryDependencies": [],
-  "files": []
+  "dependencies": [
+    "@lucide/vue",
+    "reka-ui"
+  ],
+  "registryDependencies": [
+    "trace",
+    "utils"
+  ],
+  "files": [
+    {
+      "name": "queue/Queue.vue",
+      "content": "<script setup lang=\"ts\">\nimport { computed, type HTMLAttributes } from \"vue\"\nimport { ListTodo } from \"@lucide/vue\"\nimport { useForwardPropsEmits, type CollapsibleRootEmits, type CollapsibleRootProps } from \"reka-ui\"\n\nimport { Trace, TraceContent, TraceTrigger, type TraceStatus } from \"@/components/ui/trace\"\nimport QueueRow from \"./QueueRow.vue\"\nimport type { QueueItem } from \".\"\n\n/**\n * The agent's todo list: what is left on top, what is done folded below it,\n * struck through. A card Trace whose meta counts what remains.\n */\nconst props = withDefaults(\n  defineProps<\n    CollapsibleRootProps & {\n      title?: string\n      items: QueueItem[]\n      doneLabel?: (count: number) => string\n      class?: HTMLAttributes[\"class\"]\n    }\n  >(),\n  { title: \"To do\", doneLabel: (count: number) => `Done (${count})`, defaultOpen: true, open: undefined },\n)\nconst emits = defineEmits<CollapsibleRootEmits>()\n\ndefineSlots<{\n  /** Replaces the header label. */\n  title?: () => unknown\n  /** Replaces an item's title. */\n  item?: (props: { item: QueueItem }) => unknown\n}>()\n\nconst delegated = computed(() => {\n  const { class: _class, title: _title, items: _items, doneLabel: _doneLabel, ...rest } = props\n  return rest\n})\nconst forwarded = useForwardPropsEmits(delegated, emits)\n\nconst left = computed(() => props.items.filter((item) => item.status !== \"done\"))\nconst done = computed(() => props.items.filter((item) => item.status === \"done\"))\nconst status = computed<TraceStatus>(() =>\n  left.value.some((item) => item.status === \"running\") ? \"running\" : left.value.length === 0 ? \"done\" : \"pending\",\n)\n</script>\n\n<template>\n  <Trace data-slot=\"queue\" variant=\"card\" :status=\"status\" v-bind=\"forwarded\" :class=\"props.class\">\n    <TraceTrigger :show-status=\"false\">\n      <template #icon><ListTodo /></template>\n      <template #meta><span class=\"font-mono text-[11px]\">{{ left.length }} left</span></template>\n      <slot name=\"title\">{{ title }}</slot>\n    </TraceTrigger>\n    <TraceContent>\n      <ul class=\"m-0 flex list-none flex-col gap-1.5 p-3\">\n        <QueueRow v-for=\"item in left\" :key=\"item.id\" :item=\"item\">\n          <slot name=\"item\" :item=\"item\">{{ item.title }}</slot>\n        </QueueRow>\n      </ul>\n      <details v-if=\"done.length > 0\" class=\"group/queue-done border-t border-border\">\n        <summary\n          class=\"flex cursor-pointer list-none items-center gap-1.5 px-3 py-2 text-muted-foreground outline-none select-none hover:text-foreground focus-visible:bg-muted/50 [&::-webkit-details-marker]:hidden\"\n        >\n          {{ doneLabel(done.length) }}\n        </summary>\n        <ul class=\"m-0 flex list-none flex-col gap-1.5 px-3 pb-3\">\n          <QueueRow v-for=\"item in done\" :key=\"item.id\" :item=\"item\">\n            <slot name=\"item\" :item=\"item\">{{ item.title }}</slot>\n          </QueueRow>\n        </ul>\n      </details>\n    </TraceContent>\n  </Trace>\n</template>\n"
+    },
+    {
+      "name": "queue/QueueRow.vue",
+      "content": "<script setup lang=\"ts\">\nimport { TraceStatusIcon } from \"@/components/ui/trace\"\nimport { cn } from \"@/lib/utils\"\nimport type { QueueItem } from \".\"\n\ndefineProps<{ item: QueueItem }>()\n</script>\n\n<template>\n  <li data-slot=\"queue-item\" :data-status=\"item.status\" class=\"flex items-start gap-2\">\n    <span class=\"mt-0.5\">\n      <TraceStatusIcon :status=\"item.status\" />\n    </span>\n    <span\n      :class=\"\n        cn(\n          'min-w-0',\n          item.status === 'done' && 'text-muted-foreground line-through decoration-foreground/30',\n          item.status === 'pending' && 'text-foreground',\n          item.status === 'running' && 'shimmer',\n        )\n      \"\n    >\n      <slot>{{ item.title }}</slot>\n    </span>\n  </li>\n</template>\n"
+    },
+    {
+      "name": "queue/index.ts",
+      "content": "import type { TraceStatus } from \"@/components/ui/trace\"\n\nexport { default as Queue } from \"./Queue.vue\"\n\nexport type QueueItem = { id: string; title: string; status: TraceStatus }\n"
+    }
+  ]
 }

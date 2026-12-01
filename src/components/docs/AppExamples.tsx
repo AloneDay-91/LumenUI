@@ -43,10 +43,10 @@ Here is what is left before **v1.4.0** ships. Two items need you; the rest is au
 | Release PR | release-please | on merge |
 | Archive | you | after the tag |
 
-> Merging the release PR publishes \`@aloneday/lumenui\` to npm, so check the version first.
+> Merging the release PR publishes \`@aloneday/planarui\` to npm, so check the version first.
 
 \`\`\`bash
-npx @aloneday/lumenui@latest add markdown
+npx @aloneday/planarui@latest add markdown
 \`\`\`
 
 See the [release guide](/docs/changelog) for the full flow.`
@@ -441,7 +441,7 @@ export function OnboardingChecklistDemo() {
         {
           id: "cli",
           title: "Install the CLI",
-          description: "npx @aloneday/lumenui@latest init",
+          description: "npx @aloneday/planarui@latest init",
         },
         { id: "theme", title: "Pick a theme", description: "Open Customize to set colours, fonts, and radius." },
       ]}

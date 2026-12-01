@@ -73,7 +73,7 @@ async function getAudioPeaks(src: string, count = 64): Promise<number[]> {
 }
 
 /**
- * An audio file in a Lumen card: art, title, play, a scrubber or waveform,
+ * An audio file in a Planar card: art, title, play, a scrubber or waveform,
  * the time, speed, and mute. Space or K plays, arrows seek, M mutes.
  */
 function AudioPlayer({

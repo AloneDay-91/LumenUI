@@ -11,5 +11,7 @@ export default defineConfig({
       "@": fileURLToPath(new URL("./src", import.meta.url)),
     },
   },
+  // The examples use the site's images and videos (/images/…, /videos/…).
+  publicDir: "../public",
   server: { port: 5174 },
 })

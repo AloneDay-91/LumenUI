@@ -52,9 +52,9 @@ export default function ListComponentsPage() {
           </p>
           <CodeBlock
             language="bash"
-            code={`npx @aloneday/lumenui@latest add dialog
-npx @aloneday/lumenui@latest add input field select
-npx @aloneday/lumenui@latest add all`}
+            code={`npx @aloneday/planarui@latest add dialog
+npx @aloneday/planarui@latest add input field select
+npx @aloneday/planarui@latest add all`}
           />
           <p className="font-mono text-xs text-muted-foreground">
             {String(componentItems.length).padStart(2, "0")} components ·{" "}

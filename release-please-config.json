@@ -17,7 +17,7 @@
   ],
   "packages": {
     ".": {
-      "package-name": "design-system-lumenui",
+      "package-name": "design-system-planarui",
       "changelog-path": "CHANGELOG.md",
       "extra-files": [
         {

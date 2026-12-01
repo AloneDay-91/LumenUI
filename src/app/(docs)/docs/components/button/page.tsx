@@ -255,14 +255,14 @@ const labelId = React.useId()
               semantics — <code>role=&quot;button&quot;</code>, keyboard
               activation and the disabled state. Base UI needs{" "}
               <code>nativeButton=&#123;false&#125;</code> whenever the rendered
-              tag is not a <code>button</code>; the Lumen wrapper infers it, so
+              tag is not a <code>button</code>; the Planar wrapper infers it, so
               passing <code>render</code> is enough.
             </p>
             <Preview>
               <Button render={<div />}>Rendered as a div</Button>
             </Preview>
             <CodeBlock
-              code={`// Lumen infers nativeButton={false} from the render prop
+              code={`// Planar infers nativeButton={false} from the render prop
 <Button render={<div />}>Rendered as a div</Button>
 
 // explicit, and equivalent
@@ -329,7 +329,7 @@ const labelId = React.useId()
           <section className="space-y-4">
             <h2 id="cursor">Cursor</h2>
             <p>
-              Tailwind v4 ships buttons with <code>cursor: default</code>. Lumen
+              Tailwind v4 ships buttons with <code>cursor: default</code>. Planar
               restores the pointer in <code>globals.css</code> for buttons and
               for controls that are not native buttons: checkbox, switch, radio,
               menu item, option, tab, and range.

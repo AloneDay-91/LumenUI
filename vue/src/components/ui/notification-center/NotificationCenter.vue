@@ -29,7 +29,8 @@ const emit = defineEmits<{
 
 // React shows "Mark all as read" only when onMarkAllRead is passed: mirror that with the listener.
 const instance = getCurrentInstance()
-const hasMarkAllRead = computed(() => Boolean(instance?.vnode.props?.onMarkAllRead))
+// A function, not a computed: vnode props are not reactive, the template re-reads them on each render.
+const hasMarkAllRead = () => Boolean(instance?.vnode.props?.onMarkAllRead)
 
 const unread = computed(() => props.notifications.filter((item) => !item.read).length)
 const triggerLabel = computed(
@@ -66,7 +67,7 @@ const titleClass =
       <div class="flex items-center justify-between gap-2 border-b border-border px-4 py-2.5">
         <span class="text-sm font-medium">{{ labels.title ?? "Notifications" }}</span>
         <Button
-          v-if="unread > 0 && hasMarkAllRead"
+          v-if="unread > 0 && hasMarkAllRead()"
           variant="link"
           size="xs"
           class="h-auto text-xs"

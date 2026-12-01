@@ -1,4 +1,4 @@
-import { Skeleton } from "lumen-ui"
+import { Skeleton } from "planar-ui"
 
 export const TextLines = () => (
   <div className="w-full max-w-sm space-y-3">

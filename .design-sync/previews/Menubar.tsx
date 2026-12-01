@@ -1,4 +1,4 @@
-import { Button, Menu, MenuContent, MenuItem, MenuSeparator, MenuShortcut, MenuTrigger, Menubar } from "lumen-ui"
+import { Button, Menu, MenuContent, MenuItem, MenuSeparator, MenuShortcut, MenuTrigger, Menubar } from "planar-ui"
 
 export const Default = () => (
   <Menubar className="w-fit">

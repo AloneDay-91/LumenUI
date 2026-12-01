@@ -1,4 +1,4 @@
-import { Progress } from "lumen-ui"
+import { Progress } from "planar-ui"
 
 export const Default = () => <Progress className="w-56" value={42} aria-label="Upload" />
 

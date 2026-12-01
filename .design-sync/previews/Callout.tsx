@@ -1,5 +1,5 @@
 import { InfoIcon, TriangleAlertIcon } from "lucide-react"
-import { Callout, CalloutIcon, CalloutText } from "lumen-ui"
+import { Callout, CalloutIcon, CalloutText } from "planar-ui"
 
 const notice = "You will need admin privileges to install and access this application."
 

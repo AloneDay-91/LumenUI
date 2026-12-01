@@ -3,11 +3,11 @@ import { ref } from "vue"
 
 import { ModelSelector } from "@/components/ui/model-selector"
 
-const model = ref("lumen-large")
+const model = ref("planar-large")
 const effort = ref("medium")
 const models = [
-  { value: "lumen-large", label: "Lumen Large", description: "Best answers. Thinks before it replies." },
-  { value: "lumen-small", label: "Lumen Small", description: "Fast and cheap, for short tasks." },
+  { value: "planar-large", label: "Planar Large", description: "Best answers. Thinks before it replies." },
+  { value: "planar-small", label: "Planar Small", description: "Fast and cheap, for short tasks." },
 ]
 </script>
 
@@ -16,6 +16,6 @@ const models = [
     v-model:model="model"
     v-model:effort="effort"
     :models="models"
-    :show-effort="model === 'lumen-large'"
+    :show-effort="model === 'planar-large'"
   />
 </template>

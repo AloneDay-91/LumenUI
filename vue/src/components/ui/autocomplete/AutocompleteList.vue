@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { computed, inject, type HTMLAttributes } from "vue"
-import { AutocompleteViewport, useForwardProps, type AutocompleteViewportProps } from "reka-ui"
+import { AutocompleteViewport, useForwardProps, type ComboboxViewportProps } from "reka-ui"
 
 import { cn } from "@/lib/utils"
 import { autocompleteItemsKey } from "./context"
 
-const props = defineProps<AutocompleteViewportProps & { class?: HTMLAttributes["class"] }>()
+const props = defineProps<ComboboxViewportProps & { class?: HTMLAttributes["class"] }>()
 
 defineSlots<{
   /** With `items` on Autocomplete, called once per item (`v-slot="{ item }"`); otherwise plain content. */

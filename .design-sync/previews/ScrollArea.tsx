@@ -1,4 +1,4 @@
-import { Card, CardContent, ScrollArea, Separator } from "lumen-ui"
+import { Card, CardContent, ScrollArea, Separator } from "planar-ui"
 
 const tags = Array.from({ length: 24 }, (_, i) => `v1.${24 - i}.0`)
 
@@ -9,7 +9,7 @@ export const InCard = () => (
         <p className="text-sm leading-6">
           Inter, Fraunces, JetBrains Mono. Semantic tokens, pills, warm paper.
           Copy-paste, not a library. Base UI for behavior. CVA for variants. The
-          chrome stays Lumen.
+          chrome stays Planar.
         </p>
       </CardContent>
     </ScrollArea>

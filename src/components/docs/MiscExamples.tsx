@@ -113,7 +113,7 @@ export function VideoDemo() {
     () => true,
     () => false
   )
-  const name = mounted && resolvedTheme === "dark" ? "lumen-showcase-dark" : "lumen-showcase"
+  const name = mounted && resolvedTheme === "dark" ? "planar-showcase-dark" : "planar-showcase"
 
   return (
     <Video

@@ -1,5 +1,5 @@
 import { BoldIcon, ItalicIcon, LinkIcon, ListIcon, UnderlineIcon } from "lucide-react"
-import { Toolbar, ToolbarButton, ToolbarGroup, ToolbarSeparator } from "lumen-ui"
+import { Toolbar, ToolbarButton, ToolbarGroup, ToolbarSeparator } from "planar-ui"
 
 export const Default = () => (
   <Toolbar>

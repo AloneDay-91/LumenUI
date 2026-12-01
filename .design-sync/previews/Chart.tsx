@@ -1,7 +1,7 @@
-import { Chart, ChartGrid, ChartLegend, ChartTooltip, ChartXAxis, ChartYAxis, chartColor, Recharts } from "lumen-ui"
+import { Chart, ChartGrid, ChartLegend, ChartTooltip, ChartXAxis, ChartYAxis, chartColor, Recharts } from "planar-ui"
 
-// Recharts primitives come from the bundle's own copy (window.LumenUI.Recharts) -
-// a second copy can't see the Lumen wrappers' chart store.
+// Recharts primitives come from the bundle's own copy (window.PlanarUI.Recharts) -
+// a second copy can't see the Planar wrappers' chart store.
 const { Area, AreaChart, Bar, BarChart, Cell, Line, LineChart, Pie, PieChart } = Recharts
 
 const readers = [

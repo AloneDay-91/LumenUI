@@ -21,6 +21,7 @@ import {
   NavigationMenuViewport,
 } from "@/components/ui/NavigationMenu"
 import { navMenus } from "@/lib/nav-menus"
+import { IS_DEV_MODE } from "@/lib/site-mode"
 
 /** Wraps the page header so the navbar menu spans it. */
 export function DocsHeaderNav({ children }: { children: ReactNode }) {
@@ -64,6 +65,11 @@ export function DocsHeaderLinks() {
         </NavigationMenuItem>
       ))}
       <NavigationMenuItem>
+        <NavigationMenuLink render={<Link href="/blocks" />} variant="pill">
+          Blocks
+        </NavigationMenuLink>
+      </NavigationMenuItem>
+      <NavigationMenuItem>
         <NavigationMenuLink render={<Link href="/shaders" />} variant="pill">
           Shaders
         </NavigationMenuLink>
@@ -73,6 +79,18 @@ export function DocsHeaderLinks() {
           Customize
         </NavigationMenuLink>
       </NavigationMenuItem>
+      <NavigationMenuItem>
+        <NavigationMenuLink render={<Link href="/docs/mcp" />} variant="pill">
+          MCP
+        </NavigationMenuLink>
+      </NavigationMenuItem>
+      {!IS_DEV_MODE ? (
+        <NavigationMenuItem>
+          <NavigationMenuLink render={<Link href="/pricing" />} variant="pill">
+            Pricing
+          </NavigationMenuLink>
+        </NavigationMenuItem>
+      ) : null}
     </NavigationMenuList>
   )
 }

@@ -12,5 +12,5 @@ export function vueComponent(slug: string) {
 }
 
 export function vueInstallCommand(item: string) {
-  return `npx @aloneday/lumenui@latest add ${item} --framework vue`
+  return `npx @aloneday/planarui@latest add ${item} --framework vue`
 }

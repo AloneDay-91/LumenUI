@@ -5,14 +5,14 @@ import {
   PopoverDescription,
   PopoverTitle,
   PopoverTrigger,
-} from "lumen-ui"
+} from "planar-ui"
 
 export const Open = () => (
   <Popover defaultOpen>
     <PopoverTrigger render={<Button variant="outline" />}>Details</PopoverTrigger>
     <PopoverContent>
       <PopoverTitle>Dimensions</PopoverTitle>
-      <PopoverDescription>Width, height, and radius from Lumen tokens.</PopoverDescription>
+      <PopoverDescription>Width, height, and radius from Planar tokens.</PopoverDescription>
     </PopoverContent>
   </Popover>
 )

@@ -14,7 +14,7 @@ type SparklineProps = {
   labels?: string[]
   /** Visual representation of the series. */
   variant?: SparklineVariant
-  /** Semantic hue from the LumenUI palette. */
+  /** Semantic hue from the PlanarUI palette. */
   color?: SparklineColor
   /** Width of the sparkline in pixels or any CSS length. */
   width?: number | string
@@ -105,7 +105,7 @@ function buildPath(points: { x: number; y: number }[], smooth: boolean): string 
 
 /**
  * Lightweight inline SVG sparkline supporting line, area, and bar variants
- * with semantic LumenUI hues and interactive point readout.
+ * with semantic PlanarUI hues and interactive point readout.
  */
 function Sparkline({
   data,

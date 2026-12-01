@@ -26,7 +26,7 @@ const panels = [
       {
         href: "/docs",
         title: "Introduction",
-        description: "What Lumen is, and who it is for.",
+        description: "What Planar is, and who it is for.",
       },
       {
         href: "/docs/installation",

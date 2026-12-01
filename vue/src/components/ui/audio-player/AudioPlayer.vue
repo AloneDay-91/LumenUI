@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils"
 import { formatTime, type AudioPlayerProps } from "./utils"
 
 /**
- * An audio file in a Lumen card: art, title, play, a scrubber or waveform,
+ * An audio file in a Planar card: art, title, play, a scrubber or waveform,
  * the time, speed, and mute. Space or K plays, arrows seek, M mutes.
  *
  * Other attributes (src, preload, muted, loop, crossorigin…) and listeners go

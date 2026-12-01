@@ -45,7 +45,7 @@ export const navMenus: NavMenu[] = [
     featured: {
       title: "Get started",
       items: [
-        { href: "/docs", label: "Introduction", description: "What Lumen is, and who it is for." },
+        { href: "/docs", label: "Introduction", description: "What Planar is, and who it is for." },
         { href: "/docs/installation", label: "Installation", description: "Add the components to a React app." },
         { href: "/docs/choose", label: "Choose a component", description: "Find the right piece for the job." },
         { href: "/docs/shadcn", label: "From shadcn", description: "Move an existing project across." },
@@ -66,7 +66,7 @@ export const navMenus: NavMenu[] = [
         title: "Recipes",
         items: [
           { href: "/docs/recipes/form", label: "Form", description: "Fields, validation, and submit." },
-          { href: "/docs/recipes/settings", label: "Settings", description: "A settings page built from Lumen." },
+          { href: "/docs/recipes/settings", label: "Settings", description: "A settings page built from Planar." },
         ],
       },
       {

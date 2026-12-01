@@ -1,10 +1,10 @@
 {
-  "name": "@aloneday/lumenui",
-  "version": "1.4.2",
-  "description": "Copy Lumen UI components into your project.",
+  "name": "@aloneday/planarui",
+  "version": "1.5.0",
+  "description": "Copy Planar UI components into your project.",
   "type": "module",
   "bin": {
-    "lumenui": "bin/lumenui.js"
+    "planarui": "bin/planarui.js"
   },
   "files": [
     "bin",

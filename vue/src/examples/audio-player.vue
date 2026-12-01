@@ -3,7 +3,7 @@ import { onMounted, ref } from "vue"
 import { Music } from "@lucide/vue"
 import { AudioPlayer, getAudioPeaks } from "@/components/ui/audio-player"
 
-const THEME = "/video/lumen-theme.mp3"
+const THEME = "/video/planar-theme.mp3"
 const peaks = ref<number[]>()
 
 onMounted(() => {
@@ -17,7 +17,7 @@ onMounted(() => {
   <AudioPlayer
     :src="THEME"
     preload="metadata"
-    title="Lumen theme"
+    title="Planar theme"
     description="Showcase soundtrack"
     :peaks="peaks"
     class="max-w-md"

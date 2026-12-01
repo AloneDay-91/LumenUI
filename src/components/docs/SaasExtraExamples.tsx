@@ -352,7 +352,7 @@ const ACTIVITY_EVENTS: ActivityEvent[] = [
     timestamp: "14m ago",
     actor: { name: "Sam Lee", initials: "SL" },
     action: "deployed",
-    target: "lumen-web@v1.4.2",
+    target: "planar-web@v1.4.2",
     category: "Deployments",
     tone: "jade",
     icon: <RocketIcon />,

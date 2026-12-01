@@ -9,7 +9,7 @@ import {
     <Banner variant="new">
       <BannerIndicator />
       <BannerContent>
-        <BannerTitle>Lumen 1.1 is out</BannerTitle>
+        <BannerTitle>Planar 1.1 is out</BannerTitle>
         <BannerDescription>thirteen new components and status toasts.</BannerDescription>
       </BannerContent>
       <BannerAction href="/docs/changelog">Changelog</BannerAction>

@@ -1,5 +1,5 @@
 import { CopyIcon, SearchIcon } from "lucide-react"
-import { Button, Kbd, Tooltip, TooltipContent, TooltipTrigger } from "lumen-ui"
+import { Button, Kbd, Tooltip, TooltipContent, TooltipTrigger } from "planar-ui"
 
 export const Open = () => (
   <div className="flex items-center justify-center" style={{ minHeight: 240 }}>

@@ -1,6 +1,6 @@
-# Lumen UI for Vue
+# Planar UI for Vue
 
-Vue 3 sources of the Lumen components, built on [Reka UI](https://reka-ui.com/). The CLI copies them into an app with `lumenui add <name> --framework vue`; `npm run registry` at the repo root turns this folder into `cli/registry/registry-vue.json` and `public/r/vue`.
+Vue 3 sources of the Planar components, built on [Reka UI](https://reka-ui.com/). The CLI copies them into an app with `planarui add <name> --framework vue`; `npm run registry` at the repo root turns this folder into `cli/registry/registry-vue.json` and `public/r/vue`.
 
 ```bash
 npm install
@@ -9,7 +9,7 @@ npm run typecheck  # vue-tsc
 npm run build
 ```
 
-`src/globals.css` is generated from `src/lib/lumen-css.ts` before each script, so the playground uses the stylesheet the CLI installs.
+`src/globals.css` is generated from `src/lib/planar-css.ts` before each script, so the playground uses the stylesheet the CLI installs.
 
 ## Examples
 

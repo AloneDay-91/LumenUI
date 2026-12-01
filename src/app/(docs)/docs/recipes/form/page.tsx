@@ -12,7 +12,7 @@ import {
 } from "@/components/ui/Field"
 import { Form } from "@/components/ui/Form"
 
-const command = "npx @aloneday/lumenui@latest add form field button"
+const command = "npx @aloneday/planarui@latest add form field button"
 
 export default function FormRecipePage() {
   return (

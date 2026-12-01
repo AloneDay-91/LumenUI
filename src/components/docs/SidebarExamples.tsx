@@ -305,7 +305,7 @@ function AccountButton({ menu = false }: { menu?: boolean }) {
       <Avatar>
         <AvatarFallback className="bg-primary text-primary-foreground">AM</AvatarFallback>
       </Avatar>
-      <TwoLines title="Alex Martin" detail="alex@lumen.dev" />
+      <TwoLines title="Alex Martin" detail="alex@planar.dev" />
       <ChevronsUpDownIcon />
     </>
   )

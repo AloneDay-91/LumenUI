@@ -12,7 +12,7 @@ const rows = [
 
 <template>
   <Table>
-    <TableCaption>Recent Lumen releases.</TableCaption>
+    <TableCaption>Recent Planar releases.</TableCaption>
     <TableHeader>
       <TableRow>
         <TableHead class="w-[1%] whitespace-nowrap">Version</TableHead>

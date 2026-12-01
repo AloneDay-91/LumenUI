@@ -16,7 +16,7 @@ export type SiteSearchItem = {
 const sitePages: Omit<SiteSearchItem, "id">[] = [
   {
     title: "Home",
-    description: "Lumen UI landing page — copy-paste components for your app.",
+    description: "Planar UI landing page — copy-paste components for your app.",
     href: "/",
     category: "pages",
     keywords: "landing marketing home start welcome",
@@ -194,7 +194,7 @@ const STOP_WORDS = new Set([
   "site",
   "docs",
   "documentation",
-  "lumen",
+  "planar",
   // FR
   "un",
   "une",
@@ -315,7 +315,7 @@ const STOP_WORDS = new Set([
   "system",
   "systeme",
   "système",
-  "lumenui",
+  "planarui",
   "that",
   "those",
   "these",
@@ -642,7 +642,7 @@ export function searchSite(query: string, limit = 5): SiteSearchHit[] {
   return hits.slice(0, limit)
 }
 
-export type AskLumenReply = {
+export type AskPlanarReply = {
   text: string
   hits: SiteSearchHit[]
   suggestions?: string[]
@@ -679,7 +679,7 @@ function findByHref(href: string) {
   return siteSearchIndex.find((item) => item.href === href)
 }
 
-export function answerAskLumen(query: string): AskLumenReply {
+export function answerAskPlanar(query: string): AskPlanarReply {
   const trimmed = query.trim()
   if (!trimmed) {
     return {

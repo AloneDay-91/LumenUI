@@ -1,9 +1,9 @@
 {
-  "name": "lumenui-vue",
+  "name": "planarui-vue",
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "description": "Vue 3 sources of Lumen UI (Reka UI). The CLI copies these files with --framework vue; the playground renders every component.",
+  "description": "Vue 3 sources of Planar UI (Reka UI). The CLI copies these files with --framework vue; the playground renders every component.",
   "scripts": {
     "predev": "node scripts/sync-css.mjs",
     "dev": "vite",

@@ -35,7 +35,10 @@ const scores = computed(() => {
   const map = new Map<string, number>()
   const filter = props.filter ?? defaultCommandFilter
   for (const [id, entry] of items) {
-    map.set(id, !props.shouldFilter || !search.value ? 1 : filter(entry.value, search.value, entry.keywords))
+    map.set(
+      id,
+      !props.shouldFilter || !search.value || entry.pending ? 1 : filter(entry.value, search.value, entry.keywords),
+    )
   }
   return map
 })

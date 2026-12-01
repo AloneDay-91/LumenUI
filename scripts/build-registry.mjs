@@ -8,7 +8,7 @@ const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..")
 const registry = buildRegistry({
   uiDir: path.join(root, "src/components/ui"),
   utilsFile: path.join(root, "src/lib/utils.ts"),
-  cssFile: path.join(root, "src/lib/lumen-css.ts"),
+  cssFile: path.join(root, "src/lib/planar-css.ts"),
 })
 
 const cliRegistry = path.join(root, "cli/registry")
@@ -58,7 +58,7 @@ for (const item of Object.values(registry.items)) {
 const vueRegistry = buildVueRegistry({
   uiDir: path.join(root, "vue/src/components/ui"),
   utilsFile: path.join(root, "vue/src/lib/utils.ts"),
-  cssFile: path.join(root, "src/lib/lumen-css.ts"),
+  cssFile: path.join(root, "src/lib/planar-css.ts"),
 })
 writeFileSync(path.join(cliRegistry, "registry-vue.json"), `${JSON.stringify(vueRegistry)}\n`)
 

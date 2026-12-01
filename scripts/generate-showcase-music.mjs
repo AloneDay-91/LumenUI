@@ -20,7 +20,7 @@ const BPM = 240 / BAR
 const TOTAL_BARS = 35
 const SECONDS = Number(process.argv[2] ?? Math.ceil(TOTAL_BARS * BAR))
 const N = Math.ceil(SECONDS * RATE)
-const OUT = path.join(process.cwd(), "public/video/lumen-theme.mp3")
+const OUT = path.join(process.cwd(), "public/video/planar-theme.mp3")
 
 const left = new Float32Array(N)
 const right = new Float32Array(N)
@@ -38,7 +38,7 @@ const noise = () => {
 }
 
 /**
- * Exact slide downbeat bars from LumenShowcase:
+ * Exact slide downbeat bars from PlanarShowcase:
  *   0: Intro (3) | 3: System (2) | 5: Roster DROP (3) | 8: Extended (3) |
  *   11: Forms (3) | 14: Shaders (3) | 17: CLI (3) | 20: Prompt (4) |
  *   24: Agent (3) | 27: Models CLIMAX (3) | 30: Copy-paste BREAKDOWN (3) | 33: Lockup (2)
@@ -359,7 +359,7 @@ function scheduleTyping(startSec, durationSec, count, gain = 0.11) {
 
 // SaasForms (bar 11): CreditCardInput typing digits
 scheduleTyping(11 * BAR + 0.35, 2.35, 22, 0.12)
-// CliFramework (bar 17): Terminal typing `npx lumenui add...`
+// CliFramework (bar 17): Terminal typing `npx planarui add...`
 scheduleTyping(17 * BAR + 0.95, 1.15, 18, 0.13)
 // PromptSend (bar 20): PromptInput typing brief
 scheduleTyping(20 * BAR + 0.95, 2.95, 28, 0.12)
@@ -604,8 +604,8 @@ for (let i = 0; i < N * 2; i++) {
   )
 }
 
-const dir = mkdtempSync(path.join(tmpdir(), "lumen-theme-"))
-const wavPath = path.join(dir, "lumen-theme.wav")
+const dir = mkdtempSync(path.join(tmpdir(), "planar-theme-"))
+const wavPath = path.join(dir, "planar-theme.wav")
 writeFileSync(wavPath, wav)
 mkdirSync(path.dirname(OUT), { recursive: true })
 

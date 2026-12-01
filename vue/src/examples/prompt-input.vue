@@ -6,10 +6,10 @@ import { ModelSelector } from "@/components/ui/model-selector"
 import { PromptInput, PromptInputSubmit, PromptInputTextarea, PromptInputToolbar } from "@/components/ui/prompt-input"
 
 const models = [
-  { value: "lumen-large", label: "Lumen Large" },
-  { value: "lumen-small", label: "Lumen Small" },
+  { value: "planar-large", label: "Planar Large" },
+  { value: "planar-small", label: "Planar Small" },
 ]
-const model = ref("lumen-large")
+const model = ref("planar-large")
 const effort = ref("medium")
 </script>
 

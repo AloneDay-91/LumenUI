@@ -7,7 +7,7 @@ export default function VideoPage() {
   return (
     <ComponentDocs
       name="Video"
-      description="A video with Lumen controls over the picture in place of the browser's: a thin buffered scrubber, play, the time, volume, captions, speed, picture-in-picture, and fullscreen."
+      description="A video with Planar controls over the picture in place of the browser's: a thin buffered scrubber, play, the time, volume, captions, speed, picture-in-picture, and fullscreen."
       preview={<VideoDemo />}
       usage={`import { Video } from "@/components/ui/Video"
 

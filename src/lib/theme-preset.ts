@@ -38,8 +38,48 @@ export type ThemePreset = {
   system?: ThemeSystem
 }
 
-/** The Lumen theme: white paper, a blue primary, and a tight radius. */
+/** The Planar theme: white paper, black/white monochrome primary, and a tight radius. */
 export const defaultPreset: ThemePreset = {
+  light: {
+    background: "#ffffff",
+    foreground: "#1c1c1c",
+    card: "#fafafa",
+    "card-foreground": "#1c1c1c",
+    primary: "#111111",
+    "primary-foreground": "#ffffff",
+    secondary: "#f5f5f5",
+    "secondary-foreground": "#262626",
+    muted: "#f5f5f5",
+    "muted-foreground": "#696969",
+    destructive: "#dc3d43",
+    border: "#e5e5e5",
+    ring: "#a3a3a3",
+  },
+  dark: {
+    background: "#111111",
+    foreground: "#fafafa",
+    card: "#171717",
+    "card-foreground": "#fafafa",
+    primary: "#ffffff",
+    "primary-foreground": "#111111",
+    secondary: "#333333",
+    "secondary-foreground": "#fafafa",
+    muted: "#333333",
+    "muted-foreground": "#a3a3a3",
+    destructive: "#e5484d",
+    border: "#2e2e2e",
+    ring: "#737373",
+  },
+  radius: 0.15,
+  fontSize: 16,
+  sans: "inter",
+  heading: "sans",
+  mono: "jetbrains",
+  shadow: "soft",
+}
+
+/** The blue Planar palette: white paper, a cobalt blue primary, and a tight radius. */
+export const cobaltPreset: ThemePreset = {
   light: {
     background: "#ffffff",
     foreground: "#1c1c1c",
@@ -78,7 +118,7 @@ export const defaultPreset: ThemePreset = {
   shadow: "soft",
 }
 
-/** The first Lumen theme: warm paper, a black primary, and a softer radius. */
+/** The first Planar theme: warm paper, a black primary, and a softer radius. */
 export const paperPreset: ThemePreset = {
   light: {
     background: "#fcfbf8",
@@ -166,11 +206,56 @@ export const medusaPreset: ThemePreset = {
   system: "medusa",
 }
 
+/**
+ * Polar: restrained, monochrome finance palette built on pure white, near-black ink,
+ * a single #090909 accent, #6b6b6b muted text, #dedede hairlines, and flat surfaces.
+ */
+export const polarPreset: ThemePreset = {
+  light: {
+    background: "#ffffff",
+    foreground: "#111111",
+    card: "#ffffff",
+    "card-foreground": "#111111",
+    primary: "#090909",
+    "primary-foreground": "#ffffff",
+    secondary: "#f5f5f5",
+    "secondary-foreground": "#111111",
+    muted: "#f2f2f2",
+    "muted-foreground": "#6b6b6b",
+    destructive: "#d92d20",
+    border: "#dedede",
+    ring: "#090909",
+  },
+  dark: {
+    background: "#090909",
+    foreground: "#f5f5f5",
+    card: "#111111",
+    "card-foreground": "#f5f5f5",
+    primary: "#ffffff",
+    "primary-foreground": "#090909",
+    secondary: "#1c1c1c",
+    "secondary-foreground": "#f5f5f5",
+    muted: "#1a1a1a",
+    "muted-foreground": "#949494",
+    destructive: "#ef4444",
+    border: "#262626",
+    ring: "#ffffff",
+  },
+  radius: 0.5,
+  fontSize: 16,
+  sans: "inter",
+  heading: "sans",
+  mono: "jetbrains",
+  shadow: "none",
+}
+
 /** The presets Customize offers as starting points. */
 export const themePresets = [
-  { id: "lumen", name: "Lumen", preset: defaultPreset },
+  { id: "planar", name: "Planar", preset: defaultPreset },
+  { id: "cobalt", name: "Cobalt", preset: cobaltPreset },
   { id: "paper", name: "Paper", preset: paperPreset },
   { id: "medusa", name: "Medusa", preset: medusaPreset },
+  { id: "polar", name: "Polar", preset: polarPreset },
 ] as const
 
 export type ThemePresetId = (typeof themePresets)[number]["id"]
@@ -189,8 +274,8 @@ export function isSamePreset(a: ThemePreset, b: ThemePreset) {
   )
 }
 
-const PRESET_START = "/* lumen-preset:start */"
-const PRESET_END = "/* lumen-preset:end */"
+const PRESET_START = "/* planar-preset:start */"
+const PRESET_END = "/* planar-preset:end */"
 
 function fontSans(id: SansFont) {
   switch (id) {
@@ -648,7 +733,7 @@ ${PRESET_END}
 `
 }
 
-export const PRESET_COMMAND = "npx @aloneday/lumenui@latest preset lumen-preset.css"
+export const PRESET_COMMAND = "npx @aloneday/planarui@latest preset planar-preset.css"
 
 const SAFE_COLOR = /^[#a-zA-Z0-9.,%()\s/+-]+$/
 

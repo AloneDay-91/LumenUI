@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { computed, type HTMLAttributes } from "vue"
-import { DrawerBackdrop, type DrawerBackdropProps } from "reka-ui"
+import { DrawerBackdrop, type DrawerOverlayProps } from "reka-ui"
 
 import { cn } from "@/lib/utils"
 import { backdropClassName } from "@/components/ui/styles"
 
-const props = defineProps<DrawerBackdropProps & { class?: HTMLAttributes["class"] }>()
+const props = defineProps<DrawerOverlayProps & { class?: HTMLAttributes["class"] }>()
 
 const delegated = computed(() => {
   const { class: _class, ...rest } = props

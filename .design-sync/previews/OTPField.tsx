@@ -1,4 +1,4 @@
-import { Label, OTPField, OTPFieldInput, OTPFieldSeparator } from "lumen-ui"
+import { Label, OTPField, OTPFieldInput, OTPFieldSeparator } from "planar-ui"
 
 export const Default = () => (
   <OTPField length={6}>
@@ -32,6 +32,6 @@ export const WithLabel = () => (
       <OTPFieldInput />
       <OTPFieldInput />
     </OTPField>
-    <p className="text-xs text-muted-foreground">Sent to e••••@lumen.dev</p>
+    <p className="text-xs text-muted-foreground">Sent to e••••@planar.dev</p>
   </div>
 )

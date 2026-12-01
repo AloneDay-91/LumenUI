@@ -16,6 +16,8 @@ const nextConfig: NextConfig = {
     "/llms.txt": docsSources,
     "/llms-full.txt": docsSources,
     "/md/**": docsSources,
+    "/blocks": ["./src/components/pro/**/*"],
+    "/api/registry/pro/**": ["./src/components/pro/**/*"],
   },
   async redirects() {
     return [
@@ -42,6 +44,11 @@ const nextConfig: NextConfig = {
       {
         source: "/themes",
         destination: "/docs/styles",
+        permanent: false,
+      },
+      {
+        source: "/pro",
+        destination: "/blocks",
         permanent: false,
       },
     ]

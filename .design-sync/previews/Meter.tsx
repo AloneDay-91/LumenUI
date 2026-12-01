@@ -1,4 +1,4 @@
-import { Meter } from "lumen-ui"
+import { Meter } from "planar-ui"
 
 export const Default = () => <Meter className="w-56" value={64} max={100} aria-label="Storage used" />
 

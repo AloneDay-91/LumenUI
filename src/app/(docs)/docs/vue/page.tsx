@@ -68,7 +68,7 @@ export default function VuePage() {
         <PageIntro
           eyebrow="Frameworks"
           title="Vue"
-          description="Lumen also ships as Vue 3 single-file components built on Reka UI. Same tokens, same stylesheet, same class names: a Vue app and a React app look the same."
+          description="Planar also ships as Vue 3 single-file components built on Reka UI. Same tokens, same stylesheet, same class names: a Vue app and a React app look the same."
         />
 
         <section className="space-y-4">
@@ -101,13 +101,13 @@ export default function VuePage() {
             language="bash"
             code={`npm create vue@latest my-app -- --typescript
 cd my-app
-npx @aloneday/lumenui@latest init --framework vue
-npx @aloneday/lumenui@latest add button dialog select`}
+npx @aloneday/planarui@latest init --framework vue
+npx @aloneday/planarui@latest add button dialog select`}
           />
           <p>
-            <code>init</code> writes <code>lumen.json</code> with{" "}
+            <code>init</code> writes <code>planar.json</code> with{" "}
             <code>{`"framework": "vue"`}</code>, <code>src/lib/utils.ts</code>,
-            and <code>postcss.config.mjs</code>. It puts the Lumen stylesheet in{" "}
+            and <code>postcss.config.mjs</code>. It puts the Planar stylesheet in{" "}
             <code>src/assets/main.css</code> (or <code>src/style.css</code> in the
             plain Vite template), which <code>main.ts</code> already imports. The
             previous file is kept as <code>.bak</code>.

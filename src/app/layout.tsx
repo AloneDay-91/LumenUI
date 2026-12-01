@@ -1,11 +1,17 @@
 import type { Metadata } from "next"
 import type { ReactNode } from "react"
-import { Fraunces, Inter, JetBrains_Mono } from "next/font/google"
+import {
+  Fraunces,
+  Instrument_Sans,
+  Inter,
+  Inter_Tight,
+  JetBrains_Mono,
+} from "next/font/google"
+import Script from "next/script"
 
 import { LogoSprite } from "@/components/LogoSprite"
 import { Analytics } from "@/components/Analytics"
 import { ThemeProvider } from "@/components/ThemeProvider"
-import { UpdateBanner } from "@/components/UpdateBanner"
 import { SITE_URL } from "@/lib/site"
 import { getUpdateBannerBootstrap } from "@/lib/update-banner"
 import { cn } from "@/lib/utils"
@@ -27,11 +33,22 @@ const jetbrains = JetBrains_Mono({
   variable: "--font-jetbrains",
 })
 
+/** The wordmark face of the logo kit (Pétales): Inter Tight Regular. */
+const interTight = Inter_Tight({
+  subsets: ["latin"],
+  variable: "--font-inter-tight",
+})
+
+const instrumentSans = Instrument_Sans({
+  subsets: ["latin"],
+  variable: "--font-instrument-sans",
+})
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Lumen UI",
-    template: "%s · Lumen UI",
+    default: "Planar UI",
+    template: "%s · Planar UI",
   },
   description: "Copy-paste design system. Components built on Base UI.",
 }
@@ -48,14 +65,16 @@ export default function RootLayout({
       className={cn(
         inter.variable,
         fraunces.variable,
-        jetbrains.variable
+        jetbrains.variable,
+        instrumentSans.variable,
+        interTight.variable
       )}
       data-scroll-behavior="smooth"
     >
       <body className="min-h-dvh bg-background font-sans text-foreground antialiased">
-        <script
-          dangerouslySetInnerHTML={{ __html: getUpdateBannerBootstrap() }}
-        />
+        <Script id="planar-update-banner" strategy="beforeInteractive">
+          {getUpdateBannerBootstrap()}
+        </Script>
         <LogoSprite />
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <a
@@ -65,7 +84,6 @@ export default function RootLayout({
             Skip to content
           </a>
           <div className="root min-h-dvh">
-            <UpdateBanner />
             {children}
           </div>
         </ThemeProvider>

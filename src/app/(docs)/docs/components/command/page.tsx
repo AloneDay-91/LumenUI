@@ -159,7 +159,7 @@ import { Kbd } from "@/components/ui/Kbd"
         <section className="space-y-4">
           <h2 id="dialog">Command palette</h2>
           <p>
-            <code>CommandDialog</code> wraps the menu in the Lumen{" "}
+            <code>CommandDialog</code> wraps the menu in the Planar{" "}
             <code>Dialog</code>. Bind it to <code>⌘K</code> for a global
             palette.
           </p>

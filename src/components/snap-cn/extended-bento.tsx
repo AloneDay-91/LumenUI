@@ -24,7 +24,7 @@ const UPTIME_DAYS = Array.from({ length: 28 }, (_, i) => ({
 }))
 
 /**
- * Extended SaaS & Data Bento: built strictly with LumenUI Card, Badge,
+ * Extended SaaS & Data Bento: built strictly with PlanarUI Card, Badge,
  * Sparkline, UptimeBar, UsageMeter, AttachmentList, and Attachment components.
  */
 export function ExtendedBento() {

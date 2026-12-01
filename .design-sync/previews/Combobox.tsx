@@ -1,4 +1,4 @@
-import { Combobox, ComboboxContent, ComboboxEmpty, ComboboxInput, ComboboxItem, ComboboxList, Label } from "lumen-ui"
+import { Combobox, ComboboxContent, ComboboxEmpty, ComboboxInput, ComboboxItem, ComboboxList, Label } from "planar-ui"
 
 const components = ["Button", "Input", "Select", "Dialog", "Tooltip", "Popover"]
 

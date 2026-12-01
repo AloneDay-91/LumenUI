@@ -15,12 +15,12 @@ const REST = { dark: 0.16, light: 0.22 }
 /** A pale blue on the dark theme, a deeper one that still shows on the light theme. */
 const TINT_COLOR = { dark: "rgb(175, 205, 255)", light: "rgb(40, 100, 220)" }
 const TINT = 0.4
-const WORD = "Lumen UI"
+const WORD = "Planar"
 
 type Dot = { ox: number; oy: number; x: number; y: number; vx: number; vy: number; p: number }
 
 /**
- * "Lumen UI" set very large at the bottom of the footer, drawn in small faint dots.
+ * "Planar" set very large at the bottom of the footer, drawn in small faint dots.
  * The pointer pushes the dots near it away; they spring back once it leaves.
  * With reduced motion nothing moves. Decorative: hidden from assistive tech.
  */
@@ -182,7 +182,7 @@ export function FooterWordmark() {
     >
       <div
         ref={word}
-        className="-translate-x-[0.045em] font-heading leading-none font-medium tracking-[-0.05em] whitespace-nowrap text-foreground/6 select-none"
+        className="-translate-x-[0.045em] font-logo leading-none font-normal tracking-[-0.05em] whitespace-nowrap text-foreground/6 select-none"
       >
         {WORD}
       </div>

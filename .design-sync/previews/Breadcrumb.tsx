@@ -7,7 +7,7 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
-} from "lumen-ui"
+} from "planar-ui"
 
 export const Default = () => (
   <Breadcrumb>

@@ -25,8 +25,8 @@ const props = withDefaults(
     defaultCompleted?: string[]
     /** Start unfolded. */
     defaultOpen?: boolean
-    /** Shows a close button that emits dismiss. Defaults to on when a @dismiss listener is set. */
-    dismissible?: boolean
+    /** Shows a close button; hide the checklist here. Bind it as @dismiss. */
+    onDismiss?: () => void
     /** The circles toggle steps. Turn off when your app marks them done. */
     allowManualCheck?: boolean
     labels?: OnboardingChecklistLabels
@@ -37,17 +37,14 @@ const props = withDefaults(
     completed: undefined,
     defaultCompleted: () => [],
     defaultOpen: true,
-    dismissible: undefined,
+    onDismiss: undefined,
     allowManualCheck: true,
     labels: () => ({}),
-    // Vue casts a missing boolean to false; keep it undefined so the listener can decide.
   }
 )
 
 const emit = defineEmits<{
   "update:completed": [completed: string[]]
-  /** Hide the checklist here. */
-  dismiss: []
 }>()
 
 defineSlots<{
@@ -59,18 +56,6 @@ defineSlots<{
   "step-action"?: (props: { step: ChecklistStep; done: boolean; open: boolean }) => unknown
 }>()
 const slots = useSlots()
-
-// A dismiss listener shows the close button, like onDismiss does in React.
-const attrsHaveDismiss = computed(() => {
-  const instanceProps = getCurrentVNodeProps()
-  return !!instanceProps?.onDismiss
-})
-import { getCurrentInstance } from "vue"
-function getCurrentVNodeProps() {
-  return currentInstance?.vnode.props as Record<string, unknown> | null | undefined
-}
-const currentInstance = getCurrentInstance()
-const showDismiss = computed(() => props.dismissible ?? attrsHaveDismiss.value)
 
 const uncontrolled = ref<string[]>(props.defaultCompleted)
 const completed = computed(() => props.completed ?? uncontrolled.value)
@@ -132,12 +117,12 @@ const stepTitleClassName =
           </Button>
         </CollapsibleTrigger>
         <Button
-          v-if="showDismiss"
+          v-if="props.onDismiss"
           variant="ghost"
           size="icon-sm"
           :aria-label="labels.dismiss ?? 'Dismiss'"
           class="text-muted-foreground"
-          @click="emit('dismiss')"
+          @click="props.onDismiss?.()"
         >
           <X />
         </Button>

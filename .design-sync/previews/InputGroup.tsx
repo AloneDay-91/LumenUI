@@ -1,5 +1,5 @@
 import { MailIcon, SearchIcon } from "lucide-react"
-import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from "lumen-ui"
+import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from "planar-ui"
 
 export const Default = () => (
   <div className="w-full max-w-sm">
@@ -29,7 +29,7 @@ export const Domain = () => (
       <InputGroupAddon>
         <InputGroupText>https://</InputGroupText>
       </InputGroupAddon>
-      <InputGroupInput defaultValue="ui.lumen.dev" />
+      <InputGroupInput defaultValue="ui.planar.dev" />
     </InputGroup>
   </div>
 )
@@ -42,7 +42,7 @@ export const BothSides = () => (
       </InputGroupAddon>
       <InputGroupInput placeholder="team" />
       <InputGroupAddon align="end">
-        <InputGroupText>@lumen.dev</InputGroupText>
+        <InputGroupText>@planar.dev</InputGroupText>
       </InputGroupAddon>
     </InputGroup>
   </div>

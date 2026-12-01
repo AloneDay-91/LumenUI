@@ -1,10 +1,12 @@
 import Link from "next/link"
 
+import { CookiePreferencesButton } from "@/components/CookieBanner"
 import { FooterWordmark } from "@/components/marketing/FooterWordmark"
 import { SiteLogo } from "@/components/marketing/SiteLogo"
 import { ThemeToggle } from "@/components/ui/ThemeToggle"
 import { buttonVariants } from "@/components/ui/button-variants"
 import { formatDocsVersion, GITHUB_URL, LANDING_MAX_WIDTH } from "@/lib/site"
+import { IS_DEV_MODE } from "@/lib/site-mode"
 import { cn } from "@/lib/utils"
 
 const columns = [
@@ -37,6 +39,15 @@ const columns = [
       { href: "/docs/shadcn", label: "From shadcn" },
       { href: "/docs/recipes/form", label: "Form recipe" },
       { href: "/docs/recipes/settings", label: "Settings recipe" },
+    ],
+  },
+  {
+    title: "Legal",
+    links: [
+      { href: "/legal", label: "Legal notice" },
+      { href: "/terms", label: "Terms & conditions" },
+      { href: "/privacy", label: "Privacy policy" },
+      ...(IS_DEV_MODE ? [] : [{ href: "/pricing", label: "Pricing" }]),
     ],
   },
 ]
@@ -73,7 +84,7 @@ export function Footer() {
         </div>
         <nav
           aria-label="Footer"
-          className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-[repeat(3,11rem)]"
+          className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-[repeat(4,9.5rem)]"
         >
           {columns.map((column) => (
             <div key={column.title} className="flex flex-col gap-3.5 text-sm">
@@ -83,6 +94,7 @@ export function Footer() {
                   {link.label}
                 </Link>
               ))}
+              {column.title === "Legal" ? <CookiePreferencesButton /> : null}
             </div>
           ))}
         </nav>
@@ -92,7 +104,7 @@ export function Footer() {
       </div>
       <div className="absolute inset-x-0 bottom-0 z-10 flex items-center justify-between gap-4 px-4 pb-4 text-xs text-muted-foreground">
         <span className="flex items-center gap-2">
-          <span>© {new Date().getFullYear()} Lumen UI</span>
+          <span>© {new Date().getFullYear()} Planar UI</span>
           <span className="font-mono">{formatDocsVersion()}</span>
         </span>
         <ThemeToggle />

@@ -1,4 +1,4 @@
-import { Checkbox, Label } from "lumen-ui"
+import { Checkbox, Label } from "planar-ui"
 
 export const Default = () => (
   <Label className="gap-2">

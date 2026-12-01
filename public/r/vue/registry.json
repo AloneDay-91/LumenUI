@@ -1,5 +1,5 @@
 {
-  "name": "lumen",
+  "name": "planar",
   "framework": "vue",
   "items": [
     {
@@ -10,6 +10,16 @@
         "reka-ui"
       ],
       "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "activity-feed",
+      "title": "Activity Feed",
+      "dependencies": [],
+      "registryDependencies": [
+        "avatar",
+        "badge",
         "utils"
       ]
     },
@@ -35,10 +45,37 @@
       ]
     },
     {
+      "name": "api-key-field",
+      "title": "Api Key Field",
+      "dependencies": [
+        "@lucide/vue"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "copy-button",
+        "utils"
+      ]
+    },
+    {
       "name": "aspect-ratio",
       "title": "Aspect Ratio",
       "dependencies": [],
       "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "attachment",
+      "title": "Attachment",
+      "dependencies": [
+        "@lucide/vue"
+      ],
+      "registryDependencies": [
+        "button",
+        "dialog",
+        "file-upload",
+        "spinner",
         "utils"
       ]
     },
@@ -104,6 +141,16 @@
       ],
       "registryDependencies": [
         "button",
+        "utils"
+      ]
+    },
+    {
+      "name": "bar-list",
+      "title": "Bar List",
+      "dependencies": [
+        "@lucide/vue"
+      ],
+      "registryDependencies": [
         "utils"
       ]
     },
@@ -267,6 +314,22 @@
       ]
     },
     {
+      "name": "color-picker",
+      "title": "Color Picker",
+      "dependencies": [
+        "@lucide/vue",
+        "reka-ui"
+      ],
+      "registryDependencies": [
+        "button",
+        "copy-button",
+        "popover",
+        "styles",
+        "toggle-group",
+        "utils"
+      ]
+    },
+    {
       "name": "combobox",
       "title": "Combobox",
       "dependencies": [
@@ -292,6 +355,20 @@
       ]
     },
     {
+      "name": "comment-thread",
+      "title": "Comment Thread",
+      "dependencies": [
+        "@lucide/vue"
+      ],
+      "registryDependencies": [
+        "avatar",
+        "badge",
+        "button",
+        "textarea",
+        "utils"
+      ]
+    },
+    {
       "name": "comparison-slider",
       "title": "Comparison Slider",
       "dependencies": [
@@ -299,6 +376,18 @@
         "reka-ui"
       ],
       "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "confirmation",
+      "title": "Confirmation",
+      "dependencies": [
+        "@lucide/vue"
+      ],
+      "registryDependencies": [
+        "button",
+        "code-block",
         "utils"
       ]
     },
@@ -347,6 +436,37 @@
       ]
     },
     {
+      "name": "credit-card-input",
+      "title": "Credit Card Input",
+      "dependencies": [
+        "@lucide/vue"
+      ],
+      "registryDependencies": [
+        "input",
+        "input-group",
+        "label",
+        "utils"
+      ]
+    },
+    {
+      "name": "cron-picker",
+      "title": "Cron Picker",
+      "dependencies": [
+        "@lucide/vue",
+        "reka-ui"
+      ],
+      "registryDependencies": [
+        "badge",
+        "input",
+        "label",
+        "select",
+        "separator",
+        "tabs",
+        "toggle-group",
+        "utils"
+      ]
+    },
+    {
       "name": "currency-input",
       "title": "Currency Input",
       "dependencies": [
@@ -366,6 +486,19 @@
       ]
     },
     {
+      "name": "data-table",
+      "title": "Data Table",
+      "dependencies": [
+        "@lucide/vue"
+      ],
+      "registryDependencies": [
+        "button",
+        "search-input",
+        "table",
+        "utils"
+      ]
+    },
+    {
       "name": "date-picker",
       "title": "Date Picker",
       "dependencies": [
@@ -378,6 +511,20 @@
         "button",
         "calendar",
         "popover",
+        "utils"
+      ]
+    },
+    {
+      "name": "date-range-picker",
+      "title": "Date Range Picker",
+      "dependencies": [
+        "@lucide/vue",
+        "date-fns"
+      ],
+      "registryDependencies": [
+        "button",
+        "popover",
+        "separator",
         "utils"
       ]
     },
@@ -402,6 +549,19 @@
       ],
       "registryDependencies": [
         "copy-button",
+        "utils"
+      ]
+    },
+    {
+      "name": "dock",
+      "title": "Dock",
+      "dependencies": [
+        "@vueuse/core",
+        "reka-ui"
+      ],
+      "registryDependencies": [
+        "separator",
+        "tooltip",
         "utils"
       ]
     },
@@ -481,6 +641,17 @@
       ]
     },
     {
+      "name": "file-tree",
+      "title": "File Tree",
+      "dependencies": [
+        "@lucide/vue"
+      ],
+      "registryDependencies": [
+        "tree-view",
+        "utils"
+      ]
+    },
+    {
       "name": "file-upload",
       "title": "File Upload",
       "dependencies": [
@@ -508,6 +679,17 @@
       "title": "Form",
       "dependencies": [
         "reka-ui"
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "gantt",
+      "title": "Gantt",
+      "dependencies": [
+        "@lucide/vue",
+        "date-fns"
       ],
       "registryDependencies": [
         "utils"
@@ -549,6 +731,16 @@
       "registryDependencies": [
         "button",
         "styles",
+        "utils"
+      ]
+    },
+    {
+      "name": "inline-citation",
+      "title": "Inline Citation",
+      "dependencies": [],
+      "registryDependencies": [
+        "preview-card",
+        "sources",
         "utils"
       ]
     },
@@ -611,6 +803,35 @@
       ]
     },
     {
+      "name": "key-value-editor",
+      "title": "Key Value Editor",
+      "dependencies": [
+        "@lucide/vue"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "input",
+        "utils"
+      ]
+    },
+    {
+      "name": "keyboard-shortcuts-dialog",
+      "title": "Keyboard Shortcuts Dialog",
+      "dependencies": [
+        "@lucide/vue",
+        "@vueuse/core"
+      ],
+      "registryDependencies": [
+        "button",
+        "dialog",
+        "input",
+        "kbd",
+        "separator",
+        "utils"
+      ]
+    },
+    {
       "name": "label",
       "title": "Label",
       "dependencies": [
@@ -621,10 +842,42 @@
       ]
     },
     {
+      "name": "lightbox",
+      "title": "Lightbox",
+      "dependencies": [
+        "@lucide/vue",
+        "@vueuse/core"
+      ],
+      "registryDependencies": [
+        "button",
+        "utils"
+      ]
+    },
+    {
+      "name": "markdown",
+      "title": "Markdown",
+      "dependencies": [],
+      "registryDependencies": [
+        "code-block",
+        "typography",
+        "utils"
+      ]
+    },
+    {
       "name": "marquee",
       "title": "Marquee",
       "dependencies": [
         "@lucide/vue"
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "masonry",
+      "title": "Masonry",
+      "dependencies": [
+        "@vueuse/core"
       ],
       "registryDependencies": [
         "utils"
@@ -697,6 +950,21 @@
       ],
       "registryDependencies": [
         "select",
+        "utils"
+      ]
+    },
+    {
+      "name": "multi-select",
+      "title": "Multi Select",
+      "dependencies": [
+        "@lucide/vue"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "input-group",
+        "popover",
+        "separator",
         "utils"
       ]
     },
@@ -859,6 +1127,29 @@
       ]
     },
     {
+      "name": "qr-code",
+      "title": "Qr Code",
+      "dependencies": [
+        "@lucide/vue"
+      ],
+      "registryDependencies": [
+        "button",
+        "utils"
+      ]
+    },
+    {
+      "name": "queue",
+      "title": "Queue",
+      "dependencies": [
+        "@lucide/vue",
+        "reka-ui"
+      ],
+      "registryDependencies": [
+        "trace",
+        "utils"
+      ]
+    },
+    {
       "name": "radio-group",
       "title": "Radio Group",
       "dependencies": [
@@ -969,11 +1260,31 @@
       "title": "Sidebar",
       "dependencies": [
         "@lucide/vue",
-        "@vueuse/core"
+        "@vueuse/core",
+        "class-variance-authority",
+        "reka-ui"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "drawer",
+        "scroll-area",
+        "separator",
+        "skeleton",
+        "tooltip",
+        "utils"
+      ]
+    },
+    {
+      "name": "signature-pad",
+      "title": "Signature Pad",
+      "dependencies": [
+        "@lucide/vue",
+        "reka-ui"
       ],
       "registryDependencies": [
         "button",
-        "drawer",
+        "toggle-group",
         "utils"
       ]
     },
@@ -1017,12 +1328,34 @@
       ]
     },
     {
+      "name": "sparkline",
+      "title": "Sparkline",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
       "name": "spinner",
       "title": "Spinner",
       "dependencies": [
         "@lucide/vue"
       ],
       "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "split-button",
+      "title": "Split Button",
+      "dependencies": [
+        "@lucide/vue",
+        "reka-ui"
+      ],
+      "registryDependencies": [
+        "button",
+        "button-group",
+        "menu",
         "utils"
       ]
     },
@@ -1034,6 +1367,19 @@
         "reka-ui"
       ],
       "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "stack-trace",
+      "title": "Stack Trace",
+      "dependencies": [
+        "@lucide/vue",
+        "reka-ui"
+      ],
+      "registryDependencies": [
+        "copy-button",
+        "trace",
         "utils"
       ]
     },
@@ -1130,6 +1476,31 @@
       ]
     },
     {
+      "name": "terminal",
+      "title": "Terminal",
+      "dependencies": [
+        "@lucide/vue",
+        "reka-ui"
+      ],
+      "registryDependencies": [
+        "copy-button",
+        "trace",
+        "utils"
+      ]
+    },
+    {
+      "name": "test-results",
+      "title": "Test Results",
+      "dependencies": [
+        "@lucide/vue",
+        "reka-ui"
+      ],
+      "registryDependencies": [
+        "trace",
+        "utils"
+      ]
+    },
+    {
       "name": "textarea",
       "title": "Textarea",
       "dependencies": [],
@@ -1203,6 +1574,18 @@
       ]
     },
     {
+      "name": "tool",
+      "title": "Tool",
+      "dependencies": [
+        "@lucide/vue",
+        "reka-ui"
+      ],
+      "registryDependencies": [
+        "code-block",
+        "trace"
+      ]
+    },
+    {
       "name": "toolbar",
       "title": "Toolbar",
       "dependencies": [
@@ -1248,6 +1631,49 @@
       ]
     },
     {
+      "name": "transfer-list",
+      "title": "Transfer List",
+      "dependencies": [
+        "@lucide/vue"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "checkbox",
+        "input",
+        "scroll-area",
+        "utils"
+      ]
+    },
+    {
+      "name": "tree-select",
+      "title": "Tree Select",
+      "dependencies": [
+        "@lucide/vue",
+        "@vueuse/core"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "input-group",
+        "popover",
+        "separator",
+        "utils"
+      ]
+    },
+    {
+      "name": "tree-table",
+      "title": "Tree Table",
+      "dependencies": [
+        "@lucide/vue"
+      ],
+      "registryDependencies": [
+        "button",
+        "checkbox",
+        "utils"
+      ]
+    },
+    {
       "name": "tree-view",
       "title": "Tree View",
       "dependencies": [
@@ -1269,6 +1695,29 @@
       ]
     },
     {
+      "name": "uptime-bar",
+      "title": "Uptime Bar",
+      "dependencies": [
+        "date-fns",
+        "reka-ui"
+      ],
+      "registryDependencies": [
+        "tooltip",
+        "utils"
+      ]
+    },
+    {
+      "name": "usage-meter",
+      "title": "Usage Meter",
+      "dependencies": [
+        "@lucide/vue"
+      ],
+      "registryDependencies": [
+        "badge",
+        "utils"
+      ]
+    },
+    {
       "name": "video",
       "title": "Video",
       "dependencies": [
@@ -1282,12 +1731,32 @@
       ]
     },
     {
+      "name": "virtual-list",
+      "title": "Virtual List",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
       "name": "visually-hidden",
       "title": "Visually Hidden",
       "dependencies": [
         "reka-ui"
       ],
       "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "voice-input",
+      "title": "Voice Input",
+      "dependencies": [
+        "@lucide/vue"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
         "utils"
       ]
     }

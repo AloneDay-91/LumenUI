@@ -33,12 +33,12 @@ function read(relative) {
   return readFileSync(file(relative), "utf8")
 }
 
-function lumen(...argv) {
+function planar(...argv) {
   return run([...argv, "--cwd", project])
 }
 
 beforeEach((t) => {
-  project = mkdtempSync(path.join(tmpdir(), "lumenui-"))
+  project = mkdtempSync(path.join(tmpdir(), "planarui-"))
   mkdirSync(file("src"))
   writeFileSync(
     file("package.json"),
@@ -52,10 +52,10 @@ afterEach(() => {
 })
 
 describe("init", () => {
-  test("writes lumen.json, cn() and the stylesheet", async () => {
-    await lumen("init")
+  test("writes planar.json, cn() and the stylesheet", async () => {
+    await planar("init")
 
-    const config = JSON.parse(read("lumen.json"))
+    const config = JSON.parse(read("planar.json"))
     assert.deepEqual(config.paths, { ui: "src/components/ui", lib: "src/lib" })
     assert.deepEqual(config.installed, ["utils"])
     assert.match(read("src/lib/utils.ts"), /export function cn/)
@@ -64,37 +64,37 @@ describe("init", () => {
   })
 
   test("--dry-run writes nothing", async () => {
-    await lumen("init", "--dry-run")
+    await planar("init", "--dry-run")
 
-    assert.ok(!existsSync(file("lumen.json")))
+    assert.ok(!existsSync(file("planar.json")))
     assert.ok(!existsSync(file("src/lib/utils.ts")))
   })
 })
 
 describe("add", () => {
   test("copies the component and the local files it imports", async () => {
-    await lumen("add", "dialog")
+    await planar("add", "dialog")
 
     for (const name of ["Dialog.tsx", "Button.tsx", "Spinner.tsx", "button-variants.ts", "styles.ts"]) {
       assert.ok(existsSync(file(`src/components/ui/${name}`)), name)
     }
     assert.ok(existsSync(file("src/lib/utils.ts")))
     assert.deepEqual(
-      JSON.parse(read("lumen.json")).installed,
+      JSON.parse(read("planar.json")).installed,
       ["button", "button-variants", "dialog", "spinner", "styles", "utils"]
     )
   })
 
-  test("rewrites imports to the aliases in lumen.json", async () => {
+  test("rewrites imports to the aliases in planar.json", async () => {
     writeFileSync(
-      file("lumen.json"),
+      file("planar.json"),
       JSON.stringify({
         aliases: { ui: "~/ui", lib: "~/lib" },
         paths: { ui: "app/ui", lib: "app/lib" },
       })
     )
 
-    await lumen("add", "dialog")
+    await planar("add", "dialog")
 
     const source = read("app/ui/Dialog.tsx")
     assert.match(source, /from "~\/lib\/utils"/)
@@ -102,67 +102,67 @@ describe("add", () => {
   })
 
   test("keeps a file the user edited", async () => {
-    await lumen("add", "button")
+    await planar("add", "button")
     const edited = `${read("src/components/ui/Button.tsx")}\n// mine\n`
     writeFileSync(file("src/components/ui/Button.tsx"), edited)
 
-    await lumen("add", "button")
+    await planar("add", "button")
 
     assert.equal(read("src/components/ui/Button.tsx"), edited)
   })
 
   test("--overwrite replaces an edited file", async () => {
-    await lumen("add", "button")
+    await planar("add", "button")
     const original = read("src/components/ui/Button.tsx")
     writeFileSync(file("src/components/ui/Button.tsx"), "// mine\n")
 
-    await lumen("add", "button", "--overwrite")
+    await planar("add", "button", "--overwrite")
 
     assert.equal(read("src/components/ui/Button.tsx"), original)
   })
 
   test("add menu copies DropdownMenu and add dropdown-menu still writes it", async () => {
-    await lumen("add", "menu")
+    await planar("add", "menu")
     assert.ok(existsSync(file("src/components/ui/Menu.tsx")))
     assert.ok(existsSync(file("src/components/ui/DropdownMenu.tsx")))
 
-    await lumen("rm", "menu")
-    await lumen("add", "dropdown-menu")
+    await planar("rm", "menu")
+    await planar("add", "dropdown-menu")
     assert.ok(existsSync(file("src/components/ui/DropdownMenu.tsx")))
   })
 
   test("rejects an unknown component", async () => {
-    await assert.rejects(lumen("add", "nope"), /nope/)
+    await assert.rejects(planar("add", "nope"), /nope/)
   })
 
   test("refuses paths outside the project", async () => {
     writeFileSync(
-      file("lumen.json"),
+      file("planar.json"),
       JSON.stringify({ paths: { ui: "../outside", lib: "src/lib" } })
     )
 
-    await assert.rejects(lumen("add", "button"), /paths\.ui/)
+    await assert.rejects(planar("add", "button"), /paths\.ui/)
     assert.ok(!existsSync(path.join(project, "..", "outside")))
   })
 })
 
 describe("rm", () => {
   test("deletes the component", async () => {
-    await lumen("add", "button")
+    await planar("add", "button")
 
-    await lumen("rm", "button")
+    await planar("rm", "button")
 
     assert.ok(!existsSync(file("src/components/ui/Button.tsx")))
-    assert.ok(!JSON.parse(read("lumen.json")).installed.includes("button"))
+    assert.ok(!JSON.parse(read("planar.json")).installed.includes("button"))
   })
 
   test("keeps a component another one imports, unless --force", async () => {
-    await lumen("add", "dialog")
+    await planar("add", "dialog")
 
-    await assert.rejects(lumen("rm", "button"), /dialog/i)
+    await assert.rejects(planar("rm", "button"), /dialog/i)
     assert.ok(existsSync(file("src/components/ui/Button.tsx")))
 
-    await lumen("rm", "button", "--force")
+    await planar("rm", "button", "--force")
     assert.ok(!existsSync(file("src/components/ui/Button.tsx")))
   })
 })
@@ -179,7 +179,7 @@ test("the bundled registry matches the site sources", async () => {
   const fresh = buildRegistry({
     uiDir: path.join(root, "src/components/ui"),
     utilsFile: path.join(root, "src/lib/utils.ts"),
-    cssFile: path.join(root, "src/lib/lumen-css.ts"),
+    cssFile: path.join(root, "src/lib/planar-css.ts"),
   })
 
   assert.deepEqual(fresh, registry, "Run npm run registry")
@@ -210,9 +210,9 @@ describe("vue", () => {
     mkdirSync(file("src/assets"))
     writeFileSync(file("src/assets/main.css"), "body { color: red; }\n")
 
-    await lumen("init")
+    await planar("init")
 
-    const config = JSON.parse(read("lumen.json"))
+    const config = JSON.parse(read("planar.json"))
     assert.equal(config.framework, "vue")
     assert.equal(config.paths.css, "src/assets/main.css")
     assert.match(read("src/assets/main.css"), /@import "tailwindcss"/)
@@ -221,7 +221,7 @@ describe("vue", () => {
   })
 
   test("add copies component folders and the folders they import", async () => {
-    await lumen("add", "dialog")
+    await planar("add", "dialog")
 
     for (const name of [
       "dialog/DialogContent.vue",
@@ -247,16 +247,16 @@ describe("vue", () => {
       })
     )
 
-    await lumen("add", "button", "--framework", "vue")
+    await planar("add", "button", "--framework", "vue")
 
     assert.ok(existsSync(file("src/components/ui/button/Button.vue")))
-    assert.equal(JSON.parse(read("lumen.json")).framework, "vue")
+    assert.equal(JSON.parse(read("planar.json")).framework, "vue")
   })
 
   test("refuses to switch a configured project", async () => {
-    await lumen("init")
+    await planar("init")
 
-    await assert.rejects(lumen("add", "button", "--framework", "react"), /set up for vue/)
+    await assert.rejects(planar("add", "button", "--framework", "react"), /set up for vue/)
   })
 
   test("init skips the PostCSS config when @tailwindcss/vite runs Tailwind", async () => {
@@ -269,15 +269,15 @@ describe("vue", () => {
       })
     )
 
-    await lumen("init")
+    await planar("init")
 
     assert.ok(!existsSync(file("postcss.config.mjs")))
   })
 
   test("rm deletes the whole component folder", async () => {
-    await lumen("add", "card")
+    await planar("add", "card")
 
-    await lumen("rm", "card")
+    await planar("rm", "card")
 
     assert.ok(!existsSync(file("src/components/ui/card/Card.vue")))
     assert.ok(!existsSync(file("src/components/ui/card/index.ts")))
@@ -289,7 +289,7 @@ describe("vue", () => {
     const fresh = buildVueRegistry({
       uiDir: path.join(root, "vue/src/components/ui"),
       utilsFile: path.join(root, "vue/src/lib/utils.ts"),
-      cssFile: path.join(root, "src/lib/lumen-css.ts"),
+      cssFile: path.join(root, "src/lib/planar-css.ts"),
     })
 
     assert.deepEqual(fresh, vueRegistry, "Run npm run registry")

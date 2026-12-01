@@ -1,3 +1,5 @@
+import { IS_DEV_MODE } from "@/lib/site-mode";
+
 export type DocsNavItem = {
   name: string;
   href: string;
@@ -316,6 +318,11 @@ export const docsSections: DocsNavSection[] = [
         keywords: "ai agent chat message reasoning tool trace plan task llm assistant elements",
       },
       { name: "LLMs", href: "/docs/llms" },
+      {
+        name: "MCP Server",
+        href: "/docs/mcp",
+        keywords: "mcp model context protocol cursor claude code antigravity vscode windsurf remote stdio",
+      },
       { name: "Changelog", href: "/docs/changelog" },
     ],
   },
@@ -380,6 +387,18 @@ export const docsSections: DocsNavSection[] = [
         name: "Settings",
         href: "/docs/recipes/settings",
         keywords: "recipe settings card data list switch badge",
+      },
+    ],
+  },
+  {
+    title: "Pro",
+    items: [
+      {
+        name: IS_DEV_MODE ? "Blocks" : "Pro blocks",
+        href: "/blocks",
+        keywords: IS_DEV_MODE
+          ? "blocks sections free mit"
+          : "pro blocks commercial license pricing premium",
       },
     ],
   },

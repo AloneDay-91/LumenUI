@@ -2,7 +2,7 @@
 
 // Prompt Send · adapted from snapcn (https://snapcn.dev/docs/ai-input/prompt-send).
 // The unroll, the eased typing, the two camera cuts and the pointer's approach
-// are snapcn's measured beats; the composer is Lumen's PromptInput with its own
+// are snapcn's measured beats; the composer is Planar's PromptInput with its own
 // Suggestion chips and submit Button.
 
 import { useMemo } from "react"
@@ -22,7 +22,7 @@ export const REF_W = 714
 export const REF_H = 402
 export const DURATION = 165
 
-/* The composer's box inside the frame, from Lumen's own spacing: p-2, a 40px field, gap-1, an h-8 toolbar. */
+/* The composer's box inside the frame, from Planar's own spacing: p-2, a 40px field, gap-1, an h-8 toolbar. */
 const PANEL = { w: 520, h: 94 }
 const PANEL_X = (REF_W - PANEL.w) / 2
 const PANEL_Y = (REF_H - PANEL.h) / 2
@@ -78,7 +78,7 @@ export interface PromptSendProps {
 /** A composer unrolls from a hairline, writes a brief while the camera rides the caret, then a pointer sends it. */
 export function PromptSend({
   text = "Build a pricing page with three plans and an FAQ",
-  placeholder = "Ask Lumen to build…",
+  placeholder = "Ask Planar to build…",
   chips = ["Pricing page", "Dashboard", "Sign-in"],
 }: PromptSendProps) {
   const frame = useCurrentFrame()

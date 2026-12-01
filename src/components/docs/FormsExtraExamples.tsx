@@ -128,9 +128,9 @@ export function TreeSelectDemo() {
 /* Key Value Editor --------------------------------------------------------- */
 
 const initialEnvPairs: KeyValuePair[] = [
-  { id: "kv-1", key: "NEXT_PUBLIC_APP_URL", value: "https://lumenui.dev" },
+  { id: "kv-1", key: "NEXT_PUBLIC_APP_URL", value: "https://planarui.dev" },
   { id: "kv-2", key: "DATABASE_URL", value: "postgres://user:pass@db.internal:5432/app", secret: true },
-  { id: "kv-3", key: "STRIPE_SECRET_KEY", value: "sk_test_51N9xLumenUI", secret: true },
+  { id: "kv-3", key: "STRIPE_SECRET_KEY", value: "sk_test_51N9xPlanarUI", secret: true },
 ]
 
 export function KeyValueEditorDemo() {

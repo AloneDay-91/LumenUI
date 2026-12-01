@@ -1,4 +1,4 @@
-import { Label, RadioGroup, RadioGroupItem } from "lumen-ui"
+import { Label, RadioGroup, RadioGroupItem } from "planar-ui"
 
 export const Default = () => (
   <RadioGroup defaultValue="light" className="w-40">

@@ -16,7 +16,7 @@ export default function AccordionPage() {
       preview={
         <Accordion className="w-full max-w-md" defaultValue={["faq-1"]}>
           <AccordionItem value="faq-1">
-            <AccordionTrigger>What is Lumen UI?</AccordionTrigger>
+            <AccordionTrigger>What is Planar UI?</AccordionTrigger>
             <AccordionPanel>
               A copy-paste system. Behavior comes from Base UI.
             </AccordionPanel>

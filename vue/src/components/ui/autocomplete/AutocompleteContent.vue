@@ -4,8 +4,8 @@ import {
   AutocompleteContent,
   AutocompletePortal,
   useForwardPropsEmits,
-  type AutocompleteContentEmits,
-  type AutocompleteContentProps,
+  type ComboboxContentEmits,
+  type ComboboxContentProps,
 } from "reka-ui"
 
 import { cn } from "@/lib/utils"
@@ -13,11 +13,11 @@ import { popupClassName } from "@/components/ui/styles"
 
 defineOptions({ inheritAttrs: false })
 
-const props = withDefaults(defineProps<AutocompleteContentProps & { class?: HTMLAttributes["class"] }>(), {
+const props = withDefaults(defineProps<ComboboxContentProps & { class?: HTMLAttributes["class"] }>(), {
   position: "popper",
   sideOffset: 4,
 })
-const emits = defineEmits<AutocompleteContentEmits>()
+const emits = defineEmits<ComboboxContentEmits>()
 
 const delegated = computed(() => {
   const { class: _class, ...rest } = props

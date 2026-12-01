@@ -81,7 +81,7 @@ export default function Home() {
               A React design system that copies into your repo.
             </h1>
             <p className="mt-5 max-w-4xl text-base text-pretty text-muted-foreground md:text-lg">
-              Lumen UI is {componentItems.length} components for forms, data,
+              Planar UI is {componentItems.length} components for forms, data,
               overlays, and AI apps. The CLI writes the source into your
               project, on Base UI and Tailwind, so you edit the file instead of
               waiting on a package.

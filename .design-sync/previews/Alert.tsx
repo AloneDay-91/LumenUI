@@ -1,5 +1,5 @@
 import { CircleAlertIcon, InfoIcon } from "lucide-react"
-import { Alert, AlertDescription, AlertTitle } from "lumen-ui"
+import { Alert, AlertDescription, AlertTitle } from "planar-ui"
 
 export const Default = () => (
   <Alert className="max-w-md">

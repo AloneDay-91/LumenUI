@@ -75,8 +75,8 @@ function RecordList() {
       <DataListItem>
         <DataListLabel minWidth="5.5rem">Email</DataListLabel>
         <DataListValue>
-          <a href="mailto:ada@lumen.studio" className={linkClassName}>
-            ada@lumen.studio
+          <a href="mailto:ada@planar.studio" className={linkClassName}>
+            ada@planar.studio
           </a>
         </DataListValue>
       </DataListItem>
@@ -89,7 +89,7 @@ function RecordList() {
             rel="noreferrer"
             className={linkClassName}
           >
-            Lumen
+            Planar
           </a>
         </DataListValue>
       </DataListItem>
@@ -125,7 +125,7 @@ import {
   <DataListItem>
     <DataListLabel minWidth="5.5rem">Email</DataListLabel>
     <DataListValue>
-      <a href="mailto:ada@lumen.studio">ada@lumen.studio</a>
+      <a href="mailto:ada@planar.studio">ada@planar.studio</a>
     </DataListValue>
   </DataListItem>
 </DataList>`}
@@ -151,14 +151,14 @@ import {
                 <DataListItem>
                   <DataListLabel>Email</DataListLabel>
                   <DataListValue>
-                    <a href="mailto:ada@lumen.studio" className={linkClassName}>
-                      ada@lumen.studio
+                    <a href="mailto:ada@planar.studio" className={linkClassName}>
+                      ada@planar.studio
                     </a>
                   </DataListValue>
                 </DataListItem>
                 <DataListItem>
                   <DataListLabel>Company</DataListLabel>
-                  <DataListValue>Lumen</DataListValue>
+                  <DataListValue>Planar</DataListValue>
                 </DataListItem>
               </DataList>
             </Preview>
@@ -167,7 +167,7 @@ import {
   <DataListItem>
     <DataListLabel>Email</DataListLabel>
     <DataListValue>
-      <a href="mailto:ada@lumen.studio">ada@lumen.studio</a>
+      <a href="mailto:ada@planar.studio">ada@planar.studio</a>
     </DataListValue>
   </DataListItem>
 </DataList>`}
@@ -189,7 +189,7 @@ import {
                 </DataListItem>
                 <DataListItem>
                   <DataListLabel>Company</DataListLabel>
-                  <DataListValue>Lumen</DataListValue>
+                  <DataListValue>Planar</DataListValue>
                 </DataListItem>
               </DataList>
               <DataList size="lg" className="w-full max-w-xs">
@@ -199,7 +199,7 @@ import {
                 </DataListItem>
                 <DataListItem>
                   <DataListLabel>Company</DataListLabel>
-                  <DataListValue>Lumen</DataListValue>
+                  <DataListValue>Planar</DataListValue>
                 </DataListItem>
               </DataList>
             </Preview>

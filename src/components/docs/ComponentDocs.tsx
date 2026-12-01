@@ -3,7 +3,7 @@ import Link from "next/link"
 
 import { CodeBlock } from "@/components/docs/CodeBlock"
 import { ComponentApi } from "@/components/docs/ComponentApi"
-import { FrameworkInstall, FrameworkUsage } from "@/components/docs/FrameworkDocs"
+import { FrameworkInstall, FrameworkUsage, ReactOnly } from "@/components/docs/FrameworkDocs"
 import { DocsPageTabs } from "@/components/docs/DocsPageTabs"
 import type { Heading } from "@/components/docs/DocsTOCContext"
 import { PageIntro, Preview } from "@/components/docs/Preview"
@@ -80,7 +80,9 @@ export function ComponentDocs({
             <section className="space-y-4">
               <h2 id="installation">Installation</h2>
               <FrameworkInstall react={install} vueItem={vue?.item} />
-              <InstallNote slug={slug} />
+              <ReactOnly>
+                <InstallNote slug={slug} />
+              </ReactOnly>
             </section>
             {extra}
           </>

@@ -249,7 +249,7 @@ function inferMode(expression: string): CronMode {
 }
 
 /**
- * Visual cron schedule builder using LumenUI Tabs, Select, ToggleGroup, and Input,
+ * Visual cron schedule builder using PlanarUI Tabs, Select, ToggleGroup, and Input,
  * synced with a 5-field cron expression and a human-readable summary.
  */
 function CronPicker({
