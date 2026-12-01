@@ -25,7 +25,7 @@ import { navMenus } from "@/lib/nav-menus"
 /** Wraps the page header so the navbar menu spans it. */
 export function DocsHeaderNav({ children }: { children: ReactNode }) {
   const pathname = usePathname()
-  const actionsRef = useRef<{ unmount: () => void } | null>(null)
+  const actionsRef = useRef<{ unmount: () => void; close: () => void } | null>(null)
 
   useEffect(() => {
     actionsRef.current?.unmount()
