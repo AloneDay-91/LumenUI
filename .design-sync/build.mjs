@@ -1,13 +1,13 @@
 // design-sync build step (cfg.buildCmd). Run from the repo root:
 //   node .design-sync/build.mjs
 //
-// Lumen UI is copy-paste source (no published dist/), so this synthesizes the
+// Planar UI is copy-paste source (no published dist/), so this synthesizes the
 // "built package" the converter consumes, under .design-sync/.cache/pkg/:
 //   index.mjs   - barrel re-exporting every src/components/ui/*.tsx (esbuild
 //                 bundles the real source; `@/` resolves via tsconfig.json)
 //   index.d.ts  - barrel over tsc-emitted declarations (types/), with `@/`
 //                 aliases rewritten to relative paths so ts-morph resolves them
-//   lumen.css   - .design-sync/lumen.css compiled by Tailwind v4
+//   planar.css   - .design-sync/planar.css compiled by Tailwind v4
 import { execFileSync } from "node:child_process"
 import {
   mkdirSync,
@@ -107,7 +107,7 @@ execFileSync(process.execPath, [genDocs, docsDir], { cwd: root, stdio: "inherit"
 const docsIndex = JSON.parse(readFileSync(path.join(docsDir, "index.json"), "utf8"))
 
 // 4. Barrels + package.json. The JS barrel exports everything (subparts like
-// CardHeader stay importable from window.LumenUI); the types barrel exports
+// CardHeader stay importable from window.PlanarUI); the types barrel exports
 // only the docs-nav components, so the converter emits one card + contract
 // per documented component - subparts are covered by the parent's docs/API.
 const rel = (p) => path.relative(pkg, p).split(path.sep).join("/")
@@ -118,7 +118,7 @@ writeFileSync(
     // Chart.tsx wraps recharts but doesn't re-export its primitives (BarChart,
     // Bar, Area, Pie...). Expose the bundle's single copy as a namespace so
     // previews and designs share it (a second copy breaks the wrappers' context).
-    // Namespaced, not merged: recharts' Label/Tooltip/Legend would clobber Lumen's.
+    // Namespaced, not merged: recharts' Label/Tooltip/Legend would clobber Planar's.
     `\nexport * as Recharts from "recharts"\n`
 )
 const exportsOf = (m) => {
@@ -140,15 +140,15 @@ writeFileSync(path.join(pkg, "index.d.ts"), typeLines.join("\n") + "\n")
 writeFileSync(
   path.join(pkg, "package.json"),
   JSON.stringify(
-    { name: "lumen-ui", version: JSON.parse(readFileSync(path.join(root, "package.json"), "utf8")).version, module: "index.mjs", types: "index.d.ts" },
+    { name: "planar-ui", version: JSON.parse(readFileSync(path.join(root, "package.json"), "utf8")).version, module: "index.mjs", types: "index.d.ts" },
     null,
     2
   ) + "\n"
 )
 
 // 5. Stylesheet.
-const from = path.join(here, "lumen.css")
-const to = path.join(pkg, "lumen.css")
+const from = path.join(here, "planar.css")
+const to = path.join(pkg, "planar.css")
 const result = await postcss([tailwind({ base: root, optimize: false })]).process(
   readFileSync(from, "utf8"),
   { from, to }
@@ -156,5 +156,5 @@ const result = await postcss([tailwind({ base: root, optimize: false })]).proces
 writeFileSync(to, result.css)
 
 console.log(
-  `design-sync build: ${modules.length} modules, lumen.css ${(result.css.length / 1024).toFixed(1)} KB -> ${path.relative(root, pkg)}`
+  `design-sync build: ${modules.length} modules, planar.css ${(result.css.length / 1024).toFixed(1)} KB -> ${path.relative(root, pkg)}`
 )

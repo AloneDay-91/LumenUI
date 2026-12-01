@@ -12,7 +12,7 @@
 # Archives sit one level under the root (ui-v1-2, not v1-2.ui) so the free
 # Cloudflare certificate, which covers *.<ROOT_DOMAIN> only, serves them too.
 
-name: lumen-docs
+name: planar-docs
 
 x-archive: &archive
   build:

@@ -325,8 +325,7 @@ function Sidebar({
           swipeDirection={side === "left" ? "left" : "right"}
         >
           <DrawerPopup
-            className="h-dvh w-(--sidebar-width) max-w-[85vw] rounded-none p-0"
-            style={{ "--sidebar-width": SIDEBAR_WIDTH } as React.CSSProperties}
+            className="flex h-dvh w-80 max-w-[85vw] flex-col overflow-hidden rounded-none p-0"
           >
             <DrawerTitle className="sr-only">Sidebar</DrawerTitle>
             {inner(true)}

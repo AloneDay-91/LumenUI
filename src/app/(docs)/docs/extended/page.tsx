@@ -10,7 +10,7 @@ import { extendedComponentGroups } from "@/lib/docs-nav"
 export const metadata = {
   title: "Extended components",
   description:
-    "Higher-level composed and domain-specific React components built on top of LumenUI primitives.",
+    "Higher-level composed and domain-specific React components built on top of PlanarUI primitives.",
 }
 
 const sectionId = (title: string) =>
@@ -36,7 +36,7 @@ export default function ExtendedComponentsPage() {
         <PageIntro
           eyebrow="Extended"
           title="Extended components"
-          description="Higher-level composed and domain-specific components built on LumenUI primitives — ready for forms, analytics, SaaS workflows, and media."
+          description="Higher-level composed and domain-specific components built on PlanarUI primitives — ready for forms, analytics, SaaS workflows, and media."
         />
 
         {extendedComponentGroups.map((group) => (

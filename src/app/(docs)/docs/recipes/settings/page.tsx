@@ -18,7 +18,7 @@ import {
 import { Label } from "@/components/ui/Label"
 import { Switch } from "@/components/ui/Switch"
 
-const command = "npx @aloneday/lumenui@latest add card data-list badge switch label"
+const command = "npx @aloneday/planarui@latest add card data-list badge switch label"
 
 export default function SettingsRecipePage() {
   return (

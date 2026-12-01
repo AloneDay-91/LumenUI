@@ -10,7 +10,7 @@ import {
   CommandSeparator,
   CommandShortcut,
   Kbd,
-} from "lumen-ui"
+} from "planar-ui"
 
 export const Default = () => (
   <Command className="w-full max-w-sm ring-1 ring-foreground/5 dark:ring-foreground/10">

@@ -48,7 +48,7 @@ export default function ChangelogPage() {
 
       <PageIntro
         title="Changelog"
-        description="Lumen UI release notes. A dot to the left of a sidebar page marks something new in the latest version."
+        description="Planar UI release notes. A dot to the left of a sidebar page marks something new in the latest version."
       />
 
       <div className="space-y-12">

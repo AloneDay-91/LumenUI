@@ -5,7 +5,7 @@ import {
   StepperIndicator,
   StepperItem,
   StepperTitle,
-} from "lumen-ui"
+} from "planar-ui"
 
 function InstallSteps({ orientation = "horizontal" }: { orientation?: "horizontal" | "vertical" }) {
   return (

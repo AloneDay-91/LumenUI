@@ -8,7 +8,7 @@ import {
   MenuSeparator,
   MenuShortcut,
   MenuTrigger,
-} from "lumen-ui"
+} from "planar-ui"
 
 export const Open = () => (
   <Menu defaultOpen>

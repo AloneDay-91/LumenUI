@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Button, ToastProvider, Toaster, useToastManager } from "lumen-ui"
+import { Button, ToastProvider, Toaster, useToastManager } from "planar-ui"
 
 function SeedToasts({ toasts }: { toasts: { title: string; description: string; action?: string }[] }) {
   const manager = useToastManager()

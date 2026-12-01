@@ -9,7 +9,7 @@ import { ScrollArea } from "@/components/ui/scroll-area"
       <CardContent class="py-3">
         <p class="text-sm leading-6">
           Inter, Fraunces, JetBrains Mono. Semantic tokens, pills, warm paper. Copy-paste, not a
-          library. Reka UI for behavior. CVA for variants. The chrome stays Lumen.
+          library. Reka UI for behavior. CVA for variants. The chrome stays Planar.
         </p>
       </CardContent>
     </ScrollArea>

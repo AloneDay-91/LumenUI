@@ -152,7 +152,7 @@ export default function DocsPage() {
         <PageIntro
           eyebrow="Getting started"
           title="Introduction"
-          description="Lumen UI is a set of React components you copy into your project. Base UI handles the behavior, Tailwind CSS and a sheet of tokens handle the look, and every file is yours."
+          description="Planar UI is a set of React components you copy into your project. Base UI handles the behavior, Tailwind CSS and a sheet of tokens handle the look, and every file is yours."
         />
 
         {/* The showcase film, silent and looping, in the site's own theme. */}
@@ -181,8 +181,8 @@ export default function DocsPage() {
           </ol>
           <CodeBlock
             language="bash"
-            code={`npx @aloneday/lumenui@latest init
-npx @aloneday/lumenui@latest add button`}
+            code={`npx @aloneday/planarui@latest init
+npx @aloneday/planarui@latest add button`}
           />
         </section>
 
@@ -208,7 +208,7 @@ npx @aloneday/lumenui@latest add button`}
         <section className="space-y-4">
           <h2 id="fit">Is it for you?</h2>
           <p>
-            Lumen fits a React 19 app styled with Tailwind CSS 4 when you want
+            Planar fits a React 19 app styled with Tailwind CSS 4 when you want
             to own and adjust the components: Next.js, Vite, React Router, Astro
             or TanStack Start. If you would rather receive fixes through{" "}
             <code>npm update</code> and never touch the source, a packaged

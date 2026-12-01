@@ -1,5 +1,5 @@
 import { CommandIcon } from "lucide-react"
-import { Button, Kbd, KbdGroup } from "lumen-ui"
+import { Button, Kbd, KbdGroup } from "planar-ui"
 
 export const Shortcut = () => (
   <KbdGroup>

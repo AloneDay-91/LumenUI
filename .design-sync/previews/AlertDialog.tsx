@@ -8,7 +8,7 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
   Button,
-} from "lumen-ui"
+} from "planar-ui"
 
 export const Open = () => (
   <AlertDialog defaultOpen>

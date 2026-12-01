@@ -1,4 +1,4 @@
-import { Field, FieldControl, FieldDescription, FieldError, FieldLabel } from "lumen-ui"
+import { Field, FieldControl, FieldDescription, FieldError, FieldLabel } from "planar-ui"
 
 export const Default = () => (
   <Field className="w-64">
@@ -19,7 +19,7 @@ export const Invalid = () => (
 export const Disabled = () => (
   <Field className="w-64" disabled>
     <FieldLabel>Workspace URL</FieldLabel>
-    <FieldControl defaultValue="lumen.dev/studio" />
+    <FieldControl defaultValue="planar.dev/studio" />
     <FieldDescription>Contact an admin to change it.</FieldDescription>
   </Field>
 )

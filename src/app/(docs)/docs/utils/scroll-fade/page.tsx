@@ -59,8 +59,8 @@ export default function ScrollFadePage() {
           <h2 id="usage">Usage</h2>
           <p>
             Put <code>scroll-fade</code> on the element that scrolls, the one with{" "}
-            <code>overflow-y-auto</code>. It is in the Lumen stylesheet that{" "}
-            <code>lumenui init</code> writes, so there is nothing to install. When
+            <code>overflow-y-auto</code>. It is in the Planar stylesheet that{" "}
+            <code>planarui init</code> writes, so there is nothing to install. When
             the scroller sits in a card, keep the border and background on a
             wrapper: the mask dissolves the content, not the card.
           </p>

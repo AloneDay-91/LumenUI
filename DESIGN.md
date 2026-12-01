@@ -1,6 +1,6 @@
 # DESIGN.md
 
-Lumen UI — papier, pills, deux chromes : header marketing, sidebar docs.
+Planar UI — papier, pills, deux chromes : header marketing, sidebar docs.
 
 ## Scene
 
@@ -27,7 +27,7 @@ Interdit : violet IA, titres 7xl, un bleu comme couleur d’action.
 ## Layout
 
 - Marketing : header `px-6 py-6 md:px-12`. NavigationMenu = mega menu pleine largeur (triggers `text-sm text-muted-foreground`, panneau overlay `absolute` sous la barre, `border-b`, le contenu reste en place).
-- Docs : layout Polar / Medusa / Mintlify — header + recherche ⌘K, sidebar groupée, article, TOC « Sur cette page », fil d’Ariane, pager. Tokens et composants Lumen, pas le chrome Polar.
+- Docs : layout Polar / Medusa / Mintlify — header + recherche ⌘K, sidebar groupée, article, TOC « Sur cette page », fil d’Ariane, pager. Tokens et composants Planar, pas le chrome Polar.
 - Portals : `.root { isolation: isolate }` pour Dialog, Menu, Select, Popover, Tooltip, Toast.
 - Hero landing : peinture pleine largeur (masque transparent → opaque → transparent, effacée avant le fondu de la carte), aperçu à plat de la vraie page de doc Button (`HeroDocs`, `rounded-[min(var(--radius-4xl),24px)]`) rogné par un masque bas, `aria-hidden` + `inert`, sans ombre ni élément flottant
 - Listes : lignes + `Separator`

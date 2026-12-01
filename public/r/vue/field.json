@@ -31,7 +31,7 @@
     },
     {
       "name": "field/context.ts",
-      "content": "import type { ComputedRef, InjectionKey } from \"vue\"\n\nexport interface FieldContext {\n  controlId: string\n  descriptionId: string\n  errorId: string\n  invalid: ComputedRef<boolean>\n  disabled: ComputedRef<boolean>\n  name: ComputedRef<string | undefined>\n}\n\nexport const fieldKey: InjectionKey<FieldContext> = Symbol(\"LumenField\")\n"
+      "content": "import type { ComputedRef, InjectionKey } from \"vue\"\n\nexport interface FieldContext {\n  controlId: string\n  descriptionId: string\n  errorId: string\n  invalid: ComputedRef<boolean>\n  disabled: ComputedRef<boolean>\n  name: ComputedRef<string | undefined>\n}\n\nexport const fieldKey: InjectionKey<FieldContext> = Symbol(\"PlanarField\")\n"
     },
     {
       "name": "field/index.ts",

@@ -3,7 +3,30 @@
   "title": "Test Results",
   "type": "registry:ui",
   "internal": false,
-  "dependencies": [],
-  "registryDependencies": [],
-  "files": []
+  "dependencies": [
+    "@lucide/vue",
+    "reka-ui"
+  ],
+  "registryDependencies": [
+    "trace",
+    "utils"
+  ],
+  "files": [
+    {
+      "name": "test-results/SuiteRow.vue",
+      "content": "<script setup lang=\"ts\">\nimport { computed } from \"vue\"\nimport { CircleDashed } from \"@lucide/vue\"\n\nimport { TraceStatusIcon } from \"@/components/ui/trace\"\nimport { cn } from \"@/lib/utils\"\nimport { toTrace, type TestSuite } from \"./types\"\n\nconst props = defineProps<{ suite: TestSuite }>()\n\nconst failed = computed(() => props.suite.tests.some((test) => test.status === \"failed\"))\n\nconst summaryClassName =\n  \"flex cursor-pointer list-none items-center gap-2 px-3 py-2 outline-none select-none hover:bg-muted/50 focus-visible:bg-muted/50 [&::-webkit-details-marker]:hidden\"\n</script>\n\n<template>\n  <details :open=\"failed\" class=\"group/suite border-b border-border last:border-b-0\">\n    <summary :class=\"summaryClassName\">\n      <TraceStatusIcon :status=\"failed ? 'error' : 'done'\" />\n      <span class=\"min-w-0 flex-1 truncate font-mono\">{{ suite.name }}</span>\n      <span class=\"font-mono text-[11px] text-muted-foreground\">{{ suite.tests.length }}</span>\n    </summary>\n    <ul class=\"m-0 flex list-none flex-col gap-1 px-3 pb-2.5 ps-8\">\n      <li v-for=\"test in suite.tests\" :key=\"test.name\" class=\"flex flex-col gap-1\">\n        <span class=\"flex items-center gap-2\">\n          <CircleDashed v-if=\"test.status === 'skipped'\" aria-hidden=\"true\" class=\"size-3.5 shrink-0 text-muted-foreground\" />\n          <TraceStatusIcon v-else :status=\"toTrace[test.status]\" />\n          <span :class=\"cn('min-w-0 flex-1 truncate', test.status !== 'failed' && 'text-muted-foreground')\">\n            {{ test.name }}\n          </span>\n          <span v-if=\"test.duration !== undefined\" class=\"font-mono text-[11px] text-muted-foreground tabular-nums\">{{ test.duration }}ms</span>\n          <span class=\"sr-only\">{{ test.status }}</span>\n        </span>\n        <pre\n          v-if=\"test.error\"\n          class=\"m-0 ms-5.5 overflow-x-auto rounded-lg bg-crimson-wash px-2.5 py-1.5 font-mono text-[11px] leading-4 whitespace-pre-wrap text-crimson-ink\"\n        >{{ test.error }}</pre>\n      </li>\n    </ul>\n  </details>\n</template>\n"
+    },
+    {
+      "name": "test-results/TestResults.vue",
+      "content": "<script setup lang=\"ts\">\nimport { computed, type HTMLAttributes } from \"vue\"\nimport { FlaskConical } from \"@lucide/vue\"\nimport { useForwardPropsEmits, type CollapsibleRootEmits, type CollapsibleRootProps } from \"reka-ui\"\n\nimport { Trace, TraceContent, TraceTrigger, type TraceStatus } from \"@/components/ui/trace\"\nimport SuiteRow from \"./SuiteRow.vue\"\nimport type { TestCase, TestSuite } from \"./types\"\n\n/**\n * A test run: counts and a bar on the row, then each suite. Suites with a\n * failure open by default and show the error under the test.\n * The `#title` slot replaces the `title` text.\n */\nconst props = withDefaults(\n  defineProps<\n    CollapsibleRootProps & {\n      suites: TestSuite[]\n      running?: boolean\n      title?: string\n      class?: HTMLAttributes[\"class\"]\n    }\n  >(),\n  { running: false, title: \"Tests\", defaultOpen: true },\n)\nconst emits = defineEmits<CollapsibleRootEmits>()\n\nconst delegated = computed(() => {\n  const { class: _class, suites: _suites, running: _running, title: _title, ...rest } = props\n  return rest\n})\nconst forwarded = useForwardPropsEmits(delegated, emits)\n\nconst tests = computed(() => props.suites.flatMap((suite) => suite.tests))\nconst count = (status: TestCase[\"status\"]) => tests.value.filter((test) => test.status === status).length\nconst passed = computed(() => count(\"passed\"))\nconst failed = computed(() => count(\"failed\"))\nconst skipped = computed(() => count(\"skipped\"))\nconst status = computed<TraceStatus>(() => (props.running ? \"running\" : failed.value > 0 ? \"error\" : \"done\"))\nconst total = computed(() => tests.value.length || 1)\n</script>\n\n<template>\n  <Trace data-slot=\"test-results\" variant=\"card\" :status=\"status\" v-bind=\"forwarded\" :class=\"props.class\">\n    <TraceTrigger :show-status=\"false\">\n      <template #icon><FlaskConical /></template>\n      <slot name=\"title\">{{ title }}</slot>\n      <template #meta>\n        <span class=\"flex items-center gap-2 font-mono text-[11px]\">\n          <span class=\"text-jade-ink\">{{ passed }} passed</span>\n          <span v-if=\"failed > 0\" class=\"text-crimson-ink\">{{ failed }} failed</span>\n          <span v-if=\"skipped > 0\">{{ skipped }} skipped</span>\n        </span>\n      </template>\n    </TraceTrigger>\n    <div aria-hidden=\"true\" class=\"flex h-1 w-full bg-muted\">\n      <span class=\"bg-jade-solid\" :style=\"{ width: `${(passed / total) * 100}%` }\" />\n      <span class=\"bg-crimson-solid\" :style=\"{ width: `${(failed / total) * 100}%` }\" />\n    </div>\n    <TraceContent>\n      <div class=\"flex flex-col\">\n        <SuiteRow v-for=\"suite in suites\" :key=\"suite.name\" :suite=\"suite\" />\n      </div>\n    </TraceContent>\n  </Trace>\n</template>\n"
+    },
+    {
+      "name": "test-results/index.ts",
+      "content": "export { default as TestResults } from \"./TestResults.vue\"\nexport type { TestCase, TestSuite } from \"./types\"\n"
+    },
+    {
+      "name": "test-results/types.ts",
+      "content": "import type { TraceStatus } from \"@/components/ui/trace\"\n\nexport type TestCase = {\n  name: string\n  status: \"passed\" | \"failed\" | \"skipped\"\n  /** Milliseconds. */\n  duration?: number\n  error?: string\n}\n\nexport type TestSuite = { name: string; tests: TestCase[] }\n\nexport const toTrace: Record<TestCase[\"status\"], TraceStatus> = {\n  passed: \"done\",\n  failed: \"error\",\n  skipped: \"pending\",\n}\n"
+    }
+  ]
 }

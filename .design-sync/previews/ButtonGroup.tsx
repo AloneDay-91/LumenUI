@@ -1,5 +1,5 @@
 import { AlignCenterIcon, AlignLeftIcon, AlignRightIcon } from "lucide-react"
-import { Button, ButtonGroup, ButtonGroupSeparator } from "lumen-ui"
+import { Button, ButtonGroup, ButtonGroupSeparator } from "planar-ui"
 
 export const Default = () => (
   <ButtonGroup>

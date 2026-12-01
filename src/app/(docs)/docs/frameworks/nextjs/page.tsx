@@ -25,8 +25,8 @@ export default function NextjsGuidePage() {
           language="bash"
           code={`npx create-next-app@latest my-app --typescript --tailwind --app
 cd my-app
-npx @aloneday/lumenui@latest init
-npx @aloneday/lumenui@latest add button`}
+npx @aloneday/planarui@latest init
+npx @aloneday/planarui@latest add button`}
         />
       </section>
 

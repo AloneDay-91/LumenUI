@@ -11,7 +11,7 @@ import type { FormErrors, FormSlotProps, FormValues } from "./types"
  * `errors` show until their field is edited, and `formSubmit` hands over the
  * values of every named control.
  *
- * Reka fields (FieldRoot) register with it directly. The Lumen Field and plain
+ * Reka fields (FieldRoot) register with it directly. The Planar Field and plain
  * inputs are checked through their native constraints (`required`, `type`,
  * `pattern`…), and the default slot receives `{ invalid, errors }` to wire them.
  */

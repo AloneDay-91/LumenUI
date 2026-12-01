@@ -3,7 +3,7 @@
 // Sky Lockup · adapted from snapcn (https://snapcn.dev/docs/scenes/sky-lockup).
 // snapcn's beats (a held line, a staggered leave,
 // the mark sliding over and the wordmark cutting in letter by letter) drawn with
-// the Lumen symbol in the ink colour on the plain page, in the theme's heading face.
+// the Planar symbol in the ink colour on the plain page, in the theme's heading face.
 
 import { useMemo } from "react"
 import { Easing, interpolate, useCurrentFrame } from "remotion"
@@ -58,7 +58,7 @@ export interface SkyLockupProps {
 export function SkyLockup({
   before = "Copy it,",
   after = "own it.",
-  brand = "Lumen UI",
+  brand = "Planar",
   tagline = "157 React & 121 Vue components. Built to own.",
 }: SkyLockupProps) {
   const f = useCurrentFrame()

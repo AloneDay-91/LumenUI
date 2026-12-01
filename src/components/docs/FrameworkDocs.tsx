@@ -81,3 +81,9 @@ export function FrameworkUsage({
     </div>
   )
 }
+
+/** Content that only holds for React, such as the list of React packages an install pulls in. */
+export function ReactOnly({ children }: { children: ReactNode }) {
+  const [picked] = useFramework()
+  return picked === "vue" ? null : children
+}

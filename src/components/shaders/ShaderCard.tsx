@@ -1,13 +1,7 @@
 "use client"
 
 import * as React from "react"
-import {
-  CheckCircle2,
-  CopyPlus,
-  Download,
-  Sparkles,
-  Trash2,
-} from "lucide-react"
+import { CopyPlus, Download, Trash2 } from "lucide-react"
 
 import { ShaderCanvas } from "@/components/shaders/ShaderCanvas"
 import { AspectRatio } from "@/components/ui/AspectRatio"
@@ -17,7 +11,7 @@ import {
   Card,
   CardContent,
   CardDescription,
-  CardHeader,
+  CardFooter,
   CardTitle,
 } from "@/components/ui/Card"
 import { Stack } from "@/components/ui/Stack"
@@ -26,11 +20,7 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/Tooltip"
-import {
-  SHADER_CATEGORIES,
-  SHADER_ENGINES,
-  type ShaderItem,
-} from "@/lib/shaders"
+import { SHADER_ENGINES, type ShaderItem } from "@/lib/shaders"
 
 type ShaderCardProps = {
   shader: ShaderItem
@@ -53,18 +43,15 @@ export function ShaderCard({
 
   const engineLabel =
     SHADER_ENGINES.find((e) => e.id === shader.config.engine)?.label ?? "GLSL"
-  const categoryLabel =
-    SHADER_CATEGORIES.find((c) => c.id === shader.category)?.label ??
-    shader.category
 
   return (
     <Card
       size="sm"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      className="group gap-3 p-2.5 transition-colors hover:border-foreground/20"
+      className="group gap-0 py-0 transition-colors hover:border-foreground/20"
     >
-      <CardContent className="p-0">
+      <CardContent className="px-0">
         <div
           role="button"
           tabIndex={0}
@@ -76,9 +63,9 @@ export function ShaderCard({
             }
           }}
           aria-label={`Open ${shader.name} in Shader Studio`}
-          className="relative cursor-pointer overflow-hidden rounded-[min(var(--radius-3xl),18px)] outline-none focus-visible:ring-3 focus-visible:ring-ring/40"
+          className="relative cursor-pointer overflow-hidden border-b border-border outline-none focus-visible:ring-3 focus-visible:ring-ring/40"
         >
-          <AspectRatio ratio={4 / 4.15}>
+          <AspectRatio ratio={4 / 3}>
             <ShaderCanvas
               config={shader.config}
               active={animateAll || hovered}
@@ -88,26 +75,15 @@ export function ShaderCard({
             />
           </AspectRatio>
 
-          {/* Top-left badge using LumenUI Badge */}
           {shader.isCustom ? (
             <Badge
               variant="secondary"
-              className="pointer-events-none absolute top-3 left-3 bg-background/85 text-foreground backdrop-blur-md"
+              className="pointer-events-none absolute top-3 left-3"
             >
-              <Sparkles aria-hidden />
-              Custom Shader
-            </Badge>
-          ) : shader.featured ? (
-            <Badge
-              variant="secondary"
-              className="pointer-events-none absolute top-3 left-3 bg-background/85 text-foreground backdrop-blur-md"
-            >
-              <CheckCircle2 aria-hidden />
-              Featured Shader
+              Custom
             </Badge>
           ) : null}
 
-          {/* Top-right hover actions using LumenUI Button + Tooltip */}
           <Stack
             direction="row"
             gap="xs"
@@ -122,13 +98,12 @@ export function ShaderCard({
                     size="icon-xs"
                     aria-label={`Remix ${shader.name}`}
                     onClick={() => onRemix(shader)}
-                    className="bg-background/85 backdrop-blur-md"
                   >
                     <CopyPlus />
                   </Button>
                 }
               />
-              <TooltipContent>Remix shader</TooltipContent>
+              <TooltipContent>Remix</TooltipContent>
             </Tooltip>
 
             <Tooltip>
@@ -139,7 +114,6 @@ export function ShaderCard({
                     size="icon-xs"
                     aria-label={`Download ${shader.name} as PNG`}
                     onClick={() => onDownload(shader)}
-                    className="bg-background/85 backdrop-blur-md"
                   >
                     <Download />
                   </Button>
@@ -162,60 +136,40 @@ export function ShaderCard({
                     </Button>
                   }
                 />
-                <TooltipContent>Delete shader</TooltipContent>
+                <TooltipContent>Delete</TooltipContent>
               </Tooltip>
             ) : null}
-          </Stack>
-
-          {/* Bottom engine badge on hover */}
-          <Stack
-            direction="row"
-            align="center"
-            justify="between"
-            className="pointer-events-none absolute inset-x-3 bottom-3 opacity-0 transition-opacity duration-200 group-hover:opacity-100"
-          >
-            <Badge
-              variant="secondary"
-              className="bg-background/85 font-mono text-[10px] text-foreground backdrop-blur-md"
-            >
-              {engineLabel}
-            </Badge>
-            <Badge variant="default">Open Studio</Badge>
           </Stack>
         </div>
       </CardContent>
 
-      <CardHeader
-        className="cursor-pointer gap-1 px-2 pt-0 pb-1"
+      <CardFooter
+        className="cursor-pointer justify-between gap-3 py-3"
         onClick={() => onOpen(shader)}
       >
-        <Stack direction="row" align="center" justify="between" gap="sm">
-          <CardTitle className="truncate">{shader.name}</CardTitle>
-          <Stack
-            direction="row"
-            gap="none"
-            align="center"
-            className="shrink-0 -space-x-1"
-            aria-label="Shader palette"
-          >
-            {shader.config.colors.map((color, idx) => (
-              <span
-                key={`${shader.id}-swatch-${idx}`}
-                className="size-3 rounded-full ring-1 ring-card"
-                style={{ backgroundColor: color }}
-              />
-            ))}
-          </Stack>
-        </Stack>
-        <Stack direction="row" align="center" justify="between" gap="sm">
-          <CardDescription className="min-w-0 flex-1 truncate">
-            {shader.description}
+        <Stack gap="none" className="min-w-0">
+          <CardTitle className="truncate text-xs">{shader.name}</CardTitle>
+          <CardDescription className="truncate font-mono text-[11px]">
+            {engineLabel}
           </CardDescription>
-          <Badge variant="outline" className="shrink-0 font-mono text-[10px]">
-            {categoryLabel}
-          </Badge>
         </Stack>
-      </CardHeader>
+
+        <Stack
+          direction="row"
+          gap="none"
+          align="center"
+          className="shrink-0 -space-x-1"
+          aria-label="Shader palette"
+        >
+          {shader.config.colors.map((color, idx) => (
+            <span
+              key={`${shader.id}-swatch-${idx}`}
+              className="size-2.5 rounded-full ring-1 ring-card"
+              style={{ backgroundColor: color }}
+            />
+          ))}
+        </Stack>
+      </CardFooter>
     </Card>
   )
 }

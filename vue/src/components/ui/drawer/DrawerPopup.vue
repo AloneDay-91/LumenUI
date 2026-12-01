@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, type HTMLAttributes } from "vue"
-import { DrawerPopup, useForwardPropsEmits, type DrawerPopupEmits, type DrawerPopupProps } from "reka-ui"
+import { DrawerPopup, useForwardPropsEmits, type DrawerContentEmits, type DrawerContentProps } from "reka-ui"
 
 import { cn } from "@/lib/utils"
 import DrawerBackdrop from "./DrawerBackdrop.vue"
@@ -10,8 +10,8 @@ import DrawerViewport from "./DrawerViewport.vue"
 
 defineOptions({ inheritAttrs: false })
 
-const props = defineProps<DrawerPopupProps & { class?: HTMLAttributes["class"] }>()
-const emits = defineEmits<DrawerPopupEmits>()
+const props = defineProps<DrawerContentProps & { class?: HTMLAttributes["class"] }>()
+const emits = defineEmits<DrawerContentEmits>()
 
 const delegated = computed(() => {
   const { class: _class, ...rest } = props

@@ -6,7 +6,6 @@ import { Pause, Play, Plus, Sparkles } from "lucide-react"
 
 import { ShaderCard } from "@/components/shaders/ShaderCard"
 import { ShaderStudio } from "@/components/shaders/ShaderStudio"
-import { Badge } from "@/components/ui/Badge"
 import { Button } from "@/components/ui/Button"
 import {
   Empty,
@@ -26,8 +25,6 @@ import {
   SelectValue,
 } from "@/components/ui/Select"
 import { Stack } from "@/components/ui/Stack"
-import { Toggle } from "@/components/ui/Toggle"
-import { ToggleGroup } from "@/components/ui/ToggleGroup"
 import { TooltipProvider } from "@/components/ui/Tooltip"
 import { getShaderRenderer } from "@/lib/shader-renderer"
 import {
@@ -320,25 +317,20 @@ export function ShadersWorkspace() {
           onDelete={handleDeleteShader}
         />
       ) : (
-        <Stack gap="xl">
-          {/* Centered Collections Header */}
+        <Stack gap="xl" className="pt-8 md:pt-14">
+          {/* Minimal centered header matching /pricing */}
           <Stack
             render={<header />}
             align="center"
             gap="sm"
-            className="pt-4 text-center"
+            className="mx-auto max-w-2xl text-center"
           >
-            <Badge variant="secondary">
-              <Sparkles aria-hidden />
-              Real-time WebGL Shader Collection
-            </Badge>
-            <h1 className="font-heading text-3xl font-medium tracking-tight text-foreground sm:text-4xl">
+            <h1 className="font-heading text-[1.75rem] leading-[1.15] font-normal tracking-[-0.025em] text-balance text-foreground md:text-[2.25rem] lg:text-[2.625rem]">
               Shaders
             </h1>
-            <p className="max-w-[54ch] text-sm text-muted-foreground">
-              Curated procedural gradients, dither art, and refractive glass
-              shaders. Click any shader to customize, export 4K PNG / React
-              code, or create your own from scratch.
+            <p className="max-w-lg text-sm text-pretty text-muted-foreground md:text-base">
+              Real-time WebGL gradients, dither, and glass. Click any shader to
+              customize or export.
             </p>
             <Stack
               direction="row"
@@ -346,14 +338,14 @@ export function ShadersWorkspace() {
               justify="center"
               wrap
               gap="sm"
-              className="mt-2"
+              className="mt-3"
             >
               <Button onClick={openCreateNew}>
                 <Plus data-icon="inline-start" />
                 Create shader
               </Button>
               <Button
-                variant="outline"
+                variant="secondary"
                 onClick={() => setAnimateAll((v) => !v)}
               >
                 {animateAll ? (
@@ -371,89 +363,67 @@ export function ShadersWorkspace() {
             </Stack>
           </Stack>
 
-          {/* Split Search & Category Filter Controls using LumenUI SearchInput, Select, ToggleGroup & FilterBar */}
-          <Stack gap="sm">
-            <Stack
-              direction="row"
-              align="center"
-              justify="between"
-              wrap
-              gap="sm"
-            >
-              <SearchInput
-                value={query}
-                onValueChange={setQuery}
-                placeholder="Search shaders..."
-                aria-label="Search shaders"
-                className="w-full sm:max-w-xs"
-              />
+          {/* Single clean Search & Category bar */}
+          <Stack
+            direction="row"
+            align="center"
+            justify="between"
+            wrap
+            gap="sm"
+          >
+            <SearchInput
+              value={query}
+              onValueChange={setQuery}
+              placeholder="Search shaders..."
+              aria-label="Search shaders"
+              className="w-full sm:max-w-xs"
+            />
 
-              <FilterBar>
-                <Select
-                  value={category}
-                  onValueChange={(value) => {
-                    if (value) setCategory(value as FilterValue)
-                  }}
-                >
-                  <SelectTrigger className="min-w-[172px]">
-                    <SelectValue>
-                      {() =>
-                        SHADER_CATEGORIES.find((cat) => cat.id === category)
-                          ?.label ?? "All Shaders"
-                      }
-                    </SelectValue>
-                  </SelectTrigger>
-                  <SelectContent>
-                    {SHADER_CATEGORIES.map((cat) => (
-                      <SelectItem key={cat.id} value={cat.id}>
-                        <span className="flex w-full items-center justify-between gap-4">
-                          <span>{cat.label}</span>
-                          <span className="font-mono text-[10px] text-muted-foreground">
-                            {categoryCounts[cat.id]}
-                          </span>
-                        </span>
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-
-                {hasFilters ? (
-                  <FilterBarClear
-                    onClick={() => {
-                      setQuery("")
-                      setCategory("all")
-                    }}
-                  />
-                ) : null}
-              </FilterBar>
-            </Stack>
-
-            <div className="max-w-full overflow-x-auto pb-1">
-              <ToggleGroup
-                aria-label="Filter shaders by collection"
-                value={[category]}
-                onValueChange={(next) => {
-                  if (next[0]) setCategory(next[0] as FilterValue)
+            <FilterBar>
+              <Select
+                value={category}
+                onValueChange={(value) => {
+                  if (value) setCategory(value as FilterValue)
                 }}
-                className="w-max"
               >
-                {SHADER_CATEGORIES.map((cat) => (
-                  <Toggle key={cat.id} value={cat.id}>
-                    <span>{cat.label}</span>
-                    <span className="font-mono text-[10px] opacity-65">
-                      {categoryCounts[cat.id]}
-                    </span>
-                  </Toggle>
-                ))}
-              </ToggleGroup>
-            </div>
+                <SelectTrigger className="min-w-[172px]">
+                  <SelectValue>
+                    {() =>
+                      SHADER_CATEGORIES.find((cat) => cat.id === category)
+                        ?.label ?? "All Shaders"
+                    }
+                  </SelectValue>
+                </SelectTrigger>
+                <SelectContent>
+                  {SHADER_CATEGORIES.map((cat) => (
+                    <SelectItem key={cat.id} value={cat.id}>
+                      <span className="flex w-full items-center justify-between gap-4">
+                        <span>{cat.label}</span>
+                        <span className="font-mono text-[10px] text-muted-foreground">
+                          {categoryCounts[cat.id]}
+                        </span>
+                      </span>
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+
+              {hasFilters ? (
+                <FilterBarClear
+                  onClick={() => {
+                    setQuery("")
+                    setCategory("all")
+                  }}
+                />
+              ) : null}
+            </FilterBar>
           </Stack>
 
           {/* 3-Column Shader Collection Grid */}
           {filteredShaders.length > 0 ? (
             <section
               aria-label="Shader collection"
-              className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
+              className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"
             >
               {filteredShaders.map((shader) => (
                 <ShaderCard

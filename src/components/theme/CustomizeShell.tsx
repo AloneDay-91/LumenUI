@@ -92,7 +92,7 @@ function CustomizeToolbar() {
     const url = URL.createObjectURL(blob)
     const link = document.createElement("a")
     link.href = url
-    link.download = "lumen-preset.css"
+    link.download = "planar-preset.css"
     link.click()
     URL.revokeObjectURL(url)
   }
@@ -157,11 +157,11 @@ function CustomizeToolbar() {
             <DialogHeader>
               <DialogTitle>Generated preset CSS</DialogTitle>
               <DialogDescription>
-                Paste into globals.css or download lumen-preset.css for the CLI.
+                Paste into globals.css or download planar-preset.css for the CLI.
               </DialogDescription>
             </DialogHeader>
             <CodeBlock
-              title="lumen-preset.css"
+              title="planar-preset.css"
               code={css}
               lineNumbers
               maxHeight="55vh"
@@ -197,9 +197,9 @@ export function CustomizeShell({ children }: { children: ReactNode }) {
   return (
     <ThemeDraftProvider>
       <div className="flex h-dvh flex-col overflow-hidden bg-background">
-        <DocsHeader />
+        <DocsHeader sticky={false} />
         <SidebarProvider
-          className="min-h-0 flex-1 overflow-hidden bg-muted/40"
+          className="h-auto min-h-0 flex-1 overflow-hidden bg-muted/40"
           style={{ "--sidebar-width": "21rem" } as CSSProperties}
         >
           <Sidebar variant="inset" collapsible="offcanvas">

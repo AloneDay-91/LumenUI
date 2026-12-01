@@ -3,30 +3,39 @@ import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 
+import { runMcpServer } from "./mcp.js"
+import { fetchProItem, login, logout } from "./pro.js"
 import { buildRegistry, buildVueRegistry } from "./registry-build.js"
 
 const cliRoot = path.join(path.dirname(fileURLToPath(import.meta.url)), "..")
 
-const HELP = `lumenui — copy Lumen UI components into your project
+const HELP = `planarui — copy Planar UI components into your project
 
 Usage
-  lumenui init
-  lumenui add <component>...
-  lumenui add all
-  lumenui preset <file.css>
-  lumenui rm <component>...
-  lumenui list
+  planarui init
+  planarui add <component>...
+  planarui add pro/<block>
+  planarui add all
+  planarui login [license-key]
+  planarui logout
+  planarui preset <file.css>
+  planarui rm <component>...
+  planarui list
+  planarui mcp
 
 Options
   --cwd <dir>     Project directory (default: the current directory)
   --framework <react|vue>
-                  Component flavour. Default: lumen.json, else vue when the
+                  Component flavour. Default: planar.json, else vue when the
                   project depends on vue and not react, else react
   --force         Remove a component even when others still import it
   --overwrite     Replace component files that differ from the registry
   --dry-run       Print the files and packages without writing
+  --token <key>   Planar UI Pro license key (or set PLANARUI_TOKEN)
+  --registry <url>
+                  Override the Pro registry URL (default: https://ui.elouanb.fr)
 
-init writes lumen.json, cn(), the Lumen stylesheet, and the Tailwind PostCSS config.
+init writes planar.json, cn(), the Planar stylesheet, and the Tailwind PostCSS config.
 add copies the component and writes that stylesheet when it is not there yet.
 `
 
@@ -34,6 +43,21 @@ export async function run(argv) {
   const { command, positionals, flags } = parseArgs(argv)
   if (!command || command === "help" || flags.help) {
     console.log(HELP.trim())
+    return
+  }
+
+  if (command === "mcp") {
+    await runMcpServer()
+    return
+  }
+
+  if (command === "login") {
+    await login(positionals[0], flags)
+    return
+  }
+
+  if (command === "logout") {
+    logout()
     return
   }
 
@@ -49,7 +73,7 @@ export async function run(argv) {
       list(cwd, registry)
       return
     case "add":
-      add(cwd, registry, positionals, flags, framework)
+      await add(cwd, registry, positionals, flags, framework)
       return
     case "preset":
       applyPreset(cwd, positionals[0], flags, framework)
@@ -88,11 +112,11 @@ function init(cwd, registry, flags, framework) {
 
   if (config.framework === "vue") {
     console.log(
-      `Ready. Import ./${path.relative(path.join(project, "src"), globalsCssPath(project, config))} in src/main.ts, then add a component with lumenui add button`
+      `Ready. Import ./${path.relative(path.join(project, "src"), globalsCssPath(project, config))} in src/main.ts, then add a component with planarui add button`
     )
     return
   }
-  console.log("Ready. Add a component with lumenui add button")
+  console.log("Ready. Add a component with planarui add button")
 }
 
 function list(cwd, registry) {
@@ -105,11 +129,33 @@ function list(cwd, registry) {
   }
 }
 
-function add(cwd, registry, names, flags, framework) {
-  const requested = resolveNames(registry, names)
+async function add(cwd, registry, names, flags, framework) {
+  const proRequests = names.filter((name) => name.startsWith("pro/"))
+  let workingRegistry = registry
+
+  if (proRequests.length > 0) {
+    const extraItems = {}
+    for (const fullName of proRequests) {
+      const slug = fullName.slice("pro/".length)
+      if (!slug) {
+        throw new Error('Specify a Pro block name. Example: planarui add pro/pricing-section')
+      }
+      const item = await fetchProItem(slug, flags)
+      extraItems[item.name] = item
+    }
+    workingRegistry = {
+      ...registry,
+      items: {
+        ...registry.items,
+        ...extraItems,
+      },
+    }
+  }
+
+  const requested = resolveNames(workingRegistry, names)
   const project = resolveProject(cwd)
   const config = readConfig(project) ?? defaultConfig(project, framework)
-  const closure = closureOf(registry, requested)
+  const closure = closureOf(workingRegistry, requested)
   const packages = new Set()
 
   for (const item of closure) {
@@ -128,17 +174,17 @@ function add(cwd, registry, names, flags, framework) {
   }
   installPackages(
     project,
-    registry,
+    workingRegistry,
     missingPackages(project, [...packages]),
     flags
   )
-  ensureStyles(project, config, registry, flags)
+  ensureStyles(project, config, workingRegistry, flags)
 }
 
 function remove(cwd, registry, names, flags, framework) {
   const requested = resolveNames(registry, names.filter((name) => name !== "all"))
   if (requested.length === 0) {
-    throw new Error("Name the component to remove. Example: lumenui rm button")
+    throw new Error("Name the component to remove. Example: planarui rm button")
   }
 
   const project = resolveProject(cwd)
@@ -233,12 +279,12 @@ function deleteItem(project, config, item, flags) {
   }
 }
 
-const PRESET_START = "/* lumen-preset:start */"
-const PRESET_END = "/* lumen-preset:end */"
+const PRESET_START = "/* planar-preset:start */"
+const PRESET_END = "/* planar-preset:end */"
 
 function applyPreset(cwd, file, flags, framework) {
   if (!file) {
-    throw new Error("Pass the preset file. Example: lumenui preset lumen-preset.css")
+    throw new Error("Pass the preset file. Example: planarui preset planar-preset.css")
   }
   const project = resolveProject(cwd)
   const sourcePath = path.resolve(cwd, file)
@@ -253,7 +299,7 @@ function applyPreset(cwd, file, flags, framework) {
   const destination = globalsCssPath(project, config)
   if (!existsSync(destination)) {
     throw new Error(
-      `No ${path.relative(project, destination)}. Run lumenui init first.`
+      `No ${path.relative(project, destination)}. Run planarui init first.`
     )
   }
   const current = readFileSync(destination, "utf8")
@@ -316,7 +362,7 @@ function globalsCssPath(project, config) {
     : path.join(project, "app/globals.css")
 }
 
-function hasLumenCss(source) {
+function hasPlanarCss(source) {
   return source.includes("--font-fraunces") && source.includes("--color-primary")
 }
 
@@ -327,7 +373,7 @@ function installCss(project, config, css, flags) {
 
   if (existsSync(destination)) {
     const current = readFileSync(destination, "utf8")
-    if (hasLumenCss(current)) {
+    if (hasPlanarCss(current)) {
       console.log(`skip ${relative} (already installed)`)
       return
     }
@@ -481,7 +527,7 @@ function closureOf(registry, names) {
 
 function resolveNames(registry, names) {
   if (names.length === 0) {
-    throw new Error("Name a component, or use lumenui add all")
+    throw new Error("Name a component, or use planarui add all")
   }
   if (names.includes("all")) {
     if (names.length > 1) {
@@ -502,7 +548,7 @@ function unknownComponent(registry, name) {
     (item) => item.includes(name) || name.includes(item)
   )
   const hint = close.length > 0 ? `\nDid you mean ${close.slice(0, 5).join(", ")}?` : ""
-  return `Unknown component "${name}".${hint}\nRun lumenui list to see them.`
+  return `Unknown component "${name}".${hint}\nRun planarui list to see them.`
 }
 
 function publicNames(registry) {
@@ -544,7 +590,7 @@ function findProject(start) {
 }
 
 function readConfig(project) {
-  const file = path.join(project, "lumen.json")
+  const file = path.join(project, "planar.json")
   if (!existsSync(file)) {
     return undefined
   }
@@ -597,7 +643,7 @@ function resolveFramework(cwd, flags) {
     }
     if (configured && configured !== flags.framework) {
       throw new Error(
-        `lumen.json is set up for ${configured}. Remove it to switch to ${flags.framework}.`
+        `planar.json is set up for ${configured}. Remove it to switch to ${flags.framework}.`
       )
     }
     return flags.framework
@@ -615,7 +661,7 @@ function resolveFramework(cwd, flags) {
 
 function writeConfig(project, config) {
   writeFileSync(
-    path.join(project, "lumen.json"),
+    path.join(project, "planar.json"),
     `${JSON.stringify(
       {
         // React projects keep the file they always had; only Vue records its framework.
@@ -661,7 +707,7 @@ function assertInstallablePackages(registry, packages) {
   for (const name of packages) {
     if (!PACKAGE_NAME_RE.test(name) || name.includes("..") || !allowed.has(name)) {
       throw new Error(
-        `Refusing to install "${name}". Only packages declared in the Lumen registry are allowed.`
+        `Refusing to install "${name}". Only packages declared in the Planar registry are allowed.`
       )
     }
   }
@@ -730,7 +776,7 @@ function installArgs(manager, packages, dev = false) {
 }
 
 function loadRegistry(framework = "react") {
-  const cssFile = path.join(cliRoot, "../src/lib/lumen-css.ts")
+  const cssFile = path.join(cliRoot, "../src/lib/planar-css.ts")
   const sources =
     framework === "vue"
       ? {
@@ -741,7 +787,7 @@ function loadRegistry(framework = "react") {
           uiDir: path.join(cliRoot, "../src/components/ui"),
           utilsFile: path.join(cliRoot, "../src/lib/utils.ts"),
         }
-  // Inside the Lumen repo, read the sources; the published package ships the JSON.
+  // Inside the Planar repo, read the sources; the published package ships the JSON.
   if (existsSync(sources.uiDir) && existsSync(sources.utilsFile) && existsSync(cssFile)) {
     const build = framework === "vue" ? buildVueRegistry : buildRegistry
     return build({ ...sources, cssFile })
@@ -784,6 +830,20 @@ function parseArgs(argv) {
     if (token === "--cwd") {
       flags.cwd = argv[index + 1]
       index += 1
+      continue
+    }
+    if (token === "--token") {
+      flags.token = argv[index + 1]
+      index += 1
+      continue
+    }
+    if (token === "--registry") {
+      flags.registry = argv[index + 1]
+      index += 1
+      continue
+    }
+    if (token === "--skip-verify") {
+      flags["skip-verify"] = true
       continue
     }
     if (token.startsWith("--")) {

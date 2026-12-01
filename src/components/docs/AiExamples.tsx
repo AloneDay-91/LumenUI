@@ -48,8 +48,8 @@ const answer =
   "Use a Split Button when one action is the obvious one and the others are variants of it, like publishing now or later. If the actions are unrelated, a Menu on its own reads better."
 
 const sources = [
-  { href: "https://lumen-ui.dev/docs/components/split-button", title: "Split Button" },
-  { href: "https://lumen-ui.dev/docs/choose", title: "Choose a component" },
+  { href: "https://planar-ui.dev/docs/components/split-button", title: "Split Button" },
+  { href: "https://planar-ui.dev/docs/choose", title: "Choose a component" },
   { href: "https://developer.mozilla.org/docs/Web/Accessibility/ARIA/Roles/menu_role", title: "ARIA: menu role" },
 ]
 
@@ -85,10 +85,10 @@ export function CodeBlockDemo() {
   return (
     <CodeBlock
       className="w-full max-w-md"
-      title="lumen.json"
+      title="planar.json"
       lineNumbers
       code={`{
-  "style": "lumen",
+  "style": "planar",
   "aliases": {
     "components": "@/components/ui",
     "utils": "@/lib/utils"
@@ -376,7 +376,7 @@ export function ChatDemo() {
       <ChatFooter>
         {turns.length === 0 ? (
           <Suggestions>
-            {["When should I use a Split Button?", "Menu or Select?", "How do I theme Lumen?"].map((text) => (
+            {["When should I use a Split Button?", "Menu or Select?", "How do I theme Planar?"].map((text) => (
               <Suggestion key={text} suggestion={text} onSelect={send} />
             ))}
           </Suggestions>
@@ -401,7 +401,7 @@ export function PromptDemo({
   stoppable?: boolean
   withAttachments?: boolean
 }) {
-  const [model, setModel] = React.useState("lumen-large")
+  const [model, setModel] = React.useState("planar-large")
   const [effort, setEffort] = React.useState("medium")
   return (
     <PromptInput
@@ -423,8 +423,8 @@ export function PromptDemo({
         {withAttachments ? (
           <ModelSelector
             models={[
-              { value: "lumen-large", label: "Lumen Large" },
-              { value: "lumen-small", label: "Lumen Small" },
+              { value: "planar-large", label: "Planar Large" },
+              { value: "planar-small", label: "Planar Small" },
             ]}
             model={model}
             onModelChange={setModel}
@@ -589,10 +589,10 @@ export function SubagentDemo() {
 
 /* ---------- Output ---------- */
 
-const testOutput = `> lumen@1.1.0 test
+const testOutput = `> planar@1.1.0 test
 > node --test
 
-✔ init writes lumen.json (7ms)
+✔ init writes planar.json (7ms)
 ✔ add copies the component (8ms)
 ✔ rm keeps a file another one imports (6ms)
 ℹ tests 16
@@ -755,7 +755,7 @@ export function ConfirmationDemo() {
         className="w-full"
         title="Delete the branch feat/old-banner?"
         description="The agent wants to run delete_branch. This cannot be undone."
-        input={{ repository: "lumen-ui", branch: "feat/old-banner" }}
+        input={{ repository: "planar-ui", branch: "feat/old-banner" }}
         state={state}
         onApprove={() => setState("approved")}
         onDeny={() => setState("denied")}
@@ -791,7 +791,7 @@ export function CheckpointDemo() {
 export function ContextDemo() {
   return (
     <div className="flex items-center gap-4">
-      <Context used={48_200} max={200_000} usage={{ input: 41_000, output: 5_800, reasoning: 1_400, cached: 32_000 }} cost="$0.04" model="Lumen Large" />
+      <Context used={48_200} max={200_000} usage={{ input: 41_000, output: 5_800, reasoning: 1_400, cached: 32_000 }} cost="$0.04" model="Planar Large" />
       <Context used={152_000} max={200_000} />
       <Context used={191_000} max={200_000} />
     </div>
@@ -799,19 +799,19 @@ export function ContextDemo() {
 }
 
 export function ModelSelectorDemo() {
-  const [model, setModel] = React.useState("lumen-large")
+  const [model, setModel] = React.useState("planar-large")
   const [effort, setEffort] = React.useState("medium")
   return (
     <ModelSelector
       models={[
-        { value: "lumen-large", label: "Lumen Large", description: "Best answers. Thinks before it replies." },
-        { value: "lumen-small", label: "Lumen Small", description: "Fast and cheap, for short tasks." },
+        { value: "planar-large", label: "Planar Large", description: "Best answers. Thinks before it replies." },
+        { value: "planar-small", label: "Planar Small", description: "Fast and cheap, for short tasks." },
       ]}
       model={model}
       onModelChange={setModel}
       effort={effort}
       onEffortChange={setEffort}
-      showEffort={model === "lumen-large"}
+      showEffort={model === "planar-large"}
     />
   )
 }

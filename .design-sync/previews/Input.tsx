@@ -1,4 +1,4 @@
-import { Input, Label } from "lumen-ui"
+import { Input, Label } from "planar-ui"
 
 export const Default = () => (
   <div className="grid w-full max-w-sm gap-2">
@@ -10,7 +10,7 @@ export const Default = () => (
 export const States = () => (
   <div className="grid w-64 gap-3">
     <Input placeholder="Placeholder" />
-    <Input defaultValue="Lumen Studio" />
+    <Input defaultValue="Planar Studio" />
     <Input defaultValue="not-an-email" aria-invalid="true" />
     <Input placeholder="Disabled" disabled />
   </div>

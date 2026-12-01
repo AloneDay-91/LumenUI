@@ -33,6 +33,7 @@ function register() {
     keywords: props.keywords ?? [],
     groupId,
     forceMount: !!props.forceMount,
+    pending: props.value === undefined && !textValue.value.trim(),
   })
 }
 

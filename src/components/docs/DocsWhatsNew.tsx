@@ -40,7 +40,7 @@ const HIGHLIGHT_ICONS: Record<
   shield: ShieldIcon,
 }
 
-const DISMISS_EVENT = "lumenui:whats-new-dismissed"
+const DISMISS_EVENT = "planarui:whats-new-dismissed"
 
 function subscribeDismiss(callback: () => void) {
   window.addEventListener("storage", callback)
@@ -53,7 +53,7 @@ function subscribeDismiss(callback: () => void) {
 
 export function DocsWhatsNew() {
   const release = getLatestChangelog()
-  const storageKey = `lumenui:whats-new-dismissed:${release.version}`
+  const storageKey = `planarui:whats-new-dismissed:${release.version}`
   const dismissed = React.useSyncExternalStore(
     subscribeDismiss,
     () => {

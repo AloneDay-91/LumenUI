@@ -6,7 +6,7 @@ export function ComponentApi({ api }: { api: ComponentApiData }) {
       <section className="space-y-3">
         <h2 id="api">API</h2>
         <p>
-          Lumen-specific and commonly used props. Parts also accept the matching{" "}
+          Planar-specific and commonly used props. Parts also accept the matching{" "}
           {api.primitive ? (
             <>
               <code>{api.primitive}</code> props

@@ -1,6 +1,6 @@
 import { getLatestChangelog } from "@/lib/changelog"
 
-export const UPDATE_BANNER_STORAGE_KEY = "lumen:update-banner"
+export const UPDATE_BANNER_STORAGE_KEY = "planar:update-banner"
 
 export function dismissUpdateBanner(version = getLatestChangelog().version) {
   try {

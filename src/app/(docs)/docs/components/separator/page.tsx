@@ -8,7 +8,7 @@ export default function SeparatorPage() {
       description="Screen-reader accessible separator. Built on @base-ui/react/separator."
       preview={
         <div className="w-56">
-          <p className="text-sm">Lumen UI</p>
+          <p className="text-sm">Planar UI</p>
           <Separator className="my-3" />
           <p className="text-sm text-muted-foreground">Copy-paste</p>
         </div>

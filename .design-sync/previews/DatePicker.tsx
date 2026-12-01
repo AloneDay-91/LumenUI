@@ -1,4 +1,4 @@
-import { DatePicker, Label } from "lumen-ui"
+import { DatePicker, Label } from "planar-ui"
 
 export const Default = () => <DatePicker />
 

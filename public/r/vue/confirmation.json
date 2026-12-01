@@ -1,0 +1,24 @@
+{
+  "name": "confirmation",
+  "title": "Confirmation",
+  "type": "registry:ui",
+  "internal": false,
+  "dependencies": [
+    "@lucide/vue"
+  ],
+  "registryDependencies": [
+    "button",
+    "code-block",
+    "utils"
+  ],
+  "files": [
+    {
+      "name": "confirmation/Confirmation.vue",
+      "content": "<script setup lang=\"ts\">\nimport { computed, useId, type HTMLAttributes } from \"vue\"\nimport { Check, ShieldAlert, X } from \"@lucide/vue\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { CodeBlock } from \"@/components/ui/code-block\"\nimport { cn } from \"@/lib/utils\"\nimport type { ConfirmationLabels, ConfirmationState } from \".\"\n\n/**\n * Asks before a tool runs: what it will do, the arguments, and Approve or\n * Deny. Once answered, the card shrinks to one line that says what was decided.\n * `#title` and `#description` slots take rich content.\n */\nconst props = withDefaults(\n  defineProps<{\n    title?: string\n    description?: string\n    /** The tool arguments, printed as JSON. */\n    input?: unknown\n    state?: ConfirmationState\n    labels?: ConfirmationLabels\n    class?: HTMLAttributes[\"class\"]\n  }>(),\n  { state: \"pending\", labels: () => ({}), input: undefined },\n)\n\nconst emit = defineEmits<{ approve: []; deny: [] }>()\n\nconst titleId = useId()\nconst approved = computed(() => props.state === \"approved\")\nconst code = computed(() =>\n  props.input === undefined ? \"\" : typeof props.input === \"string\" ? props.input : JSON.stringify(props.input, null, 2),\n)\n</script>\n\n<template>\n  <div\n    v-if=\"state !== 'pending'\"\n    data-slot=\"confirmation\"\n    :data-state=\"state\"\n    :class=\"cn('flex items-center gap-2 text-xs text-muted-foreground', props.class)\"\n  >\n    <Check v-if=\"approved\" aria-hidden=\"true\" class=\"size-3.5 text-jade-ink\" />\n    <X v-else aria-hidden=\"true\" class=\"size-3.5 text-crimson-ink\" />\n    <span>\n      {{ approved ? (labels.approved ?? \"Approved\") : (labels.denied ?? \"Denied\") }}:\n      <span class=\"text-foreground\"><slot name=\"title\">{{ title }}</slot></span>\n    </span>\n  </div>\n\n  <section\n    v-else\n    data-slot=\"confirmation\"\n    :data-state=\"state\"\n    :aria-labelledby=\"titleId\"\n    :class=\"cn('flex flex-col gap-3 rounded-2xl border border-orange-line bg-card p-3 text-xs', props.class)\"\n  >\n    <div class=\"flex items-start gap-2.5\">\n      <span class=\"flex size-7 shrink-0 items-center justify-center rounded-full bg-orange-wash text-orange-ink\">\n        <ShieldAlert aria-hidden=\"true\" class=\"size-3.5\" />\n      </span>\n      <div class=\"flex min-w-0 flex-col gap-0.5 pt-0.5\">\n        <h3 :id=\"titleId\" class=\"m-0 text-sm font-medium\">\n          <slot name=\"title\">{{ title }}</slot>\n        </h3>\n        <p v-if=\"$slots.description || description\" class=\"m-0 text-muted-foreground\">\n          <slot name=\"description\">{{ description }}</slot>\n        </p>\n      </div>\n    </div>\n    <CodeBlock v-if=\"input !== undefined\" :code=\"code\" :copyable=\"false\" wrap class=\"[&>pre]:p-2.5\" />\n    <div class=\"flex justify-end gap-2\">\n      <Button variant=\"ghost\" size=\"sm\" @click=\"emit('deny')\">\n        {{ labels.deny ?? \"Deny\" }}\n      </Button>\n      <Button size=\"sm\" @click=\"emit('approve')\">\n        {{ labels.approve ?? \"Approve\" }}\n      </Button>\n    </div>\n  </section>\n</template>\n"
+    },
+    {
+      "name": "confirmation/index.ts",
+      "content": "export { default as Confirmation } from \"./Confirmation.vue\"\n\nexport type ConfirmationState = \"pending\" | \"approved\" | \"denied\"\n\nexport type ConfirmationLabels = { approve?: string; deny?: string; approved?: string; denied?: string }\n"
+    }
+  ]
+}

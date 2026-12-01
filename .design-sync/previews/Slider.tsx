@@ -1,4 +1,4 @@
-import { Label, Slider } from "lumen-ui"
+import { Label, Slider } from "planar-ui"
 
 export const Default = () => <Slider className="w-56" defaultValue={40} aria-label="Volume" />
 

@@ -1,4 +1,4 @@
-import { Button, Field, FieldControl, FieldDescription, FieldError, FieldLabel, Form } from "lumen-ui"
+import { Button, Field, FieldControl, FieldDescription, FieldError, FieldLabel, Form } from "planar-ui"
 
 export const Default = () => (
   <Form className="w-64" onFormSubmit={() => {}}>

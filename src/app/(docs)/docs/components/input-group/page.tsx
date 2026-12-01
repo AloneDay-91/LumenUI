@@ -77,7 +77,7 @@ import {
                   <InputGroupAddon>
                     <InputGroupText>https://</InputGroupText>
                   </InputGroupAddon>
-                  <InputGroupInput defaultValue="ui.lumen.dev" />
+                  <InputGroupInput defaultValue="ui.planar.dev" />
                 </InputGroup>
               </div>
             </Preview>
@@ -86,7 +86,7 @@ import {
   <InputGroupAddon>
     <InputGroupText>https://</InputGroupText>
   </InputGroupAddon>
-  <InputGroupInput defaultValue="ui.lumen.dev" />
+  <InputGroupInput defaultValue="ui.planar.dev" />
 </InputGroup>`}
             />
           </section>

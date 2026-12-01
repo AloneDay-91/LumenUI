@@ -49,8 +49,8 @@ export default function ShimmerPage() {
         <section className="space-y-4">
           <h2 id="usage">Usage</h2>
           <p>
-            Add <code>shimmer</code> to the text. It is in the Lumen stylesheet that{" "}
-            <code>lumenui init</code> writes. Trace, Reasoning, Tool, and every agent
+            Add <code>shimmer</code> to the text. It is in the Planar stylesheet that{" "}
+            <code>planarui init</code> writes. Trace, Reasoning, Tool, and every agent
             step use it on their label while they run.
           </p>
           <CodeBlock code={`<p className="shimmer text-muted-foreground">Generating response…</p>`} />

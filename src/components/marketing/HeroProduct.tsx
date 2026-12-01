@@ -18,7 +18,7 @@ export function HeroProduct({ fade = true }: { fade?: boolean }) {
         <HeroDocs doc={doc} />
       </div>
       <figcaption className="sr-only">
-        The Lumen UI documentation page for {doc.name}: the docs sidebar, the
+        The Planar UI documentation page for {doc.name}: the docs sidebar, the
         page intro, a live preview, the install command and the table of
         contents.
       </figcaption>

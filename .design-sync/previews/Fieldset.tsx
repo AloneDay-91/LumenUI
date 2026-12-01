@@ -1,4 +1,4 @@
-import { Checkbox, Field, FieldControl, FieldLabel, Fieldset, FieldsetLegend, Label } from "lumen-ui"
+import { Checkbox, Field, FieldControl, FieldLabel, Fieldset, FieldsetLegend, Label } from "planar-ui"
 
 export const Default = () => (
   <Fieldset className="w-56">

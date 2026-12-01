@@ -23,7 +23,7 @@ const rows = [
 function ReleasesTable({ footer = false }: { footer?: boolean }) {
   return (
     <Table>
-      <TableCaption>Recent Lumen releases.</TableCaption>
+      <TableCaption>Recent Planar releases.</TableCaption>
       <TableHeader>
         <TableRow>
           <TableHead className="w-[1%] whitespace-nowrap">Version</TableHead>
@@ -75,7 +75,7 @@ export default function TablePage() {
 } from "@/components/ui/Table"
 
 <Table>
-  <TableCaption>Recent Lumen releases.</TableCaption>
+  <TableCaption>Recent Planar releases.</TableCaption>
   <TableHeader>
     <TableRow>
       <TableHead>Version</TableHead>

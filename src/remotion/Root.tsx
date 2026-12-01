@@ -4,13 +4,13 @@ import type { ComponentType } from "react"
 import { Composition, Folder } from "remotion"
 
 import {
-  LumenShowcase,
+  PlanarShowcase,
   SHOWCASE_DURATION,
   SHOWCASE_FPS,
   SHOWCASE_HEIGHT,
   SHOWCASE_SCENES,
   SHOWCASE_WIDTH,
-} from "@/components/snap-cn/lumen-showcase"
+} from "@/components/snap-cn/planar-showcase"
 import { StageModeContext, type StageMode } from "@/components/snap-cn/stage"
 
 import "@/app/globals.css"
@@ -42,15 +42,15 @@ export function RemotionRoot() {
   return (
     <>
       <Composition
-        id="LumenShowcase"
-        component={LumenShowcase}
+        id="PlanarShowcase"
+        component={PlanarShowcase}
         durationInFrames={SHOWCASE_DURATION}
         defaultProps={{ mode: "light" as StageMode }}
         {...video}
       />
       <Composition
-        id="LumenShowcaseDark"
-        component={LumenShowcase}
+        id="PlanarShowcaseDark"
+        component={PlanarShowcase}
         durationInFrames={SHOWCASE_DURATION}
         defaultProps={{ mode: "dark" as StageMode }}
         {...video}

@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 const points = [
   {
     title: "Init sets the project up",
-    body: "It writes lumen.json, the token sheet, and cn(). One command, then the app can take a component.",
+    body: "It writes planar.json, the token sheet, and cn(). One command, then the app can take a component.",
   },
   {
     title: "Add copies one component",
@@ -15,7 +15,7 @@ const points = [
   },
   {
     title: "Packages land with the file",
-    body: "Base UI and the other dependencies are added to package.json. You do not install a Lumen package.",
+    body: "Base UI and the other dependencies are added to package.json. You do not install a Planar package.",
   },
   {
     title: "Remove it the same way",
@@ -24,7 +24,7 @@ const points = [
 ];
 
 const tree = [
-  { name: "lumen.json", indent: false, tag: "new" },
+  { name: "planar.json", indent: false, tag: "new" },
   { name: "src/app/globals.css", indent: false, tag: "tokens" },
   { name: "src/lib/", indent: false, muted: true },
   { name: "utils.ts", indent: true, tag: "cn()" },
@@ -62,14 +62,14 @@ export function FeatureCli() {
           <div className="flex flex-col gap-1 overflow-x-auto whitespace-nowrap">
             <p>
               <span className="text-muted-foreground">$</span> npx
-              @aloneday/lumenui@latest init
+              @aloneday/planarui@latest init
             </p>
             <p>
               <span className="text-muted-foreground">$</span> npx
-              @aloneday/lumenui@latest add button dialog
+              @aloneday/planarui@latest add button dialog
               <span
                 aria-hidden
-                className="ms-1 inline-block h-3.5 w-1.5 translate-y-0.5 bg-foreground motion-safe:animate-[lumen-blink_1.1s_steps(1)_infinite]"
+                className="ms-1 inline-block h-3.5 w-1.5 translate-y-0.5 bg-foreground motion-safe:animate-[planar-blink_1.1s_steps(1)_infinite]"
               />
             </p>
           </div>

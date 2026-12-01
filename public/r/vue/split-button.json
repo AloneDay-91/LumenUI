@@ -3,7 +3,36 @@
   "title": "Split Button",
   "type": "registry:ui",
   "internal": false,
-  "dependencies": [],
-  "registryDependencies": [],
-  "files": []
+  "dependencies": [
+    "@lucide/vue",
+    "reka-ui"
+  ],
+  "registryDependencies": [
+    "button",
+    "button-group",
+    "menu",
+    "utils"
+  ],
+  "files": [
+    {
+      "name": "split-button/SplitButton.vue",
+      "content": "<script setup lang=\"ts\">\nimport { computed, provide, type HTMLAttributes } from \"vue\"\n\nimport { ButtonGroup, type ButtonGroupVariantProps } from \"@/components/ui/button-group\"\nimport type { ButtonVariantProps } from \"@/components/ui/button\"\nimport { cn } from \"@/lib/utils\"\nimport { SplitButtonContextKey } from \"./context\"\n\n/**\n * A main action joined to a menu of related actions. Variant, size and\n * disabled are set once here and shared by both halves.\n */\nconst props = withDefaults(\n  defineProps<{\n    variant?: ButtonVariantProps[\"variant\"]\n    size?: ButtonVariantProps[\"size\"]\n    disabled?: boolean\n    orientation?: ButtonGroupVariantProps[\"orientation\"]\n    class?: HTMLAttributes[\"class\"]\n  }>(),\n  { variant: \"default\", size: \"default\", disabled: undefined, orientation: \"horizontal\" },\n)\n\nprovide(\n  SplitButtonContextKey,\n  computed(() => ({ variant: props.variant, size: props.size, disabled: props.disabled })),\n)\n</script>\n\n<template>\n  <ButtonGroup data-slot=\"split-button\" :data-variant=\"variant\" :orientation=\"orientation\" :class=\"cn('w-fit', props.class)\">\n    <slot />\n  </ButtonGroup>\n</template>\n"
+    },
+    {
+      "name": "split-button/SplitButtonAction.vue",
+      "content": "<script setup lang=\"ts\">\nimport { computed, type HTMLAttributes } from \"vue\"\nimport type { PrimitiveProps } from \"reka-ui\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { cn } from \"@/lib/utils\"\nimport { useSplitButton } from \"./context\"\n\n/** The main half. Variant, size and disabled come from SplitButton. */\nconst props = withDefaults(\n  defineProps<PrimitiveProps & { loading?: boolean; class?: HTMLAttributes[\"class\"] }>(),\n  { as: \"button\" },\n)\n\nconst delegated = computed(() => {\n  const { class: _class, ...rest } = props\n  return rest\n})\n\nconst context = useSplitButton()\n</script>\n\n<template>\n  <Button\n    data-slot=\"split-button-action\"\n    v-bind=\"delegated\"\n    :variant=\"context.variant\"\n    :size=\"context.size\"\n    :disabled=\"context.disabled\"\n    :class=\"cn('rounded-s-4xl! rounded-e-none!', props.class)\"\n  >\n    <slot />\n  </Button>\n</template>\n"
+    },
+    {
+      "name": "split-button/SplitButtonMenu.vue",
+      "content": "<script setup lang=\"ts\">\nimport { computed, type HTMLAttributes } from \"vue\"\nimport { ChevronDown } from \"@lucide/vue\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { Menu, MenuContent, MenuTrigger } from \"@/components/ui/menu\"\nimport { cn } from \"@/lib/utils\"\nimport { useSplitButton } from \"./context\"\n\n/** The chevron half. Its default slot takes Menu items. */\nconst props = withDefaults(\n  defineProps<{\n    /** Accessible name of the chevron button. */\n    label?: string\n    align?: \"start\" | \"center\" | \"end\"\n    class?: HTMLAttributes[\"class\"]\n    contentClass?: HTMLAttributes[\"class\"]\n  }>(),\n  { label: \"More options\", align: \"end\" },\n)\n\nconst context = useSplitButton()\n\nconst iconSize = computed(() => {\n  const size = context.value.size\n  return size === \"xs\" ? \"icon-xs\" : size === \"sm\" ? \"icon-sm\" : size === \"lg\" ? \"icon-lg\" : \"icon\"\n})\n\nconst filled = computed(() => {\n  const variant = context.value.variant ?? \"default\"\n  return variant === \"default\" || variant === \"secondary\" || variant === \"destructive\"\n})\n</script>\n\n<template>\n  <Menu>\n    <MenuTrigger as-child :disabled=\"context.disabled\">\n      <Button\n        data-slot=\"split-button-trigger\"\n        :variant=\"context.variant\"\n        :size=\"iconSize\"\n        :aria-label=\"label\"\n        :disabled=\"context.disabled\"\n        :class=\"\n          cn(\n            // Set here, not by ButtonGroup: the menu may insert elements in the group,\n            // so this button is not always its :last-child.\n            'rounded-s-none! rounded-e-4xl!',\n            // A hairline between two filled halves; outline already has its borders.\n            filled && 'border-s-current/15',\n            props.class,\n          )\n        \"\n      >\n        <ChevronDown aria-hidden=\"true\" />\n      </Button>\n    </MenuTrigger>\n    <MenuContent :align=\"align\" :class=\"cn('w-auto min-w-44', contentClass)\">\n      <slot />\n    </MenuContent>\n  </Menu>\n</template>\n"
+    },
+    {
+      "name": "split-button/context.ts",
+      "content": "import { computed, inject, type ComputedRef, type InjectionKey } from \"vue\"\n\nimport type { ButtonVariantProps } from \"@/components/ui/button\"\n\nexport type SplitButtonContextValue = Pick<ButtonVariantProps, \"variant\" | \"size\"> & {\n  disabled?: boolean\n}\n\nexport const SplitButtonContextKey: InjectionKey<ComputedRef<SplitButtonContextValue>> = Symbol(\"SplitButton\")\n\nconst fallback = computed<SplitButtonContextValue>(() => ({}))\n\nexport function useSplitButton() {\n  return inject(SplitButtonContextKey, fallback)\n}\n"
+    },
+    {
+      "name": "split-button/index.ts",
+      "content": "export { default as SplitButton } from \"./SplitButton.vue\"\nexport { default as SplitButtonAction } from \"./SplitButtonAction.vue\"\nexport { default as SplitButtonMenu } from \"./SplitButtonMenu.vue\"\nexport type { SplitButtonContextValue } from \"./context\"\n"
+    }
+  ]
 }

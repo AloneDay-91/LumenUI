@@ -1,4 +1,4 @@
-# Porting a Lumen component to Vue
+# Porting a Planar component to Vue
 
 Source of truth: the React file `src/components/ui/<Name>.tsx` (and any `.css` it imports).
 Target: `vue/src/components/ui/<slug>/`, where `<slug>` is the kebab-case registry name
@@ -59,3 +59,18 @@ components already there (button, dialog, select, tabs, dropdown-menu, field…)
   `utils.ts`, `App.vue`, other components' folders, or anything outside `vue/`.
 - Check: `cd vue && npx vue-tsc --noEmit 2>&1 | grep -E "src/(components/ui/(<your slugs>)/|examples/(<your slugs>)\.vue)"`
   must print nothing. Errors in other folders belong to other ports running at the same time: ignore them.
+
+## When Reka has no primitive
+
+Never leave a component or a part out because Reka UI lacks it. In order:
+
+1. Look at how shadcn-vue builds the same component (repo `unovue/shadcn-vue`, folder
+   `apps/v4/registry/new-york-v4/ui/<name>/`; list it with
+   `https://api.github.com/repos/unovue/shadcn-vue/contents/apps/v4/registry/new-york-v4/ui` and read
+   files from `https://raw.githubusercontent.com/unovue/shadcn-vue/dev/...`). Reuse its structure and
+   Reka wiring, keep Planar's classes, data-slot names and API. Do not add its dependencies unless they
+   are in the allowed list above.
+2. Otherwise build it custom in plain Vue 3: `defineModel`, `provide/inject` for compound parts,
+   `@vueuse/core` (useEventListener, useResizeObserver, onClickOutside, useVirtualList, useMediaQuery…),
+   `<Teleport to="body">` for portals, and Reka's `Primitive` for `as`/`as-child`.
+3. Charts: `@unovis/vue` (as shadcn-vue does), or plain SVG for small marks (sparklines, bars).

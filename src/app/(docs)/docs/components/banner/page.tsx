@@ -26,7 +26,7 @@ export default function BannerPage() {
           <Banner variant="new">
             <BannerIndicator />
             <BannerContent>
-              <BannerTitle>Lumen 1.1 is out</BannerTitle>
+              <BannerTitle>Planar 1.1 is out</BannerTitle>
               <BannerDescription>thirteen new components and status toasts.</BannerDescription>
             </BannerContent>
             <BannerAction render={<Link href="/docs/changelog" />}>Changelog</BannerAction>
@@ -48,7 +48,7 @@ export default function BannerPage() {
 <Banner variant="new">
   <BannerIndicator />
   <BannerContent>
-    <BannerTitle>Lumen 1.1 is out</BannerTitle>
+    <BannerTitle>Planar 1.1 is out</BannerTitle>
     <BannerDescription>thirteen new components and status toasts.</BannerDescription>
   </BannerContent>
   <BannerAction render={<Link href="/docs/changelog" />}>Changelog</BannerAction>
@@ -161,7 +161,7 @@ export default function BannerPage() {
                 <BannerIndicator>
                   <SparklesIcon />
                 </BannerIndicator>
-                <BannerContent><BannerTitle>Ask Lumen</BannerTitle><BannerDescription>answers from the docs, with sources.</BannerDescription></BannerContent>
+                <BannerContent><BannerTitle>Ask Planar</BannerTitle><BannerDescription>answers from the docs, with sources.</BannerDescription></BannerContent>
               </Banner>
             </div>
             <CodeBlock

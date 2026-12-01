@@ -5,7 +5,7 @@ import {
   NumberFieldGroup,
   NumberFieldIncrement,
   NumberFieldInput,
-} from "lumen-ui"
+} from "planar-ui"
 
 export const Default = () => (
   <NumberField defaultValue={4} min={0} max={12} className="w-40">

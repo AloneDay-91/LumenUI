@@ -274,13 +274,13 @@ export function LightboxDemo() {
 /* QrCode ------------------------------------------------------------------- */
 
 export function QrCodeDemo() {
-  const [value, setValue] = React.useState("https://lumenui.dev")
+  const [value, setValue] = React.useState("https://planarui.dev")
   const [showLogo, setShowLogo] = React.useState(true)
 
   return (
     <div className="flex w-full max-w-sm flex-col items-center gap-4">
       <QrCode
-        value={value || "https://lumenui.dev"}
+        value={value || "https://planarui.dev"}
         size={180}
         downloadable
         logo={

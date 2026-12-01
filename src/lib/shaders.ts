@@ -1990,6 +1990,31 @@ export const BUILTIN_SHADERS: ShaderItem[] = [
       animated: true,
     },
   },
+  {
+    id: "klein-blue-sky-soft",
+    name: "Klein Blue Sky — Soft",
+    description:
+      "Powdery azure sky drifting into soft periwinkle-lavender cloud shadows and sunlit white cumulus.",
+    category: "landscapes",
+    featured: true,
+    config: {
+      engine: "cumulus",
+      colors: ["#8ecaff", "#c2e3ff", "#b7c3f9", "#fdfeff"],
+      speed: 0.45,
+      scale: 1.05,
+      distortion: 1.05,
+      grain: 0.06,
+      dither: 0,
+      aberration: 0,
+      blur: 2,
+      brightness: 1.02,
+      contrast: 1.04,
+      vignette: 0.04,
+      angle: 0,
+      seed: 4.4,
+      animated: true,
+    },
+  },
 
   // --- Pryzm-inspired signature looks ---
   {
@@ -2604,7 +2629,7 @@ export function createDefaultShaderDraft(): ShaderItem {
   return {
     id: `custom-${Date.now()}`,
     name: "Untitled Shader",
-    description: "Custom WebGL shader created in Lumen Shader Studio.",
+    description: "Custom WebGL shader created in Planar Shader Studio.",
     category: "glass-light",
     isCustom: true,
     createdAt: Date.now(),

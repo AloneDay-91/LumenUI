@@ -14,7 +14,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "lumen-ui"
+} from "planar-ui"
 
 const rows = [
   { version: "0.5.0", date: "20 Sep 2026", note: "Native components, logo favicon" },
@@ -25,7 +25,7 @@ const rows = [
 function ReleasesTable({ footer = false }: { footer?: boolean }) {
   return (
     <Table>
-      <TableCaption>Recent Lumen releases.</TableCaption>
+      <TableCaption>Recent Planar releases.</TableCaption>
       <TableHeader>
         <TableRow>
           <TableHead className="w-[1%] whitespace-nowrap">Version</TableHead>

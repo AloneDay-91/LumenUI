@@ -34,7 +34,7 @@ for (const group of componentGroups) {
   for (const item of group.items) {
     const title = item.name.replace(/\s+/g, "")
     const name = EXPORT_NAME[title] ?? title
-    const md = await getDocsMarkdown(item.href, "https://lumenui.dev")
+    const md = await getDocsMarkdown(item.href, "https://planarui.dev")
     if (!md) throw new Error(`no docs markdown for ${item.href}`)
     let body = dropSection(dropSection(md, "Installation"), "Source")
     body = body

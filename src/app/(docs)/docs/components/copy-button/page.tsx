@@ -3,7 +3,7 @@ import { ComponentDocs } from "@/components/docs/ComponentDocs"
 import { CopyButton } from "@/components/ui/CopyButton"
 import { InputGroup, InputGroupAddon, InputGroupText } from "@/components/ui/InputGroup"
 
-const command = "npx @aloneday/lumenui@latest add copy-button"
+const command = "npx @aloneday/planarui@latest add copy-button"
 
 export default function CopyButtonPage() {
   return (
@@ -20,7 +20,7 @@ export default function CopyButtonPage() {
       }
       usage={`import { CopyButton } from "@/components/ui/CopyButton"
 
-<CopyButton value="npx @aloneday/lumenui@latest add copy-button" />
+<CopyButton value="npx @aloneday/planarui@latest add copy-button" />
 
 <CopyButton value={token} variant="outline">
   Copy token

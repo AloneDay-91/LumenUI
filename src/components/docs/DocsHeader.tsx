@@ -4,8 +4,8 @@ import * as React from "react";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 
-import { ThemeControls } from "@/components/theme/ThemeControls";
-import { AskLumen } from "@/components/docs/AskLumen";
+import { AccountNavButton } from "@/components/auth/AccountNavButton";
+import { AskPlanar } from "@/components/docs/AskPlanar";
 import { DocsCommandMenu } from "@/components/docs/DocsCommandMenu";
 import { DocsContents } from "@/components/docs/DocsContents";
 import {
@@ -19,11 +19,16 @@ import { SiteLogo } from "@/components/marketing/SiteLogo";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
 
-export function DocsHeader() {
+export function DocsHeader({
+  sticky = true,
+  className,
+}: {
+  sticky?: boolean;
+  className?: string;
+} = {}) {
   const [open, setOpen] = React.useState(false);
   const close = () => setOpen(false);
   const pathname = usePathname();
-  const customize = pathname === "/customize";
 
   const [openedOn, setOpenedOn] = React.useState(pathname);
 
@@ -65,7 +70,9 @@ export function DocsHeader() {
   return (
     <header
       className={cn(
-        "sticky top-[var(--update-banner-height)] z-40 border-b border-border bg-background",
+        "z-40 shrink-0 border-b border-border bg-background",
+        sticky ? "sticky top-0" : "relative",
+        className,
       )}
     >
       <DocsHeaderNav>
@@ -88,8 +95,9 @@ export function DocsHeader() {
             <DocsHeaderLinks />
           </div>
           <div className="ml-auto flex items-center gap-1">
+            <AccountNavButton compact />
             <VersionMenu className="mr-1 hidden sm:inline-flex" />
-            <AskLumen />
+            <AskPlanar />
             <DocsCommandMenu />
             <SiteNavMenu />
           </div>
@@ -98,16 +106,10 @@ export function DocsHeader() {
       {open ? (
         <div
           id="docs-mobile-nav"
-          className="fixed inset-x-0 top-[calc(var(--update-banner-height)+3.5rem)] bottom-0 z-40 space-y-4 overflow-y-auto overscroll-contain border-t border-border bg-background px-4 py-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] md:hidden"
+          className="fixed inset-x-0 top-14 bottom-0 z-40 space-y-4 overflow-y-auto overscroll-contain border-t border-border bg-background px-4 py-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] md:hidden"
         >
-          {customize ? (
-            <ThemeControls onNavigate={close} />
-          ) : (
-            <>
-              <DocsSearch className="max-w-none" />
-              <DocsContents onNavigate={close} />
-            </>
-          )}
+          <DocsSearch className="max-w-none" />
+          <DocsContents onNavigate={close} />
         </div>
       ) : null}
     </header>

@@ -10,7 +10,7 @@ import {
   DialogTrigger,
   Input,
   Label,
-} from "lumen-ui"
+} from "planar-ui"
 
 export const Open = () => (
   <Dialog defaultOpen>

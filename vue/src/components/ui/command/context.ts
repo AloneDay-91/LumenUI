@@ -8,6 +8,8 @@ export type CommandItemEntry = {
   keywords: string[]
   groupId?: string
   forceMount: boolean
+  /** The item has no `value` and its text is not read yet: keep it shown until it is. */
+  pending?: boolean
 }
 
 export type CommandContext = {

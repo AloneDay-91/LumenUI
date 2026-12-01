@@ -4,8 +4,8 @@ import { useSyncExternalStore } from "react"
 
 export type DocsFramework = "react" | "vue"
 
-const KEY = "lumen-docs-framework"
-export const DOCS_FRAMEWORK_EVENT = "lumen-docs-framework"
+const KEY = "planar-docs-framework"
+export const DOCS_FRAMEWORK_EVENT = "planar-docs-framework"
 
 function read(): DocsFramework {
   try {

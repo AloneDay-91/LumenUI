@@ -52,7 +52,7 @@ export default defineConfig({
   }
 }`}
         />
-        <CodeBlock language="bash" code={`npx @aloneday/lumenui@latest init`} />
+        <CodeBlock language="bash" code={`npx @aloneday/planarui@latest init`} />
       </section>
 
       <section className="space-y-4">

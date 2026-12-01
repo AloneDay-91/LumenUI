@@ -17,10 +17,10 @@ import { Switch } from "@/components/ui/Switch"
 import { cn } from "@/lib/utils"
 
 /**
- * A screenful of real Lumen components, laid out like a product: the picture
+ * A screenful of real Planar components, laid out like a product: the picture
  * Portal Intro opens onto and the window Capture Reveal photographs.
  */
-export function LumenMosaic({ className, progress = 64 }: { className?: string; progress?: number }) {
+export function PlanarMosaic({ className, progress = 64 }: { className?: string; progress?: number }) {
   return (
     <div className={cn("flex size-full flex-col gap-3 bg-background p-4", className)}>
       <div className="flex items-center gap-2">
@@ -55,7 +55,7 @@ export function LumenMosaic({ className, progress = 64 }: { className?: string; 
           </CardHeader>
           <CardContent className="flex flex-col gap-2">
             <Label>Email</Label>
-            <Input readOnly tabIndex={-1} defaultValue="ada@lumen.dev" />
+            <Input readOnly tabIndex={-1} defaultValue="ada@planar.dev" />
             <Button tabIndex={-1} className="w-full">
               Continue <ArrowRightIcon data-icon="inline-end" />
             </Button>

@@ -1,5 +1,5 @@
 import { AlignCenter, AlignLeft, AlignRight } from "lucide-react"
-import { Toggle, ToggleGroup } from "lumen-ui"
+import { Toggle, ToggleGroup } from "planar-ui"
 
 export const Single = () => (
   <ToggleGroup defaultValue={["center"]} aria-label="Alignment">

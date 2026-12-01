@@ -1,5 +1,5 @@
 import { CopyIcon } from "lucide-react"
-import { Badge, Button, DataList, DataListItem, DataListLabel, DataListValue } from "lumen-ui"
+import { Badge, Button, DataList, DataListItem, DataListLabel, DataListValue } from "planar-ui"
 
 const linkClassName =
   "underline decoration-foreground/30 underline-offset-4 hover:decoration-foreground"
@@ -30,8 +30,8 @@ export const Record = () => (
     <DataListItem>
       <DataListLabel minWidth="5.5rem">Email</DataListLabel>
       <DataListValue>
-        <a href="mailto:ada@lumen.studio" className={linkClassName}>
-          ada@lumen.studio
+        <a href="mailto:ada@planar.studio" className={linkClassName}>
+          ada@planar.studio
         </a>
       </DataListValue>
     </DataListItem>
@@ -39,7 +39,7 @@ export const Record = () => (
       <DataListLabel minWidth="5.5rem">Company</DataListLabel>
       <DataListValue>
         <a href="https://github.com/AloneDay-91/LumenUI" className={linkClassName}>
-          Lumen
+          Planar
         </a>
       </DataListValue>
     </DataListItem>
@@ -55,14 +55,14 @@ export const Vertical = () => (
     <DataListItem>
       <DataListLabel>Email</DataListLabel>
       <DataListValue>
-        <a href="mailto:ada@lumen.studio" className={linkClassName}>
-          ada@lumen.studio
+        <a href="mailto:ada@planar.studio" className={linkClassName}>
+          ada@planar.studio
         </a>
       </DataListValue>
     </DataListItem>
     <DataListItem>
       <DataListLabel>Company</DataListLabel>
-      <DataListValue>Lumen</DataListValue>
+      <DataListValue>Planar</DataListValue>
     </DataListItem>
   </DataList>
 )
@@ -77,7 +77,7 @@ export const Sizes = () => (
         </DataListItem>
         <DataListItem>
           <DataListLabel>Company</DataListLabel>
-          <DataListValue>Lumen</DataListValue>
+          <DataListValue>Planar</DataListValue>
         </DataListItem>
       </DataList>
     ))}

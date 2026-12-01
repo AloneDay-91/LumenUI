@@ -6,7 +6,7 @@ export default function MarkdownPage() {
   return (
     <ComponentDocs
       name="Markdown"
-      description="Markdown rendered with Lumen typography: headings, lists and task lists, tables, quotes, code blocks, links, and images. Safe by default and readable while it streams."
+      description="Markdown rendered with Planar typography: headings, lists and task lists, tables, quotes, code blocks, links, and images. Safe by default and readable while it streams."
       preview={<MarkdownDemo />}
       usage={`import { Markdown } from "@/components/ui/Markdown"
 

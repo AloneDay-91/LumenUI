@@ -70,7 +70,7 @@ const TAB_X = [386, 492, 594] as const
 const DOCK_Y = 468
 
 /**
- * WebGL Shader Studio showcase: three real LumenUI ShaderCanvas cards with
+ * WebGL Shader Studio showcase: three real PlanarUI ShaderCanvas cards with
  * smooth frame-driven optical focus-pull & depth glide controlled by real Tabs.
  */
 export function ShaderStudio() {
@@ -185,7 +185,7 @@ export function ShaderStudio() {
         })}
       </div>
 
-      {/* Real LumenUI Tabs switcher */}
+      {/* Real PlanarUI Tabs switcher */}
       <div
         className="absolute left-1/2"
         style={{

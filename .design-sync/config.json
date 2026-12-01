@@ -1,13 +1,13 @@
 {
   "projectId": "4aba88f7-b16b-4dec-8f87-6fbe91209949",
   "shape": "package",
-  "pkg": "lumen-ui",
-  "globalName": "LumenUI",
+  "pkg": "planar-ui",
+  "globalName": "PlanarUI",
   "buildCmd": "node .design-sync/build.mjs",
   "entry": ".design-sync/.cache/pkg/index.mjs",
   "srcDir": "../../../src/components/ui",
   "tsconfig": "../../../tsconfig.json",
-  "cssEntry": "lumen.css",
+  "cssEntry": "planar.css",
   "docsDir": "docs",
   "guidelinesGlob": [
     "../../../DESIGN.md"

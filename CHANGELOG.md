@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.5.0](https://github.com/AloneDay-91/LumenUI/compare/v1.4.2...v1.5.0) (2026-12-01)
+
+
+### Added
+
+* **brand:** rebrand LumenUI to **Planar UI** with updated logo kit, icons, PWA manifest, and `@aloneday/planarui` CLI package
+* **vue:** port the remaining components to Vue 3 (full React/Vue component parity)
+* **blocks:** add the `/blocks` catalog with free MIT blocks (`Feature Bento`, `KPI Overview`) and commercial Pro blocks (`Pricing Section`, `Billing & Usage`, `Team Access List`) plus live previews and CLI installation
+* **pro:** add Better Auth authentication (GitHub OAuth + Magic Link email via Resend/SMTP), Polar.sh checkout and billing portal, `/pricing` plans page, `/account` dashboard with license key management, and React Email templates
+* **mcp:** add remote MCP server (`/api/mcp`) and `/docs/mcp` setup documentation for AI editors and CLI integration
+* **legal:** add `/legal`, `/terms`, and `/privacy` pages, GDPR cookie consent banner, and cookieless Umami analytics
+* **config:** add `NEXT_PUBLIC_DEV_MODE` environment variable to run in free-only mode (disables authentication and `/account`, hides `/pricing`, and exposes only free MIT blocks)
+
+
 ## [1.4.2](https://github.com/AloneDay-91/LumenUI/compare/v1.4.1...v1.4.2) (2026-11-28)
 
 
@@ -13,7 +27,7 @@
 ### Changed
 
 * **attachment:** redesign `Attachment` and `AttachmentList` with `card`, `compact`, and `grid` variants, color-coded file-type badges, upload progress and error/retry states, built-in image preview dialog, and `maxVisible` overflow clamping
-* **customize:** rebuild the `/customize` workspace layout using LumenUI design system components
+* **customize:** rebuild the `/customize` workspace layout using PlanarUI design system components
 * **docs:** redesign the What's New card as a dismissible floating card powered by the `Dreamy Fabrica` WebGL shader
 
 
@@ -40,7 +54,7 @@
 ### Changed
 
 * **color-picker:** read and write hex, rgb, hsl, and oklch with opacity, eyedropper, swatches, and inline panel
-* **customize:** set Lumen as the default theme, rework controls, and widen the preview
+* **customize:** set Planar as the default theme, rework controls, and widen the preview
 * **chart:** step series down from `--primary`
 * **blocks:** remove the legacy Blocks section and update navigation and sitemap
 
@@ -66,7 +80,7 @@
 
 * **analytics:** load tracker and replay from public env ([e305903](https://github.com/AloneDay-91/LumenUI/commit/e30590336ec2f0d0efa07e64dff81fd42da760f3))
 * **blocks:** put Blocks on the docs layout ([544f6be](https://github.com/AloneDay-91/LumenUI/commit/544f6beb2eeaa685cdcd8a2fac26eaa18150f2ef))
-* **blocks:** rebuild the Lumen kit as frozen, standalone blocks ([cd90be7](https://github.com/AloneDay-91/LumenUI/commit/cd90be74fa3d860e81979656047d72ff1c368ba7))
+* **blocks:** rebuild the Planar kit as frozen, standalone blocks ([cd90be7](https://github.com/AloneDay-91/LumenUI/commit/cd90be74fa3d860e81979656047d72ff1c368ba7))
 * **docs:** new theme, version select and split copy button ([3e3e70e](https://github.com/AloneDay-91/LumenUI/commit/3e3e70e25ae1561f39a6e5657f9af049bcbfde53))
 * **docs:** version badges and a version menu ([3a2bb78](https://github.com/AloneDay-91/LumenUI/commit/3a2bb789e58588697cc723bafcfbc0570e9ffc2c))
 * **marketing:** restyle the landing and footer ([8fab364](https://github.com/AloneDay-91/LumenUI/commit/8fab3643d42f149f2a8d4a5cc39c02f2759dd9d1))

@@ -18,6 +18,7 @@ import {
 } from "@/components/ui/DropdownMenu"
 import { navMenus, type NavMenuLink, type NavMenuSection } from "@/lib/nav-menus"
 import { GITHUB_URL } from "@/lib/site"
+import { IS_DEV_MODE } from "@/lib/site-mode"
 
 function SectionLinks({ section }: { section: NavMenuSection }) {
   return (
@@ -132,8 +133,15 @@ export function SiteNavMenu() {
           </DropdownMenuSub>
         ))}
         <DropdownMenuSeparator />
+        <DropdownMenuLinkItem href="/blocks">Blocks</DropdownMenuLinkItem>
         <DropdownMenuLinkItem href="/shaders">Shaders</DropdownMenuLinkItem>
         <DropdownMenuLinkItem href="/customize">Customize</DropdownMenuLinkItem>
+        {!IS_DEV_MODE ? (
+          <>
+            <DropdownMenuLinkItem href="/pricing">Pricing</DropdownMenuLinkItem>
+            <DropdownMenuLinkItem href="/account">Account</DropdownMenuLinkItem>
+          </>
+        ) : null}
         <DropdownMenuLinkItem href={GITHUB_URL} target="_blank" rel="noreferrer">
           GitHub
         </DropdownMenuLinkItem>

@@ -7,7 +7,7 @@ import {
   EmptyHeader,
   EmptyMedia,
   EmptyTitle,
-} from "lumen-ui"
+} from "planar-ui"
 
 export const Default = () => (
   <Empty className="max-w-md">

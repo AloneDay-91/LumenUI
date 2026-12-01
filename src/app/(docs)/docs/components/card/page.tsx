@@ -21,7 +21,7 @@ function ReleaseCard({ variant }: { variant?: "default" | "secondary" }) {
         </CardDescription>
       </CardHeader>
       <CardContent>
-        <p className="text-sm text-muted-foreground">Lumen UI 0.2</p>
+        <p className="text-sm text-muted-foreground">Planar UI 0.2</p>
       </CardContent>
       <CardFooter>
         <Button
@@ -46,7 +46,7 @@ export default function CardPage() {
 <Card>
   <CardHeader>
     <CardTitle>Release notes</CardTitle>
-    <CardDescription>Lumen UI 0.2</CardDescription>
+    <CardDescription>Planar UI 0.2</CardDescription>
   </CardHeader>
   <CardContent>Content</CardContent>
 </Card>`}

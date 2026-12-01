@@ -11,7 +11,7 @@ export function DocsSidebar() {
   const { activeTab, setActiveTab } = useDocsSidebarTab()
 
   return (
-    <aside className="sticky top-[calc(var(--update-banner-height)+3.5rem)] hidden h-[calc(100dvh-var(--update-banner-height)-3.5rem)] w-60 shrink-0 flex-col border-r border-border md:flex">
+    <aside className="sticky top-14 hidden h-[calc(100dvh-3.5rem)] w-60 shrink-0 flex-col border-r border-border md:flex">
       <div className="shrink-0 border-b border-border bg-background">
         <div className="flex h-11 items-center px-3">
           <DocsSidebarTabs

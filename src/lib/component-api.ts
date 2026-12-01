@@ -21,7 +21,7 @@ export type ComponentApi = {
 const className: ApiProp = {
   name: "className",
   type: "string",
-  description: "Merged with the Lumen classes via cn().",
+  description: "Merged with the Planar classes via cn().",
 }
 
 const render: ApiProp = {
@@ -545,7 +545,7 @@ export const componentApis: Record<string, ComponentApi> = {
       ]),
       part("ChartXAxis", "Muted ticks, no axis line. Accepts Recharts XAxis props.", [className]),
       part("ChartYAxis", "Muted ticks, no axis line. Accepts Recharts YAxis props.", [className]),
-      part("ChartTooltip", "Recharts Tooltip with the Lumen popup content.", [className]),
+      part("ChartTooltip", "Recharts Tooltip with the Planar popup content.", [className]),
       part("ChartTooltipContent", "Label, ink dot, and a tabular value.", [className]),
       part("ChartLegend", "Recharts Legend with text dots.", [className]),
       part("ChartLegendContent", "Row of series labels.", [className]),
@@ -712,7 +712,7 @@ export const componentApis: Record<string, ComponentApi> = {
           description: "Wrap the selection at both ends of the list.",
         },
       ]),
-      part("CommandDialog", "Command wrapped in the Lumen Dialog.", [
+      part("CommandDialog", "Command wrapped in the Planar Dialog.", [
         className,
         open,
         onOpenChange,
@@ -2316,7 +2316,7 @@ export const componentApis: Record<string, ComponentApi> = {
     slug: "stack",
     source: "src/components/ui/Stack.tsx",
     parts: [
-      part("Stack", "Flex layout on the Lumen spacing steps.", [
+      part("Stack", "Flex layout on the Planar spacing steps.", [
         className,
         { name: "direction", type: '"column" | "row" | "column-reverse" | "row-reverse"', default: '"column"', description: "Flex direction." },
         { name: "gap", type: '"none" | "xs" | "sm" | "md" | "lg" | "xl" | "2xl"', default: '"md"', description: "gap-0, 1, 2, 4, 6, 8, or 12." },
@@ -2559,7 +2559,7 @@ export const componentApis: Record<string, ComponentApi> = {
     source: "src/components/ui/AudioPlayer.tsx",
     primitive: "@base-ui/react/slider",
     parts: [
-      part("AudioPlayer", "An audio file in a card with Lumen controls.", [
+      part("AudioPlayer", "An audio file in a card with Planar controls.", [
         className,
         { name: "src", type: "string", description: "The file. Or pass source elements as children." },
         { name: "title", type: "React.ReactNode", description: "Track name." },
@@ -2719,7 +2719,7 @@ export const componentApis: Record<string, ComponentApi> = {
     source: "src/components/ui/Video.tsx",
     primitive: "@base-ui/react/slider",
     parts: [
-      part("Video", "A video with Lumen controls over the picture.", [
+      part("Video", "A video with Planar controls over the picture.", [
         { name: "className", type: "string", description: "Classes for the frame, e.g. max-w-xl." },
         { name: "videoClassName", type: "string", description: "Classes for the video element: its aspect ratio, object-cover." },
         { name: "src", type: "string", description: "The file. Or pass source and track elements as children." },
@@ -3709,7 +3709,7 @@ export function componentSlug(name: string) {
 }
 
 export function componentInstallCommand(slug: string) {
-  return `npx @aloneday/lumenui@latest add ${slug}`
+  return `npx @aloneday/planarui@latest add ${slug}`
 }
 
 export function apiPartId(name: string) {

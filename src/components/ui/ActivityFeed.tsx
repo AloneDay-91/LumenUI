@@ -28,7 +28,7 @@ export interface ActivityEvent {
   }
   /** Verb phrase describing the action (e.g. "deployed"). */
   action: React.ReactNode
-  /** Optional target entity (e.g. "lumen-api@v2.4.0"). */
+  /** Optional target entity (e.g. "planar-api@v2.4.0"). */
   target?: React.ReactNode
   /** Category label used for filter pills and optional badge. */
   category?: string

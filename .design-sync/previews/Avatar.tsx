@@ -1,4 +1,4 @@
-import { Avatar, AvatarFallback, AvatarImage } from "lumen-ui"
+import { Avatar, AvatarFallback, AvatarImage } from "planar-ui"
 
 export const Initials = () => (
   <div className="flex items-center gap-2">

@@ -4,7 +4,6 @@ import { computed, onBeforeUnmount, watchEffect, type HTMLAttributes } from "vue
 import { Drawer, DrawerPopup, DrawerTitle } from "@/components/ui/drawer"
 import { cn } from "@/lib/utils"
 import {
-  SIDEBAR_WIDTH,
   useSidebar,
   widthClass,
   type SidebarCollapsible,
@@ -82,8 +81,6 @@ function innerClass(mobile: boolean) {
     !mobile && props.variant === "inset" && "bg-transparent",
   )
 }
-
-const drawerStyle = { "--sidebar-width": SIDEBAR_WIDTH }
 </script>
 
 <template>
@@ -119,7 +116,7 @@ const drawerStyle = { "--sidebar-width": SIDEBAR_WIDTH }
     :swipe-direction="side === 'left' ? 'left' : 'right'"
     @update:open="setOpenMobile"
   >
-    <DrawerPopup class="h-dvh w-(--sidebar-width) max-w-[85vw] rounded-none p-0" :style="drawerStyle">
+    <DrawerPopup class="flex h-dvh w-80 max-w-[85vw] flex-col overflow-hidden rounded-none p-0">
       <DrawerTitle class="sr-only">Sidebar</DrawerTitle>
       <div data-slot="sidebar-inner" :data-variant="variant" :class="innerClass(true)">
         <slot />

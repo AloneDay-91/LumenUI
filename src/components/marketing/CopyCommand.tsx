@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/Button";
 import { useToastManager } from "@/components/ui/Toast";
 import { useCopy } from "@/lib/use-copy";
 
-const COMMAND = "npx @aloneday/lumenui@latest init";
+const COMMAND = "npx @aloneday/planarui@latest init";
 
 export function CopyCommand() {
   const { copied, copy } = useCopy();

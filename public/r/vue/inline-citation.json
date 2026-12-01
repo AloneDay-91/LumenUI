@@ -1,0 +1,22 @@
+{
+  "name": "inline-citation",
+  "title": "Inline Citation",
+  "type": "registry:ui",
+  "internal": false,
+  "dependencies": [],
+  "registryDependencies": [
+    "preview-card",
+    "sources",
+    "utils"
+  ],
+  "files": [
+    {
+      "name": "inline-citation/InlineCitation.vue",
+      "content": "<script setup lang=\"ts\">\nimport { computed, type HTMLAttributes } from \"vue\"\n\nimport { PreviewCard, PreviewCardContent, PreviewCardTrigger } from \"@/components/ui/preview-card\"\nimport { SiteMark, hostOf } from \"@/components/ui/sources\"\nimport { cn } from \"@/lib/utils\"\n\n/**\n * A source in the sentence: a small pill with the site name that opens a\n * preview on hover or focus, with the title, the excerpt, and the link.\n */\nconst props = defineProps<{\n  href: string\n  title?: string\n  excerpt?: string\n  /** Shows \"[1]\" style numbering instead of the site name. */\n  index?: number\n  class?: HTMLAttributes[\"class\"]\n}>()\n\ndefineSlots<{\n  title?: () => unknown\n  excerpt?: () => unknown\n}>()\n\nconst host = computed(() => hostOf(props.href))\n\nconst triggerClassName =\n  \"mx-0.5 inline-flex h-[1.125rem] translate-y-[-1px] items-center rounded-full bg-secondary px-1.5 align-middle font-mono text-[10px] font-medium text-secondary-foreground no-underline outline-none hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_6%)] focus-visible:ring-3 focus-visible:ring-ring/30\"\n</script>\n\n<template>\n  <PreviewCard>\n    <PreviewCardTrigger\n      :href=\"href\"\n      target=\"_blank\"\n      rel=\"noreferrer\"\n      data-slot=\"inline-citation\"\n      :class=\"cn(triggerClassName, props.class)\"\n    >\n      {{ index !== undefined ? index : host }}\n    </PreviewCardTrigger>\n    <PreviewCardContent class=\"flex w-80 flex-col gap-2\">\n      <span class=\"flex items-center gap-2 text-muted-foreground\">\n        <SiteMark :href=\"href\" />\n        {{ host }}\n      </span>\n      <span class=\"text-sm leading-5 font-medium text-foreground\"><slot name=\"title\">{{ title }}</slot></span>\n      <span v-if=\"$slots.excerpt || excerpt\" class=\"line-clamp-3 leading-5 text-muted-foreground\">\n        <slot name=\"excerpt\">{{ excerpt }}</slot>\n      </span>\n    </PreviewCardContent>\n  </PreviewCard>\n</template>\n"
+    },
+    {
+      "name": "inline-citation/index.ts",
+      "content": "export { default as InlineCitation } from \"./InlineCitation.vue\"\n"
+    }
+  ]
+}

@@ -8,14 +8,14 @@ export default function TanStackStartGuidePage() {
       description="A React Start app. The code lives in src/ behind the ~/ alias, and the root route loads the stylesheet."
       stack="react"
       headings={[
-        { id: "config", text: "lumen.json", level: 2 },
+        { id: "config", text: "planar.json", level: 2 },
         { id: "root", text: "Root route", level: 2 },
       ]}
     >
       <section className="space-y-4">
-        <h2 id="config">lumen.json</h2>
+        <h2 id="config">planar.json</h2>
         <CodeBlock
-          filename="lumen.json"
+          filename="planar.json"
           language="json"
           code={`{
   "aliases": { "ui": "~/components/ui", "lib": "~/lib" },

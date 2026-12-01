@@ -16,7 +16,7 @@ onMounted(() => {
 })
 useMutationObserver(html, sync, { attributes: true, attributeFilter: ["class"] })
 
-const name = computed(() => (dark.value ? "lumen-showcase-dark" : "lumen-showcase"))
+const name = computed(() => (dark.value ? "planar-showcase-dark" : "planar-showcase"))
 </script>
 
 <template>

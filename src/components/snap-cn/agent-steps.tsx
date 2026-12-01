@@ -2,7 +2,7 @@
 
 // Agent Steps · adapted from snapcn (https://snapcn.dev/docs/ai-input/agent-steps).
 // The bottom-anchored column, its additive one-row travel, the holds and the
-// two-length outro are snapcn's measurements; the log is Lumen's TraceSteps,
+// two-length outro are snapcn's measurements; the log is Planar's TraceSteps,
 // whose running and done states (spinner, shimmer, check) are the component's own.
 
 import { Easing, interpolate, useCurrentFrame, useVideoConfig } from "remotion"
@@ -43,8 +43,8 @@ export interface AgentStepsProps {
   finalHold?: number
 }
 
-export const LUMEN_STEPS: readonly AgentStep[] = [
-  { running: "Reading the Lumen registry…", done: "Read 112 components" },
+export const PLANAR_STEPS: readonly AgentStep[] = [
+  { running: "Reading the Planar registry…", done: "Read 112 components" },
   { running: "Choosing blocks…", done: "Picked 3 pricing blocks" },
   { running: "Composing the layout…", done: "Composed 4 sections" },
   { running: "Applying your theme…", done: "Applied 24 tokens" },
@@ -54,7 +54,7 @@ export const LUMEN_STEPS: readonly AgentStep[] = [
 /** An agent narrating its work: a log that writes itself on the centre line, then clears to the answer. */
 export function AgentSteps({
   prompt = "Build a pricing page with three plans and an FAQ",
-  steps = LUMEN_STEPS,
+  steps = PLANAR_STEPS,
   result = "Pricing page ready · 3 plans, 6 questions",
   queryHold = 0.683,
   stepHold = 0.45,

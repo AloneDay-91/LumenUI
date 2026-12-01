@@ -12,7 +12,7 @@ import {
   NavigationMenuPositioner,
   NavigationMenuTrigger,
   NavigationMenuViewport,
-} from "lumen-ui"
+} from "planar-ui"
 
 type Menu = {
   id: string

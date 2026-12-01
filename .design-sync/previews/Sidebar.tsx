@@ -47,7 +47,7 @@ import {
   SidebarProvider,
   SidebarRail,
   SidebarTrigger,
-} from "lumen-ui"
+} from "planar-ui"
 
 type NavItem = { icon: LucideIcon; label: string; badge?: string }
 
@@ -184,7 +184,7 @@ function DemoFooter({ card = false }: { card?: boolean }) {
             <Avatar>
               <AvatarFallback className="bg-primary text-primary-foreground">AM</AvatarFallback>
             </Avatar>
-            <TwoLines title="Alex Martin" detail="alex@lumen.dev" />
+            <TwoLines title="Alex Martin" detail="alex@planar.dev" />
             <ChevronsUpDownIcon />
           </SidebarMenuButton>
         </SidebarMenuItem>

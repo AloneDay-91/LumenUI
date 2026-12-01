@@ -11,7 +11,7 @@ const items = ref<NotificationItem[]>([
     id: "1",
     icon: markRaw(GitPullRequest),
     title: "Review requested on #214",
-    description: "Ada asked you to review “Split Button keeps its radius”.",
+    description: "Alex Martin asked you to review “Split Button keeps its radius”.",
     date: minutes(3),
   },
   {

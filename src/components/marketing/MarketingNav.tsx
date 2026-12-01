@@ -1,15 +1,15 @@
-"use client";
+"use client"
 
-import { ChevronDownIcon } from "lucide-react";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useEffect, useRef } from "react";
+import { ChevronDownIcon } from "lucide-react"
+import Link from "next/link"
+import { usePathname } from "next/navigation"
+import { useEffect, useRef } from "react"
 
-import { AskLumen } from "@/components/docs/AskLumen";
-import { ThemeToggle } from "@/components/ui/ThemeToggle";
-import { MegaMenuPanel } from "@/components/marketing/MegaMenuPanel";
-import { SiteLogo } from "@/components/marketing/SiteLogo";
-import { buttonVariants } from "@/components/ui/button-variants";
+import { AccountNavButton } from "@/components/auth/AccountNavButton"
+import { AskPlanar } from "@/components/docs/AskPlanar"
+import { MegaMenuPanel } from "@/components/marketing/MegaMenuPanel"
+import { SiteLogo } from "@/components/marketing/SiteLogo"
+import { buttonVariants } from "@/components/ui/button-variants"
 import {
   NavigationMenu,
   NavigationMenuArrow,
@@ -23,31 +23,29 @@ import {
   NavigationMenuPositioner,
   NavigationMenuTrigger,
   NavigationMenuViewport,
-} from "@/components/ui/NavigationMenu";
-import { navMenus } from "@/lib/nav-menus";
-import { GITHUB_URL, LANDING_MAX_WIDTH } from "@/lib/site";
-import { cn } from "@/lib/utils";
+} from "@/components/ui/NavigationMenu"
+import { ThemeToggle } from "@/components/ui/ThemeToggle"
+import { navMenus } from "@/lib/nav-menus"
+import { IS_DEV_MODE } from "@/lib/site-mode"
+import { cn } from "@/lib/utils"
 
 export function MarketingNav() {
-  const pathname = usePathname();
-  const actionsRef = useRef<{ unmount: () => void; close: () => void } | null>(null);
+  const pathname = usePathname()
+  const actionsRef = useRef<{ unmount: () => void; close: () => void } | null>(
+    null
+  )
 
   useEffect(() => {
-    actionsRef.current?.unmount();
-  }, [pathname]);
+    actionsRef.current?.unmount()
+  }, [pathname])
 
   return (
-    <header className="relative z-50 hidden bg-background md:block">
+    <header className="relative z-40 hidden bg-background md:block">
       <NavigationMenu variant="panel" actionsRef={actionsRef}>
-        <div
-          className={cn(
-            "relative z-10 mx-auto flex w-full items-center justify-between bg-background px-6 py-6 md:px-12",
-            LANDING_MAX_WIDTH,
-          )}
-        >
-          <div className="flex items-center gap-16">
+        <div className="relative z-10 mx-auto flex w-full max-w-7xl items-center justify-between gap-6 bg-background px-6 py-6 md:px-12">
+          <div className="flex items-center gap-8 lg:gap-10">
             <SiteLogo />
-            <NavigationMenuList>
+            <NavigationMenuList className="gap-0.5">
               {navMenus.map((menu) => (
                 <NavigationMenuItem key={menu.id} value={menu.id}>
                   <NavigationMenuTrigger>
@@ -61,6 +59,14 @@ export function MarketingNav() {
                   </NavigationMenuContent>
                 </NavigationMenuItem>
               ))}
+              <NavigationMenuItem>
+                <NavigationMenuLink
+                  render={<Link href="/blocks" />}
+                  variant="pill"
+                >
+                  Blocks
+                </NavigationMenuLink>
+              </NavigationMenuItem>
               <NavigationMenuItem>
                 <NavigationMenuLink
                   render={<Link href="/shaders" />}
@@ -79,23 +85,34 @@ export function MarketingNav() {
               </NavigationMenuItem>
               <NavigationMenuItem>
                 <NavigationMenuLink
-                  href={GITHUB_URL}
-                  target="_blank"
-                  rel="noreferrer"
+                  render={<Link href="/docs/mcp" />}
                   variant="pill"
                 >
-                  GitHub
+                  MCP
                 </NavigationMenuLink>
               </NavigationMenuItem>
+              {!IS_DEV_MODE ? (
+                <NavigationMenuItem>
+                  <NavigationMenuLink
+                    render={<Link href="/pricing" />}
+                    variant="pill"
+                  >
+                    Pricing
+                  </NavigationMenuLink>
+                </NavigationMenuItem>
+              ) : null}
             </NavigationMenuList>
           </div>
 
-          <div className="flex items-center gap-2">
-            <AskLumen />
+          <div className="flex shrink-0 items-center gap-1.5">
+            <AskPlanar />
             <ThemeToggle />
-            <Link href="/docs" className={cn(buttonVariants())}>
-              Documentation
-            </Link>
+            <AccountNavButton />
+            {!IS_DEV_MODE ? (
+              <Link href="/pricing" className={cn(buttonVariants())}>
+                Get full access
+              </Link>
+            ) : null}
           </div>
         </div>
 
@@ -109,5 +126,5 @@ export function MarketingNav() {
         </NavigationMenuPortal>
       </NavigationMenu>
     </header>
-  );
+  )
 }

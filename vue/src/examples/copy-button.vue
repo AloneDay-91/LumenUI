@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { CopyButton } from "@/components/ui/copy-button"
 
-const command = "npx @aloneday/lumenui@latest add copy-button"
+const command = "npx @aloneday/planarui@latest add copy-button"
 </script>
 
 <template>
