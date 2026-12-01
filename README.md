@@ -4,7 +4,7 @@
 
 Copy-paste design system for React 19 and Vue 3. Base UI & Reka UI for behavior. Warm paper chrome in your repo.
 
-![Version](https://img.shields.io/github/v/tag/AloneDay-91/LumenUI?label=version&color=171717&style=flat-square)![Stars](https://img.shields.io/github/stars/AloneDay-91/LumenUI?style=flat-square&color=171717)![Last commit](https://img.shields.io/github/last-commit/AloneDay-91/LumenUI?style=flat-square&color=555)![Next.js 16](https://img.shields.io/badge/Next.js-16-171717?style=flat-square)![React 19](https://img.shields.io/badge/React-19-171717?style=flat-square)![Vue 3](https://img.shields.io/badge/Vue-3-171717?style=flat-square)![Tailwind CSS 4](https://img.shields.io/badge/Tailwind-v4-171717?style=flat-square)![Base UI](https://img.shields.io/badge/Base_UI-1.8-171717?style=flat-square)
+![Version](https://img.shields.io/github/v/tag/AloneDay-91/Planar-UI?label=version&color=171717&style=flat-square)![Stars](https://img.shields.io/github/stars/AloneDay-91/Planar-UI?style=flat-square&color=171717)![Last commit](https://img.shields.io/github/last-commit/AloneDay-91/Planar-UI?style=flat-square&color=555)![Next.js 16](https://img.shields.io/badge/Next.js-16-171717?style=flat-square)![React 19](https://img.shields.io/badge/React-19-171717?style=flat-square)![Vue 3](https://img.shields.io/badge/Vue-3-171717?style=flat-square)![Tailwind CSS 4](https://img.shields.io/badge/Tailwind-v4-171717?style=flat-square)![Base UI](https://img.shields.io/badge/Base_UI-1.8-171717?style=flat-square)
 
 [Documentation](https://ui.elouanb.fr/docs) · [Components](https://ui.elouanb.fr/docs/components) · [Blocks](https://ui.elouanb.fr/blocks) · [Shaders](https://ui.elouanb.fr/shaders) · [Customize](https://ui.elouanb.fr/customize) · [Changelog](https://ui.elouanb.fr/docs/changelog)
 
@@ -72,8 +72,8 @@ A file you edited is never overwritten unless you pass `--overwrite`. See the [C
 ## Work on this repo
 
 ```bash
-git clone https://github.com/AloneDay-91/LumenUI.git
-cd LumenUI
+git clone https://github.com/AloneDay-91/Planar-UI.git
+cd Planar-UI
 cp .env.example .env.local
 npm install
 npm run dev
@@ -142,4 +142,4 @@ See [`CHANGELOG.md`](CHANGELOG.md) and [`src/lib/changelog.ts`](src/lib/changelo
 
 ## Source
 
-[github.com/AloneDay-91/LumenUI](https://github.com/AloneDay-91/LumenUI) — clone it, copy what you need.
+[github.com/AloneDay-91/Planar-UI](https://github.com/AloneDay-91/Planar-UI) — clone it, copy what you need.
