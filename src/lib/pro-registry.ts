@@ -22,8 +22,10 @@ export interface ProBlockPayload extends Omit<ProBlockMeta, "files"> {
 }
 
 /**
- * Curated blocks displayed on /pro. Free blocks expose source code to everyone;
- * Pro blocks stay server-gated and are never bundled into the MIT npm registry.
+ * Curated blocks displayed on /blocks.
+ * - Free blocks live in this public MIT repository under src/components/pro/.
+ * - Pro blocks live in the private AloneDay-91/Planar-UI-Pro repository and are
+ *   fetched server-side over the GitHub Contents API with PRO_REGISTRY_GITHUB_TOKEN.
  */
 export const PRO_BLOCKS: readonly ProBlockMeta[] = [
   {
@@ -99,10 +101,73 @@ export const PRO_BLOCKS: readonly ProBlockMeta[] = [
   },
 ] as const
 
-const PRO_DIR = path.join(process.cwd(), "src/components/pro")
+const FREE_BLOCKS_DIR = path.join(process.cwd(), "src/components/pro")
+const DEFAULT_PRO_REPO = "AloneDay-91/Planar-UI-Pro"
+const DEFAULT_PRO_REF = "main"
+const CACHE_TTL_MS = 5 * 60 * 1000
+
+const remoteFileCache = new Map<string, { content: string; expiresAt: number }>()
+
+export function isProRegistryConfigured(): boolean {
+  return Boolean(
+    process.env.PRO_REGISTRY_GITHUB_TOKEN?.trim() ||
+      process.env.PRO_REGISTRY_LOCAL_DIR?.trim()
+  )
+}
 
 export function findProBlock(name: string): ProBlockMeta | undefined {
   return PRO_BLOCKS.find((block) => block.name === name)
+}
+
+async function readPrivateProFile(fileName: string): Promise<string | null> {
+  const safeBase = path.basename(fileName)
+
+  const localDir = process.env.PRO_REGISTRY_LOCAL_DIR?.trim()
+  if (localDir) {
+    try {
+      return await readFile(path.join(localDir, "blocks", safeBase), "utf8")
+    } catch {
+      return null
+    }
+  }
+
+  const token = process.env.PRO_REGISTRY_GITHUB_TOKEN?.trim()
+  if (!token) {
+    return null
+  }
+
+  const repo = process.env.PRO_REGISTRY_GITHUB_REPO?.trim() || DEFAULT_PRO_REPO
+  const ref = process.env.PRO_REGISTRY_GITHUB_REF?.trim() || DEFAULT_PRO_REF
+  const cacheKey = `${repo}@${ref}:blocks/${safeBase}`
+  const cached = remoteFileCache.get(cacheKey)
+  if (cached && cached.expiresAt > Date.now()) {
+    return cached.content
+  }
+
+  const url = `https://api.github.com/repos/${repo}/contents/blocks/${encodeURIComponent(safeBase)}?ref=${encodeURIComponent(ref)}`
+  const response = await fetch(url, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+      Accept: "application/vnd.github.raw+json",
+      "X-GitHub-Api-Version": "2022-11-28",
+      "User-Agent": "planar-ui-registry",
+    },
+    cache: "no-store",
+  })
+
+  if (!response.ok) {
+    console.error(
+      `[pro-registry] GitHub fetch failed for ${repo}/blocks/${safeBase} (${response.status})`
+    )
+    return null
+  }
+
+  const content = await response.text()
+  remoteFileCache.set(cacheKey, {
+    content,
+    expiresAt: Date.now() + CACHE_TTL_MS,
+  })
+  return content
 }
 
 export async function getProBlockPayload(
@@ -113,16 +178,28 @@ export async function getProBlockPayload(
     return null
   }
 
-  const files = await Promise.all(
+  const resolvedFiles = await Promise.all(
     block.files.map(async (fileName) => {
       const safeBase = path.basename(fileName)
-      const content = await readFile(path.join(PRO_DIR, safeBase), "utf8")
+      const content =
+        block.tier === "free"
+          ? await readFile(path.join(FREE_BLOCKS_DIR, safeBase), "utf8")
+          : await readPrivateProFile(safeBase)
+
+      if (content === null) {
+        return null
+      }
+
       return {
         name: `pro/${safeBase}`,
         content,
       }
     })
   )
+
+  if (resolvedFiles.some((file) => file === null)) {
+    return null
+  }
 
   return {
     name: block.name,
@@ -132,6 +209,6 @@ export async function getProBlockPayload(
     tier: block.tier,
     dependencies: block.dependencies,
     registryDependencies: block.registryDependencies,
-    files,
+    files: resolvedFiles as Array<{ name: string; content: string }>,
   }
 }

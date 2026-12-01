@@ -138,7 +138,8 @@ See [`CHANGELOG.md`](CHANGELOG.md) and [`src/lib/changelog.ts`](src/lib/changelo
 
 ## License
 
-[MIT](LICENSE)
+- **Core library, React & Vue components, CLI, and free blocks**: [MIT](LICENSE) (this public repository).
+- **Planar UI Pro blocks**: commercial license, hosted separately in the private `AloneDay-91/Planar-UI-Pro` repository and served at runtime via `PRO_REGISTRY_GITHUB_TOKEN` (never committed to this MIT repository).
 
 ## Source
 
