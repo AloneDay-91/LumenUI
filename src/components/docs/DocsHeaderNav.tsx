@@ -26,7 +26,7 @@ import { IS_DEV_MODE } from "@/lib/site-mode"
 /** Wraps the page header so the navbar menu spans it. */
 export function DocsHeaderNav({ children }: { children: ReactNode }) {
   const pathname = usePathname()
-  const actionsRef = useRef<{ unmount: () => void } | null>(null)
+  const actionsRef = useRef<{ unmount: () => void; close: () => void } | null>(null)
 
   useEffect(() => {
     actionsRef.current?.unmount()
