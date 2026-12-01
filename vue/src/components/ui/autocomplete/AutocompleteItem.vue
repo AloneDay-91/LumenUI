@@ -3,15 +3,15 @@ import { computed, type HTMLAttributes } from "vue"
 import {
   AutocompleteItem,
   useForwardPropsEmits,
-  type AutocompleteItemEmits,
-  type AutocompleteItemProps,
+  type ComboboxItemEmits,
+  type ComboboxItemProps,
 } from "reka-ui"
 
 import { cn } from "@/lib/utils"
 import { menuItemClassName } from "@/components/ui/styles"
 
-const props = defineProps<AutocompleteItemProps & { class?: HTMLAttributes["class"] }>()
-const emits = defineEmits<AutocompleteItemEmits>()
+const props = defineProps<ComboboxItemProps & { class?: HTMLAttributes["class"] }>()
+const emits = defineEmits<ComboboxItemEmits>()
 
 const delegated = computed(() => {
   const { class: _class, ...rest } = props

@@ -5,10 +5,10 @@ import { ComparisonSlider } from "@/components/ui/comparison-slider"
 <template>
   <ComparisonSlider class="aspect-video max-w-xl" before-label="Light" after-label="Dark">
     <template #before>
-      <img src="/images/lumen-showcase-poster.jpg" alt="Lumen in light mode" />
+      <img src="/images/planar-showcase-poster.jpg" alt="Planar in light mode" />
     </template>
     <template #after>
-      <img src="/images/lumen-showcase-dark-poster.jpg" alt="Lumen in dark mode" />
+      <img src="/images/planar-showcase-dark-poster.jpg" alt="Planar in dark mode" />
     </template>
   </ComparisonSlider>
 </template>

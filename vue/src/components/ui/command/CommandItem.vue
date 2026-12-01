@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, inject, onBeforeUnmount, onMounted, ref, useId, watch, type HTMLAttributes } from "vue"
+import { computed, inject, onBeforeUnmount, onMounted, ref, useId, watch, type ComponentPublicInstance, type HTMLAttributes } from "vue"
 import { ListboxItem, type PrimitiveProps } from "reka-ui"
 
 import { cn } from "@/lib/utils"
@@ -23,7 +23,7 @@ const context = inject(commandContextKey)!
 const groupId = inject(commandGroupKey, undefined)
 const id = useId()
 
-const element = ref<InstanceType<typeof ListboxItem> | null>(null)
+const element = ref<ComponentPublicInstance | null>(null)
 const textValue = ref("")
 const resolvedValue = computed(() => (props.value ?? textValue.value).trim() || id)
 
@@ -33,6 +33,7 @@ function register() {
     keywords: props.keywords ?? [],
     groupId,
     forceMount: !!props.forceMount,
+    pending: props.value === undefined && !textValue.value.trim(),
   })
 }
 

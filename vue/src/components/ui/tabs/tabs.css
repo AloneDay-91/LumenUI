@@ -103,11 +103,11 @@
 
   @media (prefers-reduced-motion: no-preference) {
     [data-slot="tabs-panel"][data-state="active"] {
-      animation: lumen-tabs-panel-in 175ms ease;
+      animation: planar-tabs-panel-in 175ms ease;
     }
   }
 
-  @keyframes lumen-tabs-panel-in {
+  @keyframes planar-tabs-panel-in {
     from {
       opacity: 0;
     }

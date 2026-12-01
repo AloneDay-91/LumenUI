@@ -48,7 +48,7 @@ const linkClass = "underline decoration-foreground/30 underline-offset-4 hover:d
       <DataListLabel min-width="5.5rem">Company</DataListLabel>
       <DataListValue>
         <a href="https://github.com/AloneDay-91/LumenUI" target="_blank" rel="noreferrer" :class="linkClass">
-          Lumen
+          Planar
         </a>
       </DataListValue>
     </DataListItem>

@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { computed, type HTMLAttributes } from "vue"
-import { AutocompleteEmpty, useForwardProps, type AutocompleteEmptyProps } from "reka-ui"
+import { AutocompleteEmpty, useForwardProps, type ComboboxEmptyProps } from "reka-ui"
 
 import { cn } from "@/lib/utils"
 
-const props = defineProps<AutocompleteEmptyProps & { class?: HTMLAttributes["class"] }>()
+const props = defineProps<ComboboxEmptyProps & { class?: HTMLAttributes["class"] }>()
 
 const delegated = computed(() => {
   const { class: _class, ...rest } = props

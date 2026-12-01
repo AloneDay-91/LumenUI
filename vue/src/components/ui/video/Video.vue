@@ -21,7 +21,7 @@ import { cn } from "@/lib/utils"
 import { formatTime, type VideoProps } from "./utils"
 
 /**
- * A video with Lumen controls over the picture in place of the browser's: a
+ * A video with Planar controls over the picture in place of the browser's: a
  * thin full-width scrubber that shows what is buffered, then play, the time,
  * volume, captions, speed, picture-in-picture, and fullscreen. The controls
  * fade while playing and come back on pointer move or focus. Space or K plays,

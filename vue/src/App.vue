@@ -31,8 +31,8 @@ function toggleTheme() {
   <main class="mx-auto flex max-w-4xl flex-col gap-8 px-6 py-12">
     <header class="flex items-center justify-between gap-4">
       <div>
-        <h1 class="font-serif text-2xl">Lumen UI for Vue</h1>
-        <p class="text-xs text-muted-foreground">{{ examples.length }} examples · Reka UI behavior, Lumen tokens.</p>
+        <h1 class="font-serif text-2xl">Planar UI for Vue</h1>
+        <p class="text-xs text-muted-foreground">{{ examples.length }} examples · Reka UI behavior, Planar tokens.</p>
       </div>
       <div class="flex items-center gap-3 text-xs">
         <a v-if="shown.length === 1" href="#/">All examples</a>

@@ -5,7 +5,7 @@ import { Primitive, type PrimitiveProps } from "reka-ui"
 import { cn } from "@/lib/utils"
 import { stackVariants, type StackVariants } from "."
 
-/** Flex layout on the Lumen spacing steps. Renders a div unless `as` / `as-child` says otherwise. */
+/** Flex layout on the Planar spacing steps. Renders a div unless `as` / `as-child` says otherwise. */
 const props = withDefaults(
   defineProps<
     PrimitiveProps & {

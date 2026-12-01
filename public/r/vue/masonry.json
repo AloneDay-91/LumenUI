@@ -1,0 +1,26 @@
+{
+  "name": "masonry",
+  "title": "Masonry",
+  "type": "registry:ui",
+  "internal": false,
+  "dependencies": [
+    "@vueuse/core"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "name": "masonry/Masonry.vue",
+      "content": "<script setup lang=\"ts\">\nimport { Comment, Fragment, Text, computed, isVNode, type HTMLAttributes, type VNode } from \"vue\"\nimport { useWindowSize } from \"@vueuse/core\"\n\nimport { cn } from \"@/lib/utils\"\nimport { resolveColumns, type MasonryColumns } from \".\"\n\n/**\n * Distributes its children left-to-right across flex columns, so reading order\n * stays natural and nothing is clipped like with CSS multi-column.\n */\nconst props = withDefaults(\n  defineProps<{\n    class?: HTMLAttributes[\"class\"]\n    style?: HTMLAttributes[\"style\"]\n    columns?: MasonryColumns\n    gap?: number\n  }>(),\n  { columns: () => ({ base: 1, sm: 2, md: 3 }), gap: 16 }\n)\n\nconst slots = defineSlots<{ default?: () => VNode[] }>()\n\nconst { width } = useWindowSize({ initialWidth: 0 })\n\nconst columnCount = computed(() => resolveColumns(props.columns, width.value))\n\n/** Flatten fragments (v-for, templates) and drop comments and blank text. */\nfunction flatten(nodes: VNode[]): VNode[] {\n  const out: VNode[] = []\n  for (const node of nodes) {\n    if (!isVNode(node) || node.type === Comment) continue\n    if (node.type === Fragment && Array.isArray(node.children)) {\n      out.push(...flatten(node.children as VNode[]))\n      continue\n    }\n    if (node.type === Text && typeof node.children === \"string\" && !node.children.trim()) continue\n    out.push(node)\n  }\n  return out\n}\n\n// Called from the template so it re-reads the slot on every render.\nfunction buckets(): VNode[][] {\n  const cols: VNode[][] = Array.from({ length: columnCount.value }, () => [])\n  flatten(slots.default?.() ?? []).forEach((child, index) => {\n    cols[index % columnCount.value]!.push(child)\n  })\n  return cols\n}\n</script>\n\n<template>\n  <div\n    data-slot=\"masonry\"\n    :data-columns=\"columnCount\"\n    :style=\"[{ gap: `${gap}px` }, props.style]\"\n    :class=\"cn('flex w-full items-start', props.class)\"\n  >\n    <div\n      v-for=\"(bucket, colIndex) in buckets()\"\n      :key=\"colIndex\"\n      data-slot=\"masonry-column\"\n      :style=\"{ gap: `${gap}px` }\"\n      class=\"flex min-w-0 flex-1 flex-col\"\n    >\n      <component :is=\"child\" v-for=\"(child, i) in bucket\" :key=\"child.key ?? i\" />\n    </div>\n  </div>\n</template>\n"
+    },
+    {
+      "name": "masonry/MasonryItem.vue",
+      "content": "<script setup lang=\"ts\">\nimport type { HTMLAttributes } from \"vue\"\n\nimport { cn } from \"@/lib/utils\"\n\nconst props = defineProps<{ class?: HTMLAttributes[\"class\"] }>()\n</script>\n\n<template>\n  <div data-slot=\"masonry-item\" :class=\"cn('w-full min-w-0', props.class)\">\n    <slot />\n  </div>\n</template>\n"
+    },
+    {
+      "name": "masonry/index.ts",
+      "content": "import type { HTMLAttributes } from \"vue\"\n\nexport { default as Masonry } from \"./Masonry.vue\"\nexport { default as MasonryItem } from \"./MasonryItem.vue\"\n\nexport type MasonryColumns =\n  | number\n  | {\n      base?: number\n      sm?: number\n      md?: number\n      lg?: number\n      xl?: number\n    }\n\nexport type MasonryProps = {\n  columns?: MasonryColumns\n  gap?: number\n  class?: HTMLAttributes[\"class\"]\n  style?: HTMLAttributes[\"style\"]\n}\n\nexport type MasonryItemProps = {\n  class?: HTMLAttributes[\"class\"]\n}\n\nexport function resolveColumns(columns: MasonryColumns, width: number): number {\n  if (typeof columns === \"number\") {\n    return Math.max(1, Math.floor(columns))\n  }\n  const base = columns.base ?? 1\n  const sm = columns.sm ?? base\n  const md = columns.md ?? sm\n  const lg = columns.lg ?? md\n  const xl = columns.xl ?? lg\n\n  if (width >= 1280) return Math.max(1, Math.floor(xl))\n  if (width >= 1024) return Math.max(1, Math.floor(lg))\n  if (width >= 768) return Math.max(1, Math.floor(md))\n  if (width >= 640) return Math.max(1, Math.floor(sm))\n  return Math.max(1, Math.floor(base))\n}\n"
+    }
+  ]
+}

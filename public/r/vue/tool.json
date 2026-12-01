@@ -1,0 +1,40 @@
+{
+  "name": "tool",
+  "title": "Tool",
+  "type": "registry:ui",
+  "internal": false,
+  "dependencies": [
+    "@lucide/vue",
+    "reka-ui"
+  ],
+  "registryDependencies": [
+    "code-block",
+    "trace"
+  ],
+  "files": [
+    {
+      "name": "tool/Tool.vue",
+      "content": "<script setup lang=\"ts\">\nimport { computed, provide, type HTMLAttributes } from \"vue\"\nimport { useForwardPropsEmits, type CollapsibleRootEmits, type CollapsibleRootProps } from \"reka-ui\"\n\nimport { Trace, type TraceStatus } from \"@/components/ui/trace\"\nimport { ToolContextKey } from \"./context\"\n\n/** A tool call, from input to output: a card Trace with the name in mono. */\nconst props = withDefaults(\n  defineProps<\n    CollapsibleRootProps & {\n      name: string\n      status?: TraceStatus\n      class?: HTMLAttributes[\"class\"]\n    }\n  >(),\n  { status: \"done\" },\n)\nconst emits = defineEmits<CollapsibleRootEmits>()\n\nconst delegated = computed(() => {\n  const { name: _name, ...rest } = props\n  return rest\n})\nconst forwarded = useForwardPropsEmits(delegated, emits)\n\nprovide(\n  ToolContextKey,\n  computed(() => ({ name: props.name })),\n)\n</script>\n\n<template>\n  <Trace v-slot=\"slotProps\" data-slot=\"tool\" variant=\"card\" v-bind=\"forwarded\">\n    <slot v-bind=\"slotProps\" />\n  </Trace>\n</template>\n"
+    },
+    {
+      "name": "tool/ToolInput.vue",
+      "content": "<script setup lang=\"ts\">\nimport { computed } from \"vue\"\n\nimport { CodeBlock } from \"@/components/ui/code-block\"\nimport { TraceSection } from \"@/components/ui/trace\"\nimport { formatToolValue } from \"./context\"\n\n/** The arguments, printed as indented JSON in a Code Block. */\nconst props = withDefaults(defineProps<{ value: unknown; label?: string }>(), { label: \"Input\" })\n\nconst code = computed(() => formatToolValue(props.value))\n</script>\n\n<template>\n  <TraceSection :label=\"label\">\n    <CodeBlock :code=\"code\" :copyable=\"false\" wrap class=\"bg-muted/60 [&>pre]:p-2.5\" />\n  </TraceSection>\n</template>\n"
+    },
+    {
+      "name": "tool/ToolOutput.vue",
+      "content": "<script setup lang=\"ts\">\nimport { computed, useSlots } from \"vue\"\n\nimport { CodeBlock } from \"@/components/ui/code-block\"\nimport { TraceSection } from \"@/components/ui/trace\"\nimport { formatToolValue } from \"./context\"\n\n/**\n * The result, or the error with `error` (or the `#error` slot). The default\n * slot renders the result your way instead.\n */\nconst props = withDefaults(defineProps<{ value?: unknown; error?: string; label?: string }>(), {\n  value: undefined,\n})\n\nconst slots = useSlots()\nconst hasError = computed(() => Boolean(props.error || slots.error))\nconst code = computed(() => (props.value === undefined ? \"\" : formatToolValue(props.value)))\n</script>\n\n<template>\n  <TraceSection v-if=\"hasError\" :label=\"label ?? 'Error'\">\n    <p class=\"m-0 rounded-xl bg-crimson-wash px-2.5 py-2 text-crimson-ink\">\n      <slot name=\"error\">{{ error }}</slot>\n    </p>\n  </TraceSection>\n  <TraceSection v-else :label=\"label ?? 'Output'\">\n    <slot>\n      <CodeBlock v-if=\"value !== undefined\" :code=\"code\" :copyable=\"false\" wrap class=\"bg-muted/60 [&>pre]:p-2.5\" />\n    </slot>\n  </TraceSection>\n</template>\n"
+    },
+    {
+      "name": "tool/ToolTrigger.vue",
+      "content": "<script setup lang=\"ts\">\nimport { computed, type HTMLAttributes } from \"vue\"\nimport { Wrench } from \"@lucide/vue\"\nimport type { CollapsibleTriggerProps } from \"reka-ui\"\n\nimport { TraceTrigger, type TraceStatus } from \"@/components/ui/trace\"\nimport { useTool } from \"./context\"\n\n/** The Trace row with a wrench and the tool name in mono. `#meta` takes rich content. */\nconst props = withDefaults(\n  defineProps<\n  CollapsibleTriggerProps & {\n    /** Right-aligned detail: a duration, a count, a model. */\n    meta?: string\n    showStatus?: boolean\n    statusLabels?: Record<TraceStatus, string>\n    class?: HTMLAttributes[\"class\"]\n  }\n>(),\n  { showStatus: true, statusLabels: undefined },\n)\n\nconst delegated = computed(() => {\n  const { showStatus, statusLabels, ...rest } = props\n  return {\n    ...rest,\n    showStatus,\n    ...(statusLabels === undefined ? {} : { statusLabels }),\n  }\n})\n\nconst tool = useTool()\n</script>\n\n<template>\n  <TraceTrigger v-bind=\"delegated\">\n    <template #icon><Wrench /></template>\n    <template v-if=\"$slots.meta\" #meta><slot name=\"meta\" /></template>\n    <span class=\"font-mono\">{{ tool.name }}</span>\n  </TraceTrigger>\n</template>\n"
+    },
+    {
+      "name": "tool/context.ts",
+      "content": "import { computed, inject, type ComputedRef, type InjectionKey } from \"vue\"\n\nexport const ToolContextKey: InjectionKey<ComputedRef<{ name: string }>> = Symbol(\"ToolContext\")\n\nconst fallback = computed(() => ({ name: \"\" }))\n\n/** The name of the enclosing Tool, as a computed ref. */\nexport function useTool() {\n  return inject(ToolContextKey, fallback)\n}\n\nexport function formatToolValue(value: unknown) {\n  return typeof value === \"string\" ? value : JSON.stringify(value, null, 2)\n}\n"
+    },
+    {
+      "name": "tool/index.ts",
+      "content": "export { default as Tool } from \"./Tool.vue\"\nexport { default as ToolTrigger } from \"./ToolTrigger.vue\"\nexport { default as ToolInput } from \"./ToolInput.vue\"\nexport { default as ToolOutput } from \"./ToolOutput.vue\"\nexport { TraceContent as ToolContent } from \"@/components/ui/trace\"\n"
+    }
+  ]
+}

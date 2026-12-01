@@ -85,11 +85,17 @@ function step(direction: 1 | -1) {
 function goToday() {
   if (now.value) setDate(now.value)
 }
+// The pressed view, as a fresh array each time so the group re-syncs to it.
+const viewValue = ref<AcceptableValue[]>([view.value])
+watch(view, (v) => (viewValue.value = [v]))
 function onViewChange(next: AcceptableValue[]) {
   const v = next[0] as CalendarView | undefined
-  if (!v) return
-  uncontrolledView.value = v
-  emit("update:view", v)
+  if (v) {
+    uncontrolledView.value = v
+    emit("update:view", v)
+  }
+  // The group shows the view in use: a refused change or a second press keeps it pressed.
+  viewValue.value = [view.value]
 }
 
 const format = (options: Intl.DateTimeFormatOptions, value: Date) => new Intl.DateTimeFormat(props.locale, options).format(value)
@@ -200,7 +206,7 @@ const gridBackground = `repeating-linear-gradient(to bottom, transparent 0 ${HOU
         </Button>
       </div>
       <h2 aria-live="polite" class="m-0 min-w-32 flex-1 text-sm font-medium first-letter:uppercase">{{ title }}</h2>
-      <ToggleGroup v-if="views.length > 1" aria-label="View" :model-value="[view]" @update:model-value="onViewChange">
+      <ToggleGroup v-if="views.length > 1" aria-label="View" :model-value="viewValue" @update:model-value="onViewChange">
         <ToggleGroupItem v-for="v in views" :key="v" :value="v" class="capitalize">
           {{ labels.views?.[v] ?? v }}
         </ToggleGroupItem>
