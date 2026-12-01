@@ -9,8 +9,12 @@ npx @aloneday/planarui@latest init
 npx @aloneday/planarui@latest add button
 npx @aloneday/planarui@latest add button card dialog
 npx @aloneday/planarui@latest add all
+npx @aloneday/planarui@latest add pro/feature-bento
 npx @aloneday/planarui@latest rm button
 npx @aloneday/planarui@latest list
+npx @aloneday/planarui@latest login
+npx @aloneday/planarui@latest logout
+npx @aloneday/planarui@latest mcp
 ```
 
 `init` writes `planar.json`, `cn()`, and `globals.css` (in Vue: the stylesheet `main.ts` already imports, `src/assets/main.css` or `src/style.css`). `add` copies the component, the local files it needs, installs the npm packages, and writes that stylesheet when the project does not already have the Planar tokens. An existing file that differs from the registry is skipped, so your edits stay. `rm` deletes that component. Shared files stay while something else still imports them.
