@@ -97,12 +97,59 @@ export function ProBlockShowcase({
 
       <TabsPanels>
         <TabsPanel value="preview">
-          <div className="relative overflow-hidden rounded-2xl border border-border p-3 sm:p-5 lg:p-6">
-            <PaintBackdrop />
-            <Card className="relative p-4 sm:p-6">
-              <CardContent className="px-0">{preview}</CardContent>
-            </Card>
-          </div>
+          {preview ? (
+            <div className="relative overflow-hidden rounded-2xl border border-border p-3 sm:p-5 lg:p-6">
+              <PaintBackdrop />
+              <Card className="relative p-4 sm:p-6">
+                <CardContent className="px-0">{preview}</CardContent>
+              </Card>
+            </div>
+          ) : (
+            <Empty>
+              <EmptyHeader>
+                <EmptyMedia>
+                  <LockIcon />
+                </EmptyMedia>
+                <EmptyTitle>{title} — Private Pro Registry</EmptyTitle>
+                <EmptyDescription>
+                  This commercial block is hosted in the private {SITE_NAME} Pro
+                  repository.{" "}
+                  {hasPro
+                    ? "Switch to the Code tab or install it directly with the CLI."
+                    : "Upgrade to Pro to unlock its source code and direct CLI installation."}
+                </EmptyDescription>
+              </EmptyHeader>
+              <EmptyContent>
+                {hasPro ? (
+                  <Terminal
+                    command={`npx @aloneday/planarui add pro/${name}`}
+                    output={`add src/${filename}`}
+                    exitCode={0}
+                  />
+                ) : (
+                  <>
+                    <Link
+                      href="/pricing"
+                      className={cn(buttonVariants({ size: "lg" }))}
+                    >
+                      Unlock Pro
+                      <ArrowRightIcon data-icon="inline-end" />
+                    </Link>
+                    {!isAuthenticated ? (
+                      <LoginDialog
+                        callbackUrl="/blocks"
+                        trigger={
+                          <Button type="button" variant="secondary" size="lg">
+                            Sign in
+                          </Button>
+                        }
+                      />
+                    ) : null}
+                  </>
+                )}
+              </EmptyContent>
+            </Empty>
+          )}
         </TabsPanel>
 
         <TabsPanel value="code">

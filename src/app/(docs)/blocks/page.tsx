@@ -1,12 +1,9 @@
 import type { Metadata } from "next"
 import type { ReactNode } from "react"
 
-import { BillingSettings } from "@/components/pro/BillingSettings"
 import { FeatureBento } from "@/components/pro/FeatureBento"
 import { KpiMetrics } from "@/components/pro/KpiMetrics"
-import { PricingSection } from "@/components/pro/PricingSection"
 import { ProCatalog, type ProCatalogItem } from "@/components/pro/ProCatalog"
-import { TeamMembers } from "@/components/pro/TeamMembers"
 import { getServerSession } from "@/lib/auth"
 import { hasProAccess } from "@/lib/polar"
 import { getProBlockPayload, PRO_BLOCKS } from "@/lib/pro-registry"
@@ -23,9 +20,6 @@ export const metadata: Metadata = {
 const BLOCK_PREVIEWS: Record<string, ReactNode> = {
   "feature-bento": <FeatureBento />,
   "kpi-metrics": <KpiMetrics />,
-  "pricing-section": <PricingSection />,
-  "billing-settings": <BillingSettings />,
-  "team-members": <TeamMembers />,
 }
 
 export default async function BlocksPage() {
