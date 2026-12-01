@@ -27,7 +27,7 @@ const delegated = computed(() => {
 })
 const forwarded = useForwardProps(delegated)
 
-const listbox = ref<InstanceType<typeof ListboxRoot> | null>(null)
+const listbox = ref<{ highlightFirstItem: () => void; highlightItem: (value: string) => void } | null>(null)
 const search = ref("")
 const items = reactive(new Map<string, CommandItemEntry>())
 

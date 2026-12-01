@@ -30,7 +30,7 @@ import { cn } from "@/lib/utils";
 
 export function MarketingNav() {
   const pathname = usePathname();
-  const actionsRef = useRef<{ unmount: () => void } | null>(null);
+  const actionsRef = useRef<{ unmount: () => void; close: () => void } | null>(null);
 
   useEffect(() => {
     actionsRef.current?.unmount();
