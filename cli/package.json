@@ -17,7 +17,7 @@
   "homepage": "https://ui.elouanb.fr/",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/AloneDay-91/LumenUI.git",
+    "url": "git+https://github.com/AloneDay-91/Planar-UI.git",
     "directory": "cli"
   },
   "license": "MIT",
