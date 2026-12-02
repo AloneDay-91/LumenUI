@@ -92,7 +92,21 @@ npm test                        # CLI & preset tests (node:test)
 npm run registry                # rebuild cli/registry and public/r after editing UI components
 npm run typecheck --prefix vue  # vue-tsc on the Vue components and playground
 npm run build                   # production Next.js build
+npm run studio                  # Remotion Studio (49s film, 36s launch cut, 15s cut)
+npm run video:launch            # render the launch MP4s into public/video/
 ```
+
+### Launch film
+
+`npm run studio` opens the existing **49s** compositions (`PlanarShowcase`, `PlanarShowcaseDark`) plus:
+
+| Composition | Picture | Length |
+| --- | --- | --- |
+| `PlanarLaunch` / `PlanarLaunchDark` | 1920×1080, light and dark | 36.4s (26 bars of the same 1.4s grid) |
+| `PlanarShowcaseShort` | 1920×1080 | 15.0s |
+| `PlanarShowcaseSquare` | 1080×1080 | 15.0s |
+
+They reuse `public/video/planar-theme.mp3` (fade in 0.5s, fade out on the last bar). `npm run video:launch` writes `planar-launch.mp4`, `planar-launch-dark.mp4`, `planar-launch-short.mp4`, and `planar-launch-square.mp4` next to the original 49s files, which stay in place for the site. Codec is H.264, 30 fps, AAC, same as `npx remotion render <id> <file> --codec=h264`.
 
 ## Commits and releases
 

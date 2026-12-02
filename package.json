@@ -20,6 +20,7 @@
     "start": "next start",
     "studio": "remotion studio",
     "music": "node scripts/generate-showcase-music.mjs 49",
+    "video:launch": "remotion render PlanarLaunch public/video/planar-launch.mp4 --codec=h264 && remotion render PlanarLaunchDark public/video/planar-launch-dark.mp4 --codec=h264 && remotion render PlanarShowcaseShort public/video/planar-launch-short.mp4 --codec=h264 && remotion render PlanarShowcaseSquare public/video/planar-launch-square.mp4 --codec=h264",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "test": "node --experimental-strip-types --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test \"cli/test/*.test.js\" src/lib/theme-preset.test.ts",
