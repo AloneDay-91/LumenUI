@@ -1,6 +1,6 @@
 {
   "name": "@aloneday/planarui",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "description": "Copy Planar UI components into your project.",
   "type": "module",
   "bin": {
